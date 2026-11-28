@@ -10363,10 +10363,87 @@
           }
         },
         {
+          "id": "SL001-holiday-2025-women",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/holiday-2025-women-a62d7a4657.webp",
+          "layout": "full",
+          "width": 1800,
+          "height": 2700,
+          "provenance": {
+            "assetId": "SL001-holiday-2025-women",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250306-三八妇女节海报.jpg",
+            "extractionMethod": "沿用原交付 JPG 的完整构图，转为 sRGB WebP。",
+            "width": 1800,
+            "height": 2700,
+            "sha256": "a62d7a465718a6bd0a0274fc90c62bc8b905861af962ac9f9f38a0ecca666cd0",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "section": {
+            "eyebrow": "2025 春夏",
+            "title": "节日海报",
+            "description": "春莱把品牌角色画进花丛、海湾和云层，配以中文标题和泰文短句，串联三月到六月的节日。"
+          }
+        },
+        {
+          "id": "SL001-holiday-2025-labor",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/holiday-2025-labor-e3a1342bec.webp",
+          "layout": "full",
+          "width": 1800,
+          "height": 2699,
+          "provenance": {
+            "assetId": "SL001-holiday-2025-labor",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250428-春莱-五一海报.jpg",
+            "extractionMethod": "沿用原交付 JPG 的完整构图，转为 sRGB WebP。",
+            "width": 1800,
+            "height": 2699,
+            "sha256": "e3a1342bec2fc489ef0d448e3a2edcdda4ebcd9047b6c7192fcf3c1d80c4a184",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "SL001-holiday-2025-mother",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/holiday-2025-mother-ef188443db.webp",
+          "layout": "full",
+          "width": 1800,
+          "height": 2700,
+          "provenance": {
+            "assetId": "SL001-holiday-2025-mother",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250519-春莱-母亲节海报.jpg",
+            "extractionMethod": "沿用原交付 JPG 的完整构图，转为 sRGB WebP。",
+            "width": 1800,
+            "height": 2700,
+            "sha256": "ef188443db9a211ada69aabe143d02046f455de2196aa1e4b9aacb462e39a7ef",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
           "id": "SL001-33",
           "type": "image",
           "src": "/media/springlai/brand-evolution/vi04-06.jpg",
           "layout": "full"
+        },
+        {
+          "id": "SL001-holiday-2025-children",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/holiday-2025-children-f46a234897.webp",
+          "layout": "full",
+          "width": 1800,
+          "height": 2699,
+          "provenance": {
+            "assetId": "SL001-holiday-2025-children",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250406-春莱-六一儿童节海报.jpg",
+            "extractionMethod": "沿用原交付 JPG 的完整构图，转为 sRGB WebP。",
+            "width": 1800,
+            "height": 2699,
+            "sha256": "f46a234897780155bd4ee438a996b9109d12f68c0f0eb2fa561eca616e6b61ef",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
         },
         {
           "id": "SL001-34",
