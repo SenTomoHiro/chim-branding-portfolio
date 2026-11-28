@@ -9864,6 +9864,33 @@
           }
         },
         {
+          "id": "SL001-ny24-mini-home",
+          "type": "image",
+          "src": "/media/cases/SL001/ny24-mini-home-84c2fd13f9.webp",
+          "layout": "full",
+          "width": 1568,
+          "height": 1920,
+          "section": {
+            "eyebrow": "2024 春节",
+            "title": "云南甲马 × 春莱 · 点餐小程序首页",
+            "description": "按同期交付说明还原点餐小程序首页。以「龍年大吉」轮播为例，展示龙纹会员条和六个服务入口。会员信息与余额为样机示意。"
+          },
+          "provenance": {
+            "assetId": "SL001-ny24-mini-home",
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2024/稿件源文件/240127-春节物料/240127-春节-美团小程序-.ai",
+            "sourceArtboard": 1,
+            "sourceObject": "第1至11画板及同期《使用说明.jpg》",
+            "sourcePsd": "春节小程序/定稿/春莱春节小程序-框27.psd",
+            "extractionMethod": "原字体出图后按交付说明组装首屏，用 T22869(3) 手持 PSD 换屏。",
+            "width": 1568,
+            "height": 1920,
+            "sha256": "84c2fd13f9b2dbbb64c8fb6920be265618adfc02ed1449a007922a24ca67e463",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
           "id": "SL001-28",
           "type": "image",
           "src": "/media/springlai/brand-evolution/vi04-01.jpg",
