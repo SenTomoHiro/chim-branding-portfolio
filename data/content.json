@@ -9899,7 +9899,7 @@
           "section": {
             "eyebrow": "CHAPTER 05",
             "title": "2025 品牌升级",
-            "description": "以电子菜单与新店围挡为核心的持续视觉更新，并延展至 2025 春夏应用。部分商户资料、价格及销量为样机展示示意。山茶花系列分别展示美团小图招牌、美团大图招牌与店内横幅，以及饿了么招牌与横幅。"
+            "description": "以电子菜单与新店围挡为核心的持续视觉更新，并延展至 2025 春夏应用。部分商户资料、价格及销量为样机展示示意。山茶花系列分别展示美团小图招牌、美团大图招牌与店内横幅。"
           }
         },
         {
@@ -10117,25 +10117,6 @@
           }
         },
         {
-          "id": "SL001-VI-ele",
-          "type": "image",
-          "src": "/media/springlai/brand-evolution/SL001-VI-ele.webp",
-          "width": 1350,
-          "height": 2045,
-          "layout": "full",
-          "provenance": {
-            "assetId": "SL001-VI-ele",
-            "sourceType": "psd",
-            "sourcePsd": "SL001-VI-ele.psd",
-            "extractionMethod": "同案组件重构",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "9853b243a359bb2695b0529e02e99d0f516b5b2ab7670073dc4c68d345152575",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          }
-        },
-        {
           "id": "SL001-VI-home",
           "type": "image",
           "src": "/media/springlai/brand-evolution/SL001-VI-home.webp",
@@ -10188,25 +10169,6 @@
             "width": 1350,
             "height": 2045,
             "sha256": "36a18daba41a114af725ed8a14e2a7781e303cacb90437da81508345101911b4",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          }
-        },
-        {
-          "id": "SL001-CM-ele",
-          "type": "image",
-          "src": "/media/cases/N042/ele-5617f32ab1.webp",
-          "width": 1350,
-          "height": 2045,
-          "layout": "full",
-          "provenance": {
-            "sourceType": "psd",
-            "sourcePsd": "N042-r6-ele.psd",
-            "extractionMethod": "改六原板置入对应平台内屏与分层手机样机",
-            "assetId": "SL001-CM-ele",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "5617f32ab1c9bdabbe73a1cdfc585b236c4e94d3e6aac4a49c2e456ef9c5c9cd",
             "classification": "final_design",
             "finalWorkVerified": true
           }
@@ -10327,25 +10289,6 @@
             "width": 1350,
             "height": 2045,
             "sha256": "6e03d152bd723f9dd53abb9f3ef740243e71ac4107cb7622646fd5a3da91243b",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          }
-        },
-        {
-          "id": "SL001-GU-ele",
-          "type": "image",
-          "src": "/media/cases/N041/N041-ele.webp",
-          "width": 1350,
-          "height": 2045,
-          "layout": "full",
-          "provenance": {
-            "assetId": "SL001-GU-ele",
-            "sourceType": "psd",
-            "sourcePsd": "N041-ele.psd",
-            "extractionMethod": "同案组件重构",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "b912cc9d06b5881011689c3d575225490cff403cce050deb7f412ecb341b1dd6",
             "classification": "final_design",
             "finalWorkVerified": true
           }
@@ -14991,25 +14934,6 @@
           }
         },
         {
-          "id": "N041-ele",
-          "type": "image",
-          "src": "/media/cases/N041/N041-ele.webp",
-          "width": 1350,
-          "height": 2045,
-          "layout": "full",
-          "provenance": {
-            "assetId": "N041-ele",
-            "sourceType": "psd",
-            "sourcePsd": "N041-ele.psd",
-            "extractionMethod": "同案组件重构",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "b912cc9d06b5881011689c3d575225490cff403cce050deb7f412ecb341b1dd6",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          }
-        },
-        {
           "id": "N041-lottery-home",
           "type": "image",
           "src": "/media/cases/N041/N041-lottery-home.webp",
@@ -16246,7 +16170,7 @@
       "id": "N054",
       "brandName": "大胡子可可",
       "projectName": "阿华田联名视觉",
-      "intro": "2025 年春季，大胡子可可与阿华田围绕三款联名冰饮展开视觉设计。黄色放射线、漫画分格与蓝色描边串联海报、立牌和收银物料，随后延展到大众点评、美团、饿了么与点餐小程序。",
+      "intro": "2025 年春季，大胡子可可与阿华田围绕三款联名冰饮展开视觉设计。黄色放射线、漫画分格与蓝色描边串联海报、立牌和收银物料，随后延展到大众点评、美团与点餐小程序。",
       "business": "branding",
       "categories": [
         "drinks"
@@ -16391,33 +16315,6 @@
           "section": {
             "title": "美团外卖",
             "description": "大店招和店内联名横幅同屏，点菜区露出咸蛋黄芝士可可啵啵冰和重可可牛乳脆脆冰。商户资料、评分、价格及销量为样机展示示意。",
-            "eyebrow": "线上应用"
-          }
-        },
-        {
-          "id": "N054-A09",
-          "type": "image",
-          "src": "/media/cases/N054/09-eleme-8f22779c12.webp",
-          "layout": "full",
-          "width": 2200,
-          "height": 1932,
-          "provenance": {
-            "assetId": "N054-A09",
-            "sourceType": "psd",
-            "sourceAi": "250409-大胡子可可-阿华田-线上全套-改4.ai",
-            "sourceArtboard": 12,
-            "extractionMethod": "从同案 Illustrator 原画板导出，重放页面，置入 03 号 PSD 并重开核对智能对象。",
-            "width": 2200,
-            "height": 1932,
-            "sha256": "8f22779c12390e2560880f9e46fc6fa51e10a3ccd4acda53a3bc3dda8c201b5b",
-            "classification": "final_design",
-            "finalWorkVerified": true,
-            "sourcePsd": "09-eleme.psd",
-            "sourceObject": "250409-大胡子可可-阿华田-线上全套-改4.ai 第 12 画板、250409-大胡子可可-阿华田-线上全套-改4.ai 第 11 画板、250409-大胡子可可-阿华田-线上全套-改4.ai 第 1 画板、250409-大胡子可可-阿华田-线上全套-改4.ai 第 13 画板、250409-大胡子可可-阿华田-线上全套-改4.ai 第 14 画板、250409-大胡子可可-阿华田-线上全套-改4.ai 第 15 画板"
-          },
-          "section": {
-            "title": "饿了么",
-            "description": "展示饿了么店铺、横幅和联名商品。部分商户资料、价格及销量为样机展示示意。",
             "eyebrow": "线上应用"
           }
         },
