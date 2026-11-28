@@ -10404,6 +10404,28 @@
           }
         },
         {
+          "id": "SL001-packaging-2025-sleeve",
+          "type": "image",
+          "src": "/media/cases/SL001/packaging-2025-sleeve-75c5d9291f.webp",
+          "layout": "full",
+          "width": 2340,
+          "height": 1323,
+          "section": {
+            "title": "春夏杯套",
+            "description": "两款杯套分别采用草地与沙滩场景。"
+          },
+          "provenance": {
+            "assetId": "SL001-packaging-2025-sleeve",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250626-春莱-杯套转曲.ai",
+            "extractionMethod": "从 Illustrator 原画板导出，隐藏刀线与尺寸层，仅加深沙滩款左右两段原泰文字形的填色。",
+            "width": 2340,
+            "height": 1323,
+            "sha256": "75c5d9291fdcd88c1ac912a44e33ee44f215aca22c30ac337581c2cc9693f87c",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
           "id": "SL001-holiday-2025-women",
           "type": "image",
           "src": "/media/springlai/brand-evolution/holiday-2025-women-a62d7a4657.webp",
