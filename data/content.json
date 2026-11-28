@@ -10363,6 +10363,47 @@
           }
         },
         {
+          "id": "SL001-packaging-2025-cup",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/packaging-2025-cup-a40c130990.webp",
+          "layout": "full",
+          "width": 2360,
+          "height": 845,
+          "provenance": {
+            "assetId": "SL001-packaging-2025-cup",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250630-春莱-热饮纸杯.ai",
+            "extractionMethod": "从原 AI 第 1 画板导出，取两款完整杯身插画并排。",
+            "width": 2360,
+            "height": 845,
+            "sha256": "a40c1309905524d31f983092a73fcd4004ee0185148cc62447beac8eaaedf7b1",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "section": {
+            "eyebrow": "2025 春夏",
+            "title": "春夏包装",
+            "description": "热饮纸杯用海滩和冲浪场景呈现两款角色插画。封口油纸用椰树与 ChunLai 字样组成重复纹样，有薄荷绿、浅粉两款。"
+          }
+        },
+        {
+          "id": "SL001-packaging-2025-seal",
+          "type": "image",
+          "src": "/media/springlai/brand-evolution/packaging-2025-seal-e07476e70f.webp",
+          "layout": "full",
+          "width": 1822,
+          "height": 928,
+          "provenance": {
+            "assetId": "SL001-packaging-2025-seal",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250526-春莱-封口油纸.pdf",
+            "extractionMethod": "原 PDF 第 1 页关闭尺寸和裁切线图层，导出原纹样的薄荷绿和浅粉两款。",
+            "width": 1822,
+            "height": 928,
+            "sha256": "e07476e70ff200a16e4585178f2d67b3d2d5e75c1b24766848b7c20b14f4d624",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
           "id": "SL001-holiday-2025-women",
           "type": "image",
           "src": "/media/springlai/brand-evolution/holiday-2025-women-a62d7a4657.webp",
