@@ -10136,41 +10136,27 @@
           }
         },
         {
-          "id": "SL001-CM-small",
-          "type": "image",
-          "src": "/media/cases/N042/small-c9ca76e1c2.webp",
-          "width": 1350,
-          "height": 2045,
-          "layout": "full",
-          "provenance": {
-            "sourceType": "psd",
-            "sourcePsd": "N042-r6-small.psd",
-            "extractionMethod": "改六原板置入对应平台内屏与分层手机样机",
-            "assetId": "SL001-CM-small",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "c9ca76e1c2c992a3e9d92ad63da120b16f0660f1b36e301279d9b77f9470d307",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          }
-        },
-        {
           "id": "SL001-CM-large",
           "type": "image",
-          "src": "/media/cases/N042/large-36a18daba4.webp",
-          "width": 1350,
-          "height": 2045,
+          "src": "/media/cases/N042/meituan-store-199f1210c6.webp",
+          "width": 1500,
+          "height": 2100,
           "layout": "full",
           "provenance": {
             "sourceType": "psd",
-            "sourcePsd": "N042-r6-large.psd",
-            "extractionMethod": "改六原板置入对应平台内屏与分层手机样机",
+            "sourcePsd": "N042山茶花美团首屏.psd",
+            "extractionMethod": "改六原生画板 04、02、01、07、08 分别置入已确认的美团外卖首屏版式，再换入 T24315 (8) 分层 PSD。",
             "assetId": "SL001-CM-large",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "36a18daba41a114af725ed8a14e2a7781e303cacb90437da81508345101911b4",
+            "width": 1500,
+            "height": 2100,
+            "sha256": "199f1210c62f6fc38b3795c6a4dda2701a28345fee04a7cec105c626de6de7a7",
             "classification": "final_design",
             "finalWorkVerified": true
+          },
+          "section": {
+            "eyebrow": "美团外卖",
+            "title": "山茶花系列店铺首屏",
+            "description": "大图招牌下缘叠放店内横幅，下方接店铺信息和山茶花系列商品。商户资料、评分、价格及销量为样机展示示意。"
           }
         },
         {
@@ -16117,51 +16103,27 @@
           }
         },
         {
-          "id": "N042-A05",
-          "type": "image",
-          "src": "/media/cases/N042/small-c9ca76e1c2.webp",
-          "layout": "full",
-          "width": 1350,
-          "height": 2045,
-          "provenance": {
-            "sourceType": "psd",
-            "sourcePsd": "N042-r6-small.psd",
-            "extractionMethod": "改六原板置入对应平台内屏与分层手机样机",
-            "assetId": "N042-A05",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "c9ca76e1c2c992a3e9d92ad63da120b16f0660f1b36e301279d9b77f9470d307",
-            "classification": "final_design",
-            "finalWorkVerified": true
-          },
-          "section": {
-            "eyebrow": "美团外卖",
-            "title": "美团小图招牌",
-            "description": "小图招牌下接店铺头像和点单列表。部分商户资料、价格及销量为样机展示示意。"
-          }
-        },
-        {
           "id": "N042-A06",
           "type": "image",
-          "src": "/media/cases/N042/large-36a18daba4.webp",
+          "src": "/media/cases/N042/meituan-store-199f1210c6.webp",
           "layout": "full",
-          "width": 1350,
-          "height": 2045,
+          "width": 1500,
+          "height": 2100,
           "provenance": {
             "sourceType": "psd",
-            "sourcePsd": "N042-r6-large.psd",
-            "extractionMethod": "改六原板置入对应平台内屏与分层手机样机",
+            "sourcePsd": "N042山茶花美团首屏.psd",
+            "extractionMethod": "改六原生画板 04、02、01、07、08 分别置入已确认的美团外卖首屏版式，再换入 T24315 (8) 分层 PSD。",
             "assetId": "N042-A06",
-            "width": 1350,
-            "height": 2045,
-            "sha256": "36a18daba41a114af725ed8a14e2a7781e303cacb90437da81508345101911b4",
+            "width": 1500,
+            "height": 2100,
+            "sha256": "199f1210c62f6fc38b3795c6a4dda2701a28345fee04a7cec105c626de6de7a7",
             "classification": "final_design",
             "finalWorkVerified": true
           },
           "section": {
             "eyebrow": "美团外卖",
-            "title": "大图招牌与店内横幅",
-            "description": "大图招牌给三杯饮品留出更多高度，店内横幅与圆角头像沿用系列视觉。部分商户资料、价格及销量为样机展示示意。"
+            "title": "山茶花系列店铺首屏",
+            "description": "大图招牌下缘叠放店内横幅，下方接店铺信息和山茶花系列商品。商户资料、评分、价格及销量为样机展示示意。"
           }
         }
       ]
