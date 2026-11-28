@@ -19170,6 +19170,220 @@
       ],
       "published": true,
       "includeInPortfolioPdf": false
+    },
+    {
+      "id": "N090",
+      "brandName": "春莱",
+      "projectName": "2025 春节海报 · 除夕到元宵",
+      "intro": "春莱为 2025 年春节制作十张节日海报。除夕到初八以植物插画、中泰双语祝词和日期日签串联，最后以独立版式的元宵节海报收尾。",
+      "business": "branding",
+      "categories": [
+        "drinks",
+        "ip"
+      ],
+      "primaryIndustry": "茶饮",
+      "media": [
+        {
+          "id": "N090-ny25-01",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-01-6454433cb0.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-01",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "6454433cb0043603dee52362940d7334c2a7cf674497fe9e1d2ebfddb3102ed4",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 1,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词及泰文日期标识，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-02",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-02-c01a28a32d.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-02",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "c01a28a32d3b61d8a747cece0c301aca7d62792f63733b0d7de054d1f8dbe51e",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 2,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词及泰文日期标识，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-03",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-03-8040ba63c8.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-03",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "8040ba63c84f87f8cd31d0f888b1683c47e0765dea1ecf2b2b19d1c8ec3af51b",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 3,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-04",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-04-f1f1bed8fb.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-04",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "f1f1bed8fb3d91ccd86ec0e0ef06431989b94eb273eab66cd98f18e692e45878",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 4,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-05",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-05-8bbb653fdd.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-05",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "8bbb653fdd661e8f6388bf0ccdc4f6813b36d5be4bc643f7273374397efd9490",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 5,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-06",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-06-1a784a90d1.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-06",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "1a784a90d1d4a0473c0bf2eeeee5768f1790522ef9d0bd1244894437fbaa76cc",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 6,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-07",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-07-e3653d066a.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-07",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "e3653d066a416ca7ad454d921dd00d520ec49affcfff7e086447a0724ae3ec9e",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 7,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-08",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-08-8106e7b948.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-08",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "8106e7b9480f1237cc9aef7624d683929a9395e8874d365fbcbb38f1decfffb8",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 8,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-09",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-09-222df140ee.webp",
+          "layout": "full",
+          "width": 2000,
+          "height": 3000,
+          "provenance": {
+            "assetId": "N090-ny25-09",
+            "width": 2000,
+            "height": 3000,
+            "sha256": "222df140eea7e406236f7cc51430540539ce5b4819c751730dceb575a0d071f7",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceType": "ai",
+            "sourceAi": "/硬盘备份/春莱2025/02 春莱/01 春莱稿件源文件/250125-春莱-春节期间节假日海报10个/250125-春莱-春节期间节假日海报10个.ai",
+            "sourceArtboard": 9,
+            "extractionMethod": "使用原字体修正泰文蛇年祝词，从原 Illustrator 画板导出并转为 WebP。"
+          }
+        },
+        {
+          "id": "N090-ny25-10",
+          "type": "image",
+          "src": "/media/cases/N090/new-year-2025-10-04e9943254.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N090-ny25-10",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "04e99432546a84c5b43288d0a0e2e29c65fd6c140136f73997555342a3cdca41",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourceObject": "250125-春莱-春节期间节假日海报10个-10.jpg",
+            "extractionMethod": "元宵节原交付 JPG 按原构图转为 sRGB WebP。"
+          }
+        }
+      ],
+      "published": true,
+      "includeInPortfolioPdf": false
     }
   ],
   "defaultOrder": [
@@ -19236,6 +19450,7 @@
     "N087",
     "N088",
     "N089",
+    "N090",
     "N051",
     "N060",
     "N068",
