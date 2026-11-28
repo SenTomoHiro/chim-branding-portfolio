@@ -15335,6 +15335,50 @@
           }
         },
         {
+          "id": "N043-teaser-blue",
+          "type": "image",
+          "src": "/media/cases/N043/teaser-blue-9707b24a1d.webp",
+          "layout": "full",
+          "width": 1123,
+          "height": 1684,
+          "provenance": {
+            "assetId": "N043-teaser-blue",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250617-春莱-杨梅/250627-春莱-杨梅-预告海报.ai",
+            "extractionMethod": "Illustrator 原画板 3 导出蓝底预告，对照同版原交付 JPG。",
+            "width": 1123,
+            "height": 1684,
+            "sha256": "9707b24a1d4cc96ec9d482cda5b1d3c02fe474aedd0b259cc094b0238cda5ff5",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "section": {
+            "title": "杨梅熟了 · 新品预告",
+            "description": "蓝底预告用杨梅造型的品牌角色与「新品预告」印章预热。"
+          }
+        },
+        {
+          "id": "N043-label",
+          "type": "image",
+          "src": "/media/cases/N043/label-ddd5c2347f.webp",
+          "layout": "full",
+          "width": 2523,
+          "height": 573,
+          "provenance": {
+            "assetId": "N043-label",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250617-春莱-杨梅/250617-春莱-杨梅-杯贴-改4.pdf",
+            "extractionMethod": "从原 PDF 第 1 画板导出稿件图层，三款杯贴按原顺序并排。",
+            "width": 2523,
+            "height": 573,
+            "sha256": "ddd5c2347f68a69f20ad8d6d394ca1b96bf10129c9b4b1154f1db1b1f35e9779",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "section": {
+            "title": "杨梅系列杯贴",
+            "description": "红、蓝、黄三款杯贴以杨梅果实和白色品牌角色为主，搭配中泰双语字样。"
+          }
+        },
+        {
           "id": "N043-A03",
           "type": "image",
           "src": "/media/cases/N043/N043-dp-0.webp",
