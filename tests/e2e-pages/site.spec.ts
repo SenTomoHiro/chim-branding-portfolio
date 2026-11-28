@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { casePath } from "../../lib/case-route";
-import { fetchOfficialContent } from "../helpers/official-content";
+import { readFileSync } from "node:fs";
+import type { ContentData } from "../../lib/types";
 
 const base = "/chim-branding-portfolio";
-const content = await fetchOfficialContent();
+const content = JSON.parse(readFileSync(new URL("../../data/content.json", import.meta.url), "utf8")) as ContentData;
 
 test("public pages expose no PDF download links", async ({ page }) => {
   const errors: string[] = [];
@@ -68,7 +69,7 @@ test("Pages basePath keeps filtered close return position and direct-detail fall
 
 test("runtime content retries after a fetch failure", async ({ page }) => {
   let attempts = 0;
-  await page.route("**/__content-origin/data/content.json*", async (route) => {
+  await page.route("**/chim-branding-portfolio/data/content.json*", async (route) => {
     attempts += 1;
     if (attempts === 1) await route.fulfill({ status: 503, body: "Unavailable" });
     else await route.fulfill({ json: content });
@@ -80,15 +81,15 @@ test("runtime content retries after a fetch failure", async ({ page }) => {
   expect(attempts).toBe(2);
 });
 
-test("a new case and its media appear through the generic route without rebuilding Pages", async ({ page }) => {
+test("legacy generic routes resolve snapshot media on the Pages origin", async ({ page }) => {
   const fixture = structuredClone(content);
   const source = fixture.cases.find((item) => item.id === "N013")!;
   fixture.cases.push({ ...source, id: "NEW-RUNTIME", brandName: "Runtime Fixture", projectName: "No Build", published: true });
   fixture.defaultOrder.push("NEW-RUNTIME");
-  await page.route("**/__content-origin/data/content.json*", (route) => route.fulfill({ json: fixture }));
+  await page.route("**/chim-branding-portfolio/data/content.json*", (route) => route.fulfill({ json: fixture }));
   await page.goto(`${base}/work/?id=NEW-RUNTIME`);
   await expect(page.getByRole("heading", { name: "Runtime Fixture · No Build" })).toBeVisible();
   const sourceUrl = await page.locator(".detailHero img").getAttribute("src");
-  expect(sourceUrl).toContain("/__content-origin/public/media/");
-  expect(sourceUrl).not.toContain(`${base}/media/`);
+  expect(sourceUrl).toContain(`${base}/site-next/images/media/`);
+  await expect(page.locator(".detailHero img")).toHaveJSProperty("complete", true);
 });

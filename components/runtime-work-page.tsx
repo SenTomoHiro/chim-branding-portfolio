@@ -25,7 +25,7 @@ export function RuntimeWorkPage() {
 
   useEffect(() => {
     if (!current) return;
-    document.title = `${caseFullTitle(current)} — CHIM`;
+    document.title = `CHIM 晴和｜${caseFullTitle(current)}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", current.intro);
   }, [current]);
 

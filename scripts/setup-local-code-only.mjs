@@ -1,10 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const expectedRepository = /(?:github\.com[/:])SenTomoHiro\/chim-branding-portfolio(?:\.git)?$/;
 const patterns = [
-  "/*", "!/*/", "/.github/", "/app/", "/components/", "/lib/", "/pages-static/", "/public/", "!/public/media/cases/", "/scripts/", "/tests/",
+  "/*", "!/*/", "/.github/", "/app/", "/components/", "/data/corridor.json", "/lib/", "/pages-static/", "/public/", "!/public/media/cases/", "/scripts/", "/tests/",
 ];
 
 function git(args, options = {}) {
@@ -36,7 +36,10 @@ git(["sparse-checkout", "init", "--no-cone"], { cwd: destination });
 git(["sparse-checkout", "set", "--no-cone", "--stdin"], { cwd: destination, input: `${patterns.join("\n")}\n` });
 git(["checkout", "main"], { cwd: destination });
 
-for (const relative of ["data", "public/media/cases", "output"]) {
+const dataDirectory = path.join(destination, "data");
+if (existsSync(dataDirectory) && readdirSync(dataDirectory).some(name => name !== "corridor.json"))
+  throw new Error("code-only clone 检出了额外的数据文件。");
+for (const relative of ["public/media/cases", "output"]) {
   if (existsSync(path.join(destination, relative))) throw new Error(`code-only clone 仍包含禁止路径：${relative}`);
 }
 if (git(["config", "--get", "remote.origin.promisor"], { cwd: destination }) !== "true") throw new Error("partial clone promisor 配置缺失。");

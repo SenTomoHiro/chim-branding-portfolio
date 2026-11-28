@@ -2,8 +2,10 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { prepareUpload } from "./prepare-upload";
 import { AdminDashboard } from "./admin-dashboard";
 import { AdminHeader } from "./admin-header";
+import { CorridorImages } from "./corridor-images";
 import { CaseForm } from "./case-form";
 import { PdfAdmin } from "./pdf-admin";
 import type { PdfGenerator } from "./pdf-generation-panel";
@@ -14,7 +16,8 @@ import { pdfUrl } from "@/lib/pdf-path";
 import { clearPdfPending, getPdfPending, isPdfPendingExpired, PDF_PENDING_TIMEOUT_MS, savePdfPending, type PdfPendingRequest } from "@/lib/pdf-pending";
 import type { ContentData } from "@/lib/types";
 
-const api = "https://api.github.com/repos/SenTomoHiro/chim-branding-portfolio";
+import { repositoryApi as api, adminBranch, writeRepositoryFile } from "./repository-file";
+
 const contentPath = "data/content.json";
 const cachePath = "data/pdf-cache.json";
 type RemoteFile = { content: string; sha: string };
@@ -25,7 +28,6 @@ const session = () => typeof window === "undefined" ? moduleSession : ((window a
 const setSession = (next: AdminSession) => { moduleSession = next; if (typeof window !== "undefined") (window as typeof window & { __chimAdminSession?: AdminSession }).__chimAdminSession = next; };
 
 const decode = <T,>(value: string) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\n/g, "")), (character) => character.charCodeAt(0)))) as T;
-const base64 = (bytes: Uint8Array) => { let result = ""; for (let index = 0; index < bytes.length; index += 0x8000) result += String.fromCharCode(...bytes.subarray(index, index + 0x8000)); return btoa(result); };
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const responseError = async (response: Response, fallback: string) => { const body = await response.json().catch(() => ({})) as { message?: string }; return `${fallback}（HTTP ${response.status}${body.message ? `：${body.message}` : ""}）`; };
 
@@ -43,23 +45,26 @@ export function GitHubAdmin() {
   const headers = () => ({ Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" });
 
   async function save(next: ContentData, message: string) {
-    const response = await fetch(`${api}/contents/${contentPath}`, { method: "PUT", headers: { ...headers(), "Content-Type": "application/json" }, body: JSON.stringify({ message, content: base64(new TextEncoder().encode(`${JSON.stringify(next, null, 2)}\n`)), sha, branch: "main" }) });
-    if (response.status === 409 || response.status === 422) throw new Error("内容已发生变化，未覆盖。请重新连接后再保存。");
-    if (!response.ok) throw new Error("提交失败：请确认 Token 仍有 Contents 写入权限。");
-    const result = await response.json() as { content: { sha: string } };
-    setSession({ token, data: next, cache, sha: result.content.sha }); setData(next); setSha(result.content.sha);
+    const nextSha = await writeRepositoryFile({
+      path: contentPath, branch: adminBranch, headers: headers(), message, sha,
+      bytes: new TextEncoder().encode(JSON.stringify(next, null, 2) + "\n"),
+    });
+    setSession({ token, data: next, cache, sha: nextSha }); setData(next); setSha(nextSha);
   }
 
   async function upload(file: File, caseId: string): Promise<UploadedMedia> {
-    if (file.size < 1 || file.size > 25 * 1024 * 1024) throw new Error("文件大小必须在 25MB 以内");
+    if (!file.size) throw new Error("文件为空");
     const type = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") ? "image" : undefined;
     if (!type) throw new Error("仅支持图片、MP4 或 WebM");
+    if (type === "video" && file.size > 25 * 1024 * 1024) throw new Error("视频必须在 25MiB 以内");
+    const prepared = type === "image" ? await prepareUpload(file) : { file, width: undefined, height: undefined, note: undefined };
+    file = prepared.file;
     const safeId = caseId.replace(/[^a-zA-Z0-9_-]/g, "-") || "new-case";
     const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || (type === "video" ? "mp4" : "webp");
     const path = `public/media/cases/${safeId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    const response = await fetch(`${api}/contents/${path}`, { method: "PUT", headers: { ...headers(), "Content-Type": "application/json" }, body: JSON.stringify({ message: `Upload media for ${safeId}`, content: base64(new Uint8Array(await file.arrayBuffer())), branch: "main" }) });
-    if (!response.ok) throw new Error("媒体上传失败");
-    return { type, src: `/${path.replace("public/", "")}` };
+    await writeRepositoryFile({ path, branch: adminBranch, headers: headers(),
+      bytes: new Uint8Array(await file.arrayBuffer()), message: `Upload media for ${safeId}` });
+    return { type, src: `/${path.replace("public/", "")}`, width: prepared.width, height: prepared.height, note: prepared.note };
   }
 
   const persistence = useMemo<AdminPersistence>(() => ({
@@ -114,8 +119,8 @@ export function GitHubAdmin() {
     const access = await fetch(api, { headers: headers() });
     if (!access.ok) { setStatus(access.status === 401 ? "Token 无效" : "无权访问此仓库；请检查 Contents 权限。"); return; }
     const [contentResponse, cacheResponse] = await Promise.all([
-      fetch(`${api}/contents/${contentPath}?ref=main`, { headers: headers(), cache: "no-store" }),
-      fetch(`${api}/contents/${cachePath}?ref=main`, { headers: headers(), cache: "no-store" }),
+      fetch(`${api}/contents/${contentPath}?ref=${encodeURIComponent(adminBranch)}`, { headers: headers(), cache: "no-store" }),
+      fetch(`${api}/contents/${cachePath}?ref=${encodeURIComponent(adminBranch)}`, { headers: headers(), cache: "no-store" }),
     ]);
     if (!contentResponse.ok) { setStatus("无法读取正式内容文件。"); return; }
     const file = await contentResponse.json() as RemoteFile;
@@ -126,11 +131,11 @@ export function GitHubAdmin() {
   }
   function logout() { setSession({ token: "", cache: EMPTY_PDF_CACHE, sha: "" }); setToken(""); setData(undefined); setCache(EMPTY_PDF_CACHE); setSha(""); setStatus(""); }
 
-  if (!data) return <main className="loginPage"><form onSubmit={(event) => { event.preventDefault(); void connect(); }}><p>CHIM® / Admin</p><h1>案例管理</h1><label>Fine-grained personal access token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="off" required /></label><p className="fieldHint">仅限此仓库；权限只需 Contents: Read and write。Token 仅保存在当前页面内存中。</p><button disabled={!token}>{status.includes("正在") ? "连接中…" : "连接 GitHub"}</button>{status && <p className="formError">{status}</p>}</form></main>;
+  if (!data) return <main className="loginPage"><form onSubmit={(event) => { event.preventDefault(); void connect(); }}><p>CHIM 晴和 / Admin</p><h1>案例管理</h1><label>Fine-grained personal access token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="off" required /></label><p className="fieldHint">仅限此仓库；权限只需 Contents: Read and write。Token 仅保存在当前页面内存中。</p><button disabled={!token}>{status.includes("正在") ? "连接中…" : "连接 GitHub"}</button>{status && <p className="formError">{status}</p>}</form></main>;
 
   let content: React.ReactNode;
   if (/\/admin\/pdf\/?$/.test(pathname)) content = <PdfAdmin initial={data} cache={cache} persistence={persistence} generatePdf={generatePdf} />;
   else if (isCaseEditor) { const item = id ? data.cases.find((entry) => entry.id === id) : undefined; content = <CaseForm key={id || "new"} initial={isNew ? undefined : item} persistence={persistence} generatePdf={generatePdf} pdfCacheEntry={id ? cache.targets[`case:${id}`] : undefined} />; }
-  else content = <AdminDashboard initial={data} persistence={persistence} />;
+  else content = <><AdminDashboard initial={data} persistence={persistence} /><CorridorImages token={token} /></>;
   return <><AdminHeader onLogout={logout} />{content}</>;
 }

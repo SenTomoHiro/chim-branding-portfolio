@@ -1,0 +1,129 @@
+import gsap from "gsap";
+import { CustomEase } from "gsap/CustomEase";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { startSiteScroll } from "./scroll";
+import { prepareCorridor } from "./corridor-motion";
+
+const readyEvent = "site-next:ready";
+const sessionKey = "site-next:entered";
+
+function startMotion(root: HTMLElement) {
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  const curve = getComputedStyle(root).getPropertyValue("--ease-out");
+  const ease = CustomEase.create("site-next-out", curve.slice(curve.indexOf("(") + 1, curve.indexOf(")")));
+  const media = gsap.matchMedia();
+  media.add({
+    desktop: "(min-width: 1024px)",
+    mobile: "(max-width: 1023.98px)",
+    reduced: "(prefers-reduced-motion: reduce)",
+  }, context => {
+    const desktop = context.conditions?.desktop === true;
+    if (context.conditions?.reduced) return prepareCorridor(root, desktop, true);
+    const hero = root.querySelector<HTMLElement>(".sn-hero")!;
+    const card = root.querySelector<HTMLElement>(".sn-card")!;
+    const nav = root.querySelector<HTMLElement>(".sn-nav")!;
+    const width = () => hero.clientWidth;
+    const height = () => hero.clientHeight;
+    const cardHeight = () => desktop ? Math.min(300, height() / 3) : width() * .55 * .72;
+    const scroll = startSiteScroll();
+
+    // Drop the CSS pre-hydration transform before GSAP reads the transform matrix.
+    gsap.set(card, { transform: "none" });
+    const timeline = gsap.timeline({ scrollTrigger: {
+      trigger: hero, start: "top top", end: desktop ? "+=100%" : () => "+=" + Math.round(height() * .3),
+      scrub: desktop ? .5 : true, pin: desktop, anticipatePin: desktop ? 1 : 0,
+      invalidateOnRefresh: true,
+      onUpdate: ({ progress }) => {
+        if (progress > .07) nav.classList.add("is-hidden");
+        if (progress < .02) nav.classList.remove("is-hidden");
+      },
+    } });
+    // On mobile the section scrolls normally. Offset its movement on the card alone
+    // so the expanding image stays centered without pinning the page.
+    timeline.fromTo(card, { y: () => height() / 2 }, {
+      y: () => height() / 2 + (desktop ? 0 : Math.round(height() * .3)),
+      ease: "none", duration: 1,
+    }, 0);
+    timeline.fromTo(card, {
+      xPercent: -50, yPercent: -50, x: () => width() / 2,
+      width: () => desktop ? cardHeight() * 43 / 20 : width() * .55,
+      height: cardHeight, borderRadius: 12,
+    }, {
+      x: () => width() / 2,
+      width: () => desktop ? width() + 40 : width() * .92,
+      height: () => desktop ? height() + 40 : width() * .92 * .72,
+      borderRadius: desktop ? 0 : 12, ease, duration: 1,
+    }, 0);
+    timeline.to(root.querySelectorAll(".sn-title, .sn-note"), { autoAlpha: 0, duration: .34, ease }, 0);
+    // Keep the column division legible across the picture until the very last part of the expansion.
+    timeline.to(root.querySelector(".sn-rule"), { autoAlpha: 0, duration: .06, ease: "none" }, .94);
+    const stopCorridor = prepareCorridor(root, desktop, false);
+    ScrollTrigger.refresh();
+    scroll.resize();
+    return () => {
+      stopCorridor?.();
+      nav.classList.remove("is-hidden");
+      scroll.stop();
+    };
+  });
+  return () => media.revert();
+}
+
+export function prepareHero(root: HTMLElement) {
+  const previous = history.scrollRestoration;
+  history.scrollRestoration = "manual";
+  const reset = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  reset();
+  const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) reset(); };
+  window.addEventListener("pageshow", onPageShow);
+  const loader = root.querySelector<HTMLElement>(".sn-loader")!;
+  const photo = root.querySelector<HTMLImageElement>("picture img")!;
+  const control = new AbortController();
+  let stopMotion: (() => void) | undefined;
+  root.addEventListener(readyEvent, () => { reset(); stopMotion = startMotion(root); }, { once: true, signal: control.signal });
+  let done = false;
+  let timer: number | undefined;
+  function finish() {
+    if (control.signal.aborted || done) return;
+    done = true;
+    window.clearTimeout(timer);
+    loader.hidden = true;
+    try { sessionStorage.setItem(sessionKey, "1"); } catch { /* Storage can be disabled. */ }
+    root.dispatchEvent(new CustomEvent(readyEvent));
+  }
+
+  let seen = false;
+  try { seen = sessionStorage.getItem(sessionKey) === "1"; } catch { /* Still bounded by the deadline. */ }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (seen || reduce.matches) finish();
+  else {
+    loader.hidden = false;
+    const started = performance.now();
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    // For the initial document the cap includes parsing and hydration. SPA entries get their own deadline.
+    const direct = nav && new URL(nav.name).pathname === location.pathname;
+    timer = window.setTimeout(finish, Math.max(0, 2500 - (direct ? started : 0)));
+    reduce.addEventListener("change", e => { if (e.matches) finish(); }, { signal: control.signal });
+    const poster = new Image();
+    poster.src = root.querySelector("video")!.poster;
+    let loaded = 0;
+    for (const image of [photo, poster]) {
+      image.decode().then(() => {
+        if (done || control.signal.aborted) return;
+        loaded++;
+        const percent = loaded * 50;
+        loader.style.setProperty("--progress", String(loaded / 2));
+        loader.setAttribute("aria-valuenow", String(percent));
+        loader.querySelector(".sn-count")!.textContent = String(percent);
+        if (loaded === 2) finish();
+      }).catch(() => { /* A failed image contributes no progress. The deadline releases the page. */ });
+    }
+  }
+  return () => {
+    control.abort();
+    window.clearTimeout(timer);
+    window.removeEventListener("pageshow", onPageShow);
+    stopMotion?.();
+    history.scrollRestoration = previous;
+  };
+}

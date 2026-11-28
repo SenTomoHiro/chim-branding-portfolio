@@ -5,10 +5,10 @@ import { CATEGORY_ROUTES } from "@/lib/taxonomy";
 import type { CaseCategory } from "@/lib/types";
 
 const pageContent: Record<CaseCategory, { title: string; subtitle: string; description: string }> = {
-  food: { title: "Food Branding", subtitle: "餐饮品牌案例", description: "CHIM 餐饮品牌设计案例。" },
-  drinks: { title: "Drinks Branding", subtitle: "饮品品牌案例", description: "CHIM 饮品品牌设计案例。" },
-  ip: { title: "IP Design", subtitle: "IP设计案例", description: "CHIM IP 设计案例。" },
-  other: { title: "Other Works", subtitle: "其他品牌案例", description: "CHIM 其他消费品牌设计案例。" },
+  food: { title: "Food Branding", subtitle: "餐饮品牌案例", description: "CHIM 晴和 餐饮品牌设计案例。" },
+  drinks: { title: "Drinks Branding", subtitle: "饮品品牌案例", description: "CHIM 晴和 饮品品牌设计案例。" },
+  ip: { title: "IP Design", subtitle: "IP设计案例", description: "CHIM 晴和 IP 设计案例。" },
+  other: { title: "Other Works", subtitle: "其他品牌案例", description: "CHIM 晴和 其他消费品牌设计案例。" },
 };
 
 const getCategory = (value: string) => CATEGORY_ROUTES.includes(value as CaseCategory) ? value as CaseCategory : undefined;

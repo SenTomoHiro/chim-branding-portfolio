@@ -8,20 +8,15 @@ const basePath = "/chim-branding-portfolio";
 
 async function build() {
   await new Promise<void>((resolve, reject) => {
-    const child = spawn(process.execPath, [path.join(root, "scripts", "build-pages.mjs")], { cwd: root, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_CONTENT_ORIGIN: "http://localhost:3200/__content-origin" } });
+    const child = spawn(process.execPath, [path.join(root, "scripts", "build-pages.mjs")], { cwd: root, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_BASE_PATH: basePath } });
     child.once("error", reject); child.once("exit", (code) => code === 0 ? resolve() : reject(new Error(`Pages build exited with ${code}`)));
   });
 }
 
 await build();
 const out = path.join(root, "out");
-const officialContentResponse = await fetch("https://raw.githubusercontent.com/SenTomoHiro/chim-branding-portfolio/main/data/content.json", { cache: "no-store" });
-if (!officialContentResponse.ok) throw new Error(`Official content fetch failed: ${officialContentResponse.status}`);
-const officialContent = await officialContentResponse.text();
 const server = createServer(async (request, response) => {
   const url = new URL(request.url || "/", "http://localhost");
-  if (url.pathname === "/__content-origin/data/content.json") { response.setHeader("Content-Type", "application/json"); response.end(officialContent); return; }
-  if (url.pathname.startsWith("/__content-origin/public/media/")) { response.writeHead(302, { location: `https://raw.githubusercontent.com/SenTomoHiro/chim-branding-portfolio/main${url.pathname.slice("/__content-origin".length)}` }); response.end(); return; }
   const pathname = decodeURIComponent(url.pathname).replace(new RegExp(`^${basePath}`), "") || "/";
   const candidate = path.join(out, path.extname(pathname) ? pathname : `${pathname.endsWith("/") ? pathname : `${pathname}/`}index.html`);
   const file = path.resolve(candidate);

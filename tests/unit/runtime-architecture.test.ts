@@ -11,15 +11,16 @@ describe("runtime content architecture", () => {
     expect(contentMediaUrl("/favicon.svg")).toBe("/favicon.svg");
   });
 
-  it("keeps Pages builds free of PDF generation, case media, and Chromium", () => {
+  it("deploys changed content and media while generating PDFs separately", () => {
     expect(read("scripts/build-pages.mjs")).not.toContain("generate-pdfs.mjs");
-    expect(read("scripts/build-pages.mjs")).toContain("mediaRoot");
+    expect(read("app/data/content.json/route.ts")).toContain("force-static");
     const workflow = read(".github/workflows/deploy-pages.yml");
     expect(workflow).not.toContain("repository_dispatch");
     expect(workflow).not.toContain("playwright install");
-    expect(workflow).toContain("data/content.json");
+    expect(workflow).not.toContain("- data/content.json");
     expect(workflow).toContain("data/pdf-cache.json");
-    expect(workflow).toContain("public/media/cases/**");
+    expect(workflow).not.toContain("- public/media/cases/**");
+    expect(workflow).toContain("node scripts/build-images.mjs");
   });
 
   it("generates PDFs in a dedicated single-target workflow", () => {

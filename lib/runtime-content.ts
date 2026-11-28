@@ -2,16 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { renumberChapters } from "./chapters";
-import { contentOrigin } from "./origins";
+import mediaUrls from "./deployed-media.json";
+import { assetPath } from "./site-path";
+import { getContentOrigin } from "./origins";
 import type { ContentData } from "./types";
 
 export function runtimeContentUrl() {
-  return `${contentOrigin}/data/content.json`;
+  return process.env.NODE_ENV === "production" ? assetPath("/data/content.json") : `${getContentOrigin()}/data/content.json`;
 }
 
 export function contentMediaUrl(source: string) {
   if (!source.startsWith("/media/") || source.startsWith("//")) return source;
-  return `${contentOrigin}/public${source}`;
+  return process.env.NODE_ENV === "production" ? assetPath((mediaUrls as Record<string, string>)[source] || source) : `${getContentOrigin()}/public${source}`;
 }
 
 export async function fetchRuntimeContent(signal?: AbortSignal): Promise<ContentData> {

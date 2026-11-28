@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "Next Han Serif";
+  src: url("./title.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+4F5C, U+54C1, U+724C, U+8BA1, U+8BBE, U+9009, U+96C6;
+}
+
+@font-face {
+  font-family: "Next Han Sans";
+  src: url("./text.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+3002, U+4E00, U+4ECE, U+4F5C, U+5230, U+5355, U+54C1, U+5BB6, U+5E97, U+5F20, U+5F71, U+6444, U+83DC, U+9910, U+996E, U+FF0C;
+}
+
+@font-face {
+  font-family: "Next Instrument";
+  src: url("./display.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+@font-face {
+  font-family: "Next Space";
+  src: url("./latin.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+@font-face {
+  font-family: "Next Han Serif";
+  src: url("./corridor.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+00D7, U+4E0A, U+4E4E, U+4E5D, U+4E8B, U+5386, U+540E, U+5496, U+5561, U+5821, U+5927, U+5976, U+5B50, U+5C0F, U+5C71, U+5E74, U+5E90, U+5FC3, U+6155, U+62B9, U+6625, U+6CF0, U+6E2F, U+725B, U+73CD, U+771F, U+793E, U+7D2B, U+80E1, U+82B1, U+8336, U+8393, U+83B1, U+84DD, U+8C37, U+90D1, U+957F, U+963F, U+9647, U+9662, U+9A84, U+9E2D;
+}

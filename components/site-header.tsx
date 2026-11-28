@@ -5,7 +5,7 @@ import type { Business, CaseCategory } from "@/lib/types";
 
 export function SiteHeader({ business = "branding", category, detail = false }: { business?: Business; category?: CaseCategory; detail?: boolean }) {
   return <header className={`siteHeader ${detail ? "detailHeader" : ""}`}>
-    <Link className="wordmark" href="/" aria-label="CHIM 首页">CHIM<span>®</span></Link>
+    <Link className="wordmark" href="/" aria-label="CHIM 晴和 首页">CHIM 晴和<span>®</span></Link>
     <div className="headerActions">
       <div className="siteNavigation">
         <nav className="businessNav" aria-label="所属业务">

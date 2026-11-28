@@ -5,9 +5,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - data/content.json
       - data/pdf-cache.json
-      - public/media/cases/**
   workflow_dispatch:
 
 permissions:
@@ -30,10 +28,21 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build:pages
+      - name: Restore generated image variants
+        uses: actions/cache@v4
+        with:
+          path: public/site-next/images
+          key: images-${{ runner.os }}-${{ hashFiles('scripts/build-images.mjs', 'scripts/site-next/encode-image.mjs', 'package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            images-${{ runner.os }}-${{ hashFiles('scripts/build-images.mjs', 'scripts/site-next/encode-image.mjs', 'package-lock.json') }}-
+      - name: Build responsive images
+        run: node scripts/build-images.mjs
+      - name: Build works thumbnails
+        run: npm run images:works
+      - name: Export static pages
+        run: node scripts/build-pages.mjs
         env:
           NEXT_PUBLIC_BASE_PATH: /chim-branding-portfolio
-          NEXT_PUBLIC_CONTENT_ORIGIN: https://raw.githubusercontent.com/SenTomoHiro/chim-branding-portfolio/main
           NEXT_PUBLIC_PDF_ORIGIN: https://github.com/SenTomoHiro/chim-branding-portfolio/releases/download/pdf-cache
           SITE_URL: https://sentomohiro.github.io/chim-branding-portfolio
       - uses: actions/upload-pages-artifact@v4

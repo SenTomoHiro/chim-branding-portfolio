@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useEffect, useMemo, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   addChapter, groupBodyAssets, insertAssetInGroup, moveAssetToGroup,
   moveAssetWithinGroup, moveAssetWithinGroupTo, moveChapter, removeChapter,
@@ -50,6 +50,12 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
   const [savedItem, setSavedItem] = useState(initial || empty);
   const [pending, setPending] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const previews = useRef(new Map<string, string>());
+  useEffect(() => {
+    const urls = previews.current;
+    return () => { for (const url of urls.values()) URL.revokeObjectURL(url); urls.clear(); };
+  }, []);
+  const [uploadNotes, setUploadNotes] = useState<Record<string, string>>({});
   const [uploadProgress, setUploadProgress] = useState("");
   const [status, setStatus] = useState(initial ? "已保存" : "有未保存修改");
   const [chapterDraft, setChapterDraft] = useState<ChapterDraft | null>(null);
@@ -90,16 +96,21 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
     const queued = Array.from(files || []);
     if (!queued.length) return;
     setUploading(true);
-    try {
-      for (let index = 0; index < queued.length; index += 1) {
-        setUploadProgress(`正在上传 ${index + 1} / ${queued.length}`);
-        const body = await persistence.upload(queued[index], item.id || `C${Date.now()}`);
-        const asset: CaseMedia = { id: `upload-${Date.now()}-${crypto.randomUUID().slice(0, 6)}`, type: body.type, src: body.src, layout: "full", width: body.width, height: body.height };
-        setItem((current) => ({ ...current, media: replaceCaseBodyMedia(current, insertAssetInGroup(getCaseBodyMedia(current), asset, groupId)) }));
+    const errors: string[] = [];
+    for (const [index, file] of queued.entries()) {
+      setUploadProgress(`正在上传 ${index + 1} / ${queued.length}`);
+      try {
+        const body = await persistence.upload(file, item.id);
+        const asset: CaseMedia = { id: `upload-${crypto.randomUUID()}`, type: body.type, src: body.src, layout: "full", width: body.width, height: body.height };
+        previews.current.set(asset.id, URL.createObjectURL(file));
+        if (body.note) setUploadNotes(previous => ({ ...previous, [asset.id]: body.note! }));
+        setItem(current => ({ ...current, media: replaceCaseBodyMedia(current, insertAssetInGroup(getCaseBodyMedia(current), asset, groupId)) }));
+      } catch (error) {
+        errors.push(file.name + "：" + (error instanceof Error ? error.message : "上传失败"));
       }
-      setUploadProgress(`已上传 ${queued.length} 个文件`);
-    } catch (error) { alert(error instanceof Error ? error.message : "上传失败"); }
-    finally { setUploading(false); }
+    }
+    setUploadProgress([`已上传 ${queued.length - errors.length} 个文件`, ...errors].join(" · "));
+    setUploading(false);
   }
 
   function openChapterDraft(assetId?: string) {
@@ -131,14 +142,15 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
     const index = item.media.findIndex((entry) => entry.id === asset.id);
     const role = mediaRole(item.media, asset);
     const isBody = !role;
+    const preview = previews.current.get(asset.id) || contentMediaUrl(asset.src);
     const moveByOffset = (offset: -1 | 1) => isBody
       ? transformBody((body) => moveAssetWithinGroup(body, asset.id, offset))
       : setItem((current) => ({ ...current, media: moveIdByOffset(current.media, asset.id, offset) }));
     return <Fragment key={asset.id}>
       {chapterDraft?.assetId === asset.id && <ChapterCreate draft={chapterDraft} candidates={chapterCandidates} media={item.media} onChange={setChapterDraft} onCreate={createChapter} onCancel={() => setChapterDraft(null)} />}
       <article data-media-id={asset.id} data-media-role={role} {...sortable.rowProps(asset.id)}>
-        <div className="assetPreview">{asset.type === "video" ? <video src={contentMediaUrl(asset.src)} controls playsInline /> : <Image src={contentMediaUrl(asset.src)} alt={`媒体 ${index + 1} 预览`} fill sizes="160px" />}</div>
-        <div className="mediaDetails"><strong><button type="button" className="dragHandle" aria-label={`拖动媒体 ${index + 1}`} {...sortable.handleProps(asset.id)}>⠿</button> 媒体 {index + 1} {role && <span className="mediaRoleBadge">{role === "cover" ? "封面" : "详情页首图"}</span>}</strong><span title={asset.src}>{asset.src}</span>{asset.provenance && <small title={asset.provenance.extractionMethod}>来源 {asset.provenance.assetId}</small>}</div>
+        <div className="assetPreview">{asset.type === "video" ? <video src={preview} controls playsInline /> : <Image src={preview} alt={`媒体 ${index + 1} 预览`} fill sizes="160px" />}</div>
+        <div className="mediaDetails"><strong><button type="button" className="dragHandle" aria-label={`拖动媒体 ${index + 1}`} {...sortable.handleProps(asset.id)}>⠿</button> 媒体 {index + 1} {role && <span className="mediaRoleBadge">{role === "cover" ? "封面" : "详情页首图"}</span>}</strong><span title={asset.src}>{asset.src}</span>{uploadNotes[asset.id] && <small role="status">{uploadNotes[asset.id]}</small>}{asset.provenance && <small title={asset.provenance.extractionMethod}>来源 {asset.provenance.assetId}</small>}</div>
         {asset.type === "image" ? pdfChoice(Boolean(asset.portfolioPdfSelected), (selected) => { const next = [...item.media]; next[index] = { ...asset, portfolioPdfSelected: selected }; setMedia(next); }, `媒体 ${index + 1} 合集精选`) : <span className="pdfUnavailable">视频不进入合集</span>}
         <select className="mediaLayout" aria-label={`媒体 ${index + 1} 宽度`} value={asset.layout} onChange={(event) => { const next = [...item.media]; next[index] = { ...asset, layout: event.target.value === "half" ? "half" : "full" }; setMedia(next); }}><option value="full">全屏</option><option value="half">半屏</option></select>
         {isBody && hasChapters && groupId && <select className="chapterMove" aria-label={`移动媒体 ${index + 1} 到章节`} value={groupId} onChange={(event) => transformBody((body) => moveAssetToGroup(body, asset.id, event.target.value))}><option value={UNSECTIONED_GROUP}>未分章节</option>{chapterGroups.map((chapter, number) => <option key={chapter.id} value={chapter.id}>CHAPTER {String(number + 1).padStart(2, "0")} · {chapter.section?.title}</option>)}</select>}

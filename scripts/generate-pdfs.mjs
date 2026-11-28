@@ -135,10 +135,12 @@ async function render(route, filename) {
   await page.route("**/*", async (browserRoute) => {
     const requestUrl = new URL(browserRoute.request().url());
     if (requestUrl.pathname.endsWith("/data/content.json")) return browserRoute.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(content), headers: { "cache-control": "no-store" } });
-    const marker = "/public/media/";
+    const marker = "/media/";
     const markerIndex = requestUrl.pathname.indexOf(marker);
     if (markerIndex < 0 || !/\.(?:jpe?g|png|webp|avif|tiff?)$/i.test(requestUrl.pathname)) return browserRoute.continue();
-    const relative = decodeURIComponent(requestUrl.pathname.slice(markerIndex + 1));
+    let source = decodeURIComponent(requestUrl.pathname.slice(markerIndex));
+    if (requestUrl.pathname.includes("/site-next/images/media/")) source = source.slice(0, source.lastIndexOf("/"));
+    const relative = "public" + source;
     const filename = path.resolve(process.cwd(), relative);
     const publicRoot = path.resolve(process.cwd(), "public");
     if (!filename.startsWith(`${publicRoot}${path.sep}`)) return browserRoute.continue();

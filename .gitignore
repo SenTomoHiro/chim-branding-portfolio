@@ -23,3 +23,6 @@ public/media/uploads/
 case-audit-v3/candidates/
 case-audit-v3/tmp/
 .tmp/source-audit-v4/
+
+/public/site-next/images/
+/public/site-next/works/

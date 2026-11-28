@@ -1,0 +1,120 @@
+{
+  "bays": [
+    {
+      "id": "L029",
+      "year": 2018,
+      "brandCn": "陇上花牛",
+      "brandEn": "Longshang Huaniu",
+      "layout": "plate",
+      "hero": "media/cases/L029/photo-cover.webp",
+      "thumbs": []
+    },
+    {
+      "id": "L025",
+      "year": 2019,
+      "brandCn": "紫庐",
+      "brandEn": "Zilu",
+      "layout": "cluster",
+      "hero": "media/cases/L025/photo-cover.webp",
+      "thumbs": [
+        "media/cases/L025/photo-body-02.webp",
+        "media/cases/L025/photo-body-04.webp"
+      ]
+    },
+    {
+      "id": "L016",
+      "year": 2020,
+      "brandCn": "港九莓莓",
+      "brandEn": "Gangjiu Berry",
+      "layout": "plate",
+      "hero": "media/cases/L016/photo-cover.webp",
+      "thumbs": []
+    },
+    { "id": "L015", "year": 2021, "brandCn": "后谷咖啡", "brandEn": "Hougu Coffee", "layout": "plate", "hero": "media/cases/L015/photo-cover.webp", "thumbs": [] },
+    {
+      "id": "N023",
+      "year": 2022,
+      "brandCn": "春莱小院",
+      "brandEn": "Chunlai Courtyard",
+      "layout": "paper",
+      "hero": "media/chunlai-courtyard/body-08.jpg",
+      "thumbs": [
+        "media/chunlai-courtyard/body-07.jpg"
+      ]
+    },
+    {
+      "id": "N069",
+      "year": 2022,
+      "brandCn": "春莱山茶花",
+      "brandEn": "Chunlai Camellia",
+      "layout": "plate",
+      "hero": "site-next/sources/camellia-2022.webp",
+      "thumbs": []
+    },
+    {
+      "id": "SL004",
+      "year": 2023,
+      "brandCn": "春莱×小蓝鸭",
+      "brandEn": "Chunlai × Blue Duck",
+      "layout": "cluster",
+      "hero": "media/springlai/xiaolanya/02.jpg",
+      "thumbs": [
+        "media/springlai/xiaolanya/04.jpg",
+        "media/springlai/xiaolanya/05.jpg"
+      ]
+    },
+    {
+      "id": "N022",
+      "year": 2023,
+      "brandCn": "真心茶事",
+      "brandEn": "Zhenxin Tea",
+      "layout": "type",
+      "hero": "media/zhenxin-tea/body-03.jpg",
+      "thumbs": []
+    },
+    {
+      "id": "N021",
+      "year": 2024,
+      "brandCn": "大胡子抹茶",
+      "brandEn": "Dahuzi Matcha",
+      "layout": "cluster",
+      "hero": "media/mustache-matcha/body-11.jpg",
+      "thumbs": [
+        "media/mustache-matcha/body-08.jpg",
+        "media/mustache-matcha/body-04.jpg"
+      ]
+    },
+    {
+      "id": "N028",
+      "year": 2025,
+      "brandCn": "阿泰珍奶",
+      "brandEn": "Atai Zhennai",
+      "layout": "plate",
+      "hero": "media/cases/N028/01-cover.webp",
+      "thumbs": []
+    },
+    {
+      "id": "N012",
+      "year": 2026,
+      "brandCn": "郑社长",
+      "brandEn": "President Jung",
+      "layout": "cluster",
+      "hero": "media/cases/N012/1791260837750-730e32ef.jpg",
+      "thumbs": [
+        "media/cases/N012/1791260828612-f9c9e1aa.jpg",
+        "media/cases/N012/1791260847255-e2e2dbe2.jpg"
+      ]
+    },
+    {
+      "id": "N013",
+      "year": 2026,
+      "brandCn": "堡乎乎",
+      "brandEn": "Manual Burger",
+      "layout": "paper",
+      "hero": "media/cases/N013/1791255479646-0928a078.jpg",
+      "thumbs": [
+        "media/cases/N013/1791255429061-91a13d08.jpg"
+      ]
+    }
+  ]
+}
