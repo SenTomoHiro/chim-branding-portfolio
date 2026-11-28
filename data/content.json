@@ -18926,6 +18926,94 @@
       ],
       "published": true,
       "includeInPortfolioPdf": false
+    },
+    {
+      "id": "N088",
+      "brandName": "春莱",
+      "projectName": "夏秋节气海报",
+      "intro": "2025 年，春莱将黄蓝角色与风景摄影结合，配以中文节气题字与泰文。选录立夏、夏至、立秋和秋分四张海报，从海边与绿荫过渡到稻田与暮色。",
+      "business": "branding",
+      "categories": [
+        "drinks",
+        "ip"
+      ],
+      "primaryIndustry": "茶饮",
+      "media": [
+        {
+          "id": "N088-lixia",
+          "type": "image",
+          "src": "/media/cases/N088/lixia-8bc9edd567.webp",
+          "layout": "full",
+          "width": 1467,
+          "height": 2200,
+          "provenance": {
+            "assetId": "N088-lixia",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250406-春莱-谷雨～冬至海报/250406-春莱-谷雨～冬至海报-02.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1467,
+            "height": 2200,
+            "sha256": "8bc9edd56751f8c8685f445ca893f43286f26a51d0b77684af1360851469f91c",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N088-xiazhi",
+          "type": "image",
+          "src": "/media/cases/N088/xiazhi-c6a76102b6.webp",
+          "layout": "full",
+          "width": 1467,
+          "height": 2200,
+          "provenance": {
+            "assetId": "N088-xiazhi",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250406-春莱-谷雨～冬至海报/250406-春莱-谷雨～冬至海报-05.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1467,
+            "height": 2200,
+            "sha256": "c6a76102b6160b32788866c540587e1a017b68c531d8cfb9c043a716380cc799",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N088-liqiu",
+          "type": "image",
+          "src": "/media/cases/N088/liqiu-2377331828.webp",
+          "layout": "full",
+          "width": 1467,
+          "height": 2200,
+          "provenance": {
+            "assetId": "N088-liqiu",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250406-春莱-谷雨～冬至海报/250406-春莱-谷雨～冬至海报-08.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1467,
+            "height": 2200,
+            "sha256": "23773318287ee287b3e1b6164ac09b7fb535ffb7a6bcee195ceb6a96d94a95a9",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N088-qiufen",
+          "type": "image",
+          "src": "/media/cases/N088/qiufen-fbddf7ec25.webp",
+          "layout": "full",
+          "width": 1467,
+          "height": 2200,
+          "provenance": {
+            "assetId": "N088-qiufen",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/2025春夏/250406-春莱-谷雨～冬至海报/250406-春莱-谷雨～冬至海报-11.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1467,
+            "height": 2200,
+            "sha256": "fbddf7ec2571f45b88194dadcb073cb7b746f1a694541d646d0f11c4497bd01b",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        }
+      ],
+      "published": true,
+      "includeInPortfolioPdf": false
     }
   ],
   "defaultOrder": [
@@ -18990,6 +19078,7 @@
     "N085",
     "N086",
     "N087",
+    "N088",
     "N051",
     "N060",
     "N068",
