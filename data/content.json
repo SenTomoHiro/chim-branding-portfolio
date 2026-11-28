@@ -9891,18 +9891,6 @@
           }
         },
         {
-          "id": "SL001-28",
-          "type": "image",
-          "src": "/media/springlai/brand-evolution/vi04-01.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "section": {
-            "eyebrow": "CHAPTER 05",
-            "title": "2025 品牌升级",
-            "description": "以电子菜单与新店围挡为核心的持续视觉更新，并延展至 2025 春夏应用。部分商户资料、价格及销量为样机展示示意。山茶花系列分别展示美团小图招牌、美团大图招牌与店内横幅。"
-          }
-        },
-        {
           "id": "SL001-29",
           "type": "image",
           "src": "/media/springlai/brand-evolution/vi04-02.jpg",
@@ -9921,9 +9909,9 @@
             "finalWorkVerified": true
           },
           "section": {
-            "eyebrow": "门店应用",
-            "title": "新店开业围挡",
-            "description": "五幅围挡设计把春莱角色置于海岛与城市背景，围绕「萨瓦迪卡 昆明」展开。"
+            "eyebrow": "CHAPTER 05",
+            "title": "2025 品牌升级 · 新店开业围挡",
+            "description": "五幅围挡设计把春莱角色置于海岛与城市背景，围绕「萨瓦迪卡 昆明」展开。 同期更新延伸至美团外卖、大众点评和点餐小程序。部分商户资料、价格及销量为样机展示示意。"
           }
         },
         {
