@@ -18974,6 +18974,202 @@
       ],
       "published": true,
       "includeInPortfolioPdf": false
+    },
+    {
+      "id": "N089",
+      "brandName": "春莱",
+      "projectName": "2024 春节海报 · 除夕到初九",
+      "intro": "春莱为 2024 年春节制作十张日签海报。从除夕到初九，红底龙纹与金色立体字贯穿全套，每日的节日祝语随日期更替。",
+      "business": "branding",
+      "categories": [
+        "drinks",
+        "ip"
+      ],
+      "primaryIndustry": "茶饮",
+      "media": [
+        {
+          "id": "N089-ny24-01",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-01-fea540ab79.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-01",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报_画板 1.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "fea540ab7985f9216b14cb450ddbafe831b985605fc86212911a767313994b52",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-02",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-02-f9fdde1771.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-02",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-02.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "f9fdde1771a571c388594c7693f9a7a99611101d73dfd0cf770c8608ca5d1bd8",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-03",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-03-ca0371f8bc.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-03",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-03.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "ca0371f8bcef5f767862ca536923e8ec3aae024317be348b28ea04339c983c3a",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-04",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-04-62e4842a75.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-04",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-04.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "62e4842a7513a5d473adf9226c723afac8089cd467f3c65aadd8929cc2d70d5b",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-05",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-05-39d79114ba.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-05",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-05.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "39d79114ba0b34aba32ef82ccc22a9e92722a0b0337fd16d2a55e55b731776db",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-06",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-06-7f5094296d.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-06",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-06.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "7f5094296d34758013b2dd2fad621d785fab69cea6578df152820181ec7e25b0",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-07",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-07-44ee8812d9.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-07",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-07.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "44ee8812d9cf6613a73dd4bf8093cba9ff1d4be415d28f5b395b6fe823b149bf",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-08",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-08-c29a5c8e45.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-08",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-08.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "c29a5c8e4553393833c99410330551db74e194aac9787fbd23cfc496242c7b29",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-09",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-09-9c36d2d28c.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-09",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-09.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "9c36d2d28c854373ba697b18c5f5169b2b53aa7ecd049cb011c9aae3835ec1fc",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N089-ny24-10",
+          "type": "image",
+          "src": "/media/cases/N089/new-year-2024-10-32e8e5aa1e.webp",
+          "layout": "full",
+          "width": 1333,
+          "height": 2000,
+          "provenance": {
+            "assetId": "N089-ny24-10",
+            "sourceObject": "/硬盘备份/GAY老板历史文件/春莱/定稿文件/202402/240206-除夕到初九海报/240206-春节海报-10.jpg",
+            "extractionMethod": "原交付 JPG 按原构图转为 sRGB WebP。",
+            "width": 1333,
+            "height": 2000,
+            "sha256": "32e8e5aa1e416a2e722d316e4d7e2fe93ad9916249fe7eac50a3ec2bdfa3ff78",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        }
+      ],
+      "published": true,
+      "includeInPortfolioPdf": false
     }
   ],
   "defaultOrder": [
@@ -19039,6 +19235,7 @@
     "N086",
     "N087",
     "N088",
+    "N089",
     "N051",
     "N060",
     "N068",
