@@ -11197,6 +11197,11 @@
             "classification": "final_design",
             "finalWorkVerified": true,
             "extractionMethod": "原稿与同案导出图，已确认平台版式，Photoshop 智能对象换屏"
+          },
+          "section": {
+            "eyebrow": "桃花艺人",
+            "title": "桃花艺人 · 美团店铺",
+            "description": "同次活动的店招、横幅及饮品图用于美团外卖店铺。商户资料、价格及销量等为样机展示示意。"
           }
         },
         {
@@ -11267,6 +11272,11 @@
             "classification": "final_design",
             "finalWorkVerified": true,
             "extractionMethod": "原稿与同案导出图，已确认平台版式，Photoshop 智能对象换屏"
+          },
+          "section": {
+            "eyebrow": "点餐小程序",
+            "title": "桃与乌龙 · 小程序点餐",
+            "description": "首页轮播后展示点餐页。饮品图取自同组桃花艺人原稿。商户资料、价格及销量等为样机展示示意。"
           }
         },
         {
