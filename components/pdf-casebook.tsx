@@ -24,8 +24,8 @@ function PdfFooter({ project, page, total }: { project: string; page: number; to
   return <footer className="pdfFooter"><span>CHIM® / {project}</span><span>{String(page).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></footer>;
 }
 
-function PdfCaseContentFooter({ project, trailing }: { project: string; trailing: string }) {
-  return <footer className="pdfCaseContentFooter"><span>CHIM® / {project}</span><span>{trailing}</span></footer>;
+function PdfCaseContentFooter({ project, trailing, brand = "CHIM®" }: { project: string; trailing: string; brand?: string }) {
+  return <footer className="pdfCaseContentFooter"><span>{brand} / {project}</span><span>{trailing}</span></footer>;
 }
 
 function PdfPage({ children, className = "", project, page, total }: { children: React.ReactNode; className?: string; project: string; page: number; total: number }) {
@@ -60,7 +60,7 @@ function EditorialMedia({ images, chapter = false, portfolio = false, compositio
   })}</div>;
 }
 
-export function CasePdfDocument({ item, dimensions }: { item: PortfolioCase; dimensions?: PdfMediaDimensions }) {
+function CaseArticle({ item, dimensions, book }: { item: PortfolioCase; dimensions?: PdfMediaDimensions; book?: { year: number; index: number } }) {
   const heroAsset = getCaseHero(item)!;
   const hero = mediaInfo(heroAsset, dimensions);
   const groups = groupBodyAssets(getCaseBodyMedia(item));
@@ -68,10 +68,12 @@ export function CasePdfDocument({ item, dimensions }: { item: PortfolioCase; dim
     ...group,
     images: group.assets.filter((asset) => asset.type === "image").map((asset) => mediaInfo(asset, dimensions)),
   }));
-  return <main className="pdfDocument pdfLongDocument" data-pdf-ready="true">
-    <article className="pdfLongCase">
+  return <article className="pdfLongCase" data-portfolio-case-page={book?.index}>
       <header className="pdfLongHero">
-        <div className="pdfLongHeroMeta" data-single-case-edge-meta="true"><b>CHIM®</b><span>Project / {item.id}</span></div>
+        <div className="pdfLongHeroMeta" data-single-case-edge-meta="true"><b>{book ? "CHIM 晴和" : "CHIM®"}</b>
+          {heroAsset.section && <span className="pdfHeroChapter">{heroAsset.section.eyebrow} · {heroAsset.section.title}
+            {heroAsset.section.description && <small>{heroAsset.section.description}</small>}</span>}
+          <span>{book && book.year + " / "}Project / {item.id}</span></div>
         <Picture image={hero} mode="contain" />
       </header>
       <section className="pdfLongCaseInfo" data-single-case-info="true">
@@ -84,8 +86,22 @@ export function CasePdfDocument({ item, dimensions }: { item: PortfolioCase; dim
           <EditorialMedia images={group.images} chapter={Boolean(group.section)} />
         </section>)}
       </div>
-      <PdfCaseContentFooter project={caseFullTitle(item)} trailing="Project casebook" />
-    </article>
+      <PdfCaseContentFooter project={caseFullTitle(item)} brand={book && "CHIM 晴和"} trailing={book ? String(book.year) : "Project casebook"} />
+    </article>;
+}
+
+export function CasePdfDocument({ item, dimensions }: { item: PortfolioCase; dimensions?: PdfMediaDimensions }) {
+  return <main className="pdfDocument pdfLongDocument" data-pdf-ready="true"><CaseArticle item={item} dimensions={dimensions} /></main>;
+}
+
+export function BrandPdfDocument({ book, cases, dimensions }: { book: import("@/lib/timeline").BrandBook; cases: PortfolioCase[]; dimensions: PdfMediaDimensions }) {
+  return <main className="pdfDocument pdfPortfolioDocument pdfBrandDocument" data-pdf-ready="true">
+    <section className="pdfPage pdfPortfolioFrontPage pdfPortfolioCover"><div className="pdfPortfolioMark">CHIM 晴和</div>
+      <div><p>品牌组作品集</p><h1>{book.name}</h1></div>
+      <div className="pdfPortfolioYear">{book.from === book.to ? book.from : book.from + "–" + book.to} · {cases.length} 个案例</div>
+      <footer className="pdfFooter"><span>CHIM 晴和</span><span>01 / {String(cases.length + 1).padStart(2,"0")}</span></footer>
+    </section>
+    {cases.map((item,index) => <CaseArticle key={item.id} item={item} dimensions={dimensions} book={{index, year: book.members[index].year}} />)}
   </main>;
 }
 

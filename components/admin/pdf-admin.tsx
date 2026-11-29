@@ -8,11 +8,13 @@ import { CASE_CATEGORIES, categoryLabels } from "@/lib/taxonomy";
 import type { CaseCategory, ContentData, PortfolioCase } from "@/lib/types";
 import type { AdminPersistence } from "./persistence";
 import { PdfGenerateAction, type PdfGenerator } from "./pdf-generation-panel";
+import { brandBooks } from "@/lib/timeline";
+import { TimelineRepository } from "./timeline-repository";
 import { navigateAdmin } from "./admin-navigation";
 
 type BusinessFilter = "all" | "branding" | "photography";
 
-export function PdfAdmin({ initial, cache = { version: 1, targets: {} }, persistence, generatePdf }: { initial: ContentData; cache?: PdfCacheManifest; persistence: AdminPersistence; generatePdf: PdfGenerator }) {
+export function PdfAdmin({ initial, cache = { version: 1, targets: {} }, persistence, generatePdf, token }: { token: string; initial: ContentData; cache?: PdfCacheManifest; persistence: AdminPersistence; generatePdf: PdfGenerator }) {
   const [cases, setCases] = useState(initial.cases);
   const [business, setBusiness] = useState<BusinessFilter>("all");
   const [category, setCategory] = useState<"all" | CaseCategory>("all");
@@ -25,6 +27,7 @@ export function PdfAdmin({ initial, cache = { version: 1, targets: {} }, persist
     if (category !== "all" && (item.business !== "branding" || !item.categories.includes(category))) return false;
     return caseFullTitle(item).toLowerCase().includes(query.trim().toLowerCase());
   }), [business, cases, category, query]);
+  const caseIds = useMemo(() => new Set(cases.map(item => item.id)), [cases]);
   const action = (target: PdfTarget, label: string, tone: "primary" | "secondary" = "primary") => <PdfGenerateAction generatePdf={generatePdf} target={target} label={label} sourceHash={pdfSourceHash(content, target)} cacheEntry={cache.targets[target]} tone={tone} />;
 
   async function toggleMembership(item: PortfolioCase) {
@@ -40,6 +43,14 @@ export function PdfAdmin({ initial, cache = { version: 1, targets: {} }, persist
     <section className="adminTitle"><div><p>Content / PDF</p><h1>PDF 生成</h1></div><Link href="/admin" onClick={navigateAdmin}>返回案例管理</Link></section>
     <section className="formSection pdfAdminSection"><div className="sectionHeading"><div><h2>合集生成</h2><p>按当前已保存的合集成员和精选图片生成。</p></div></div><div className="pdfAdminActions">{action("design", "生成 Design Portfolio")}{action("photography", "生成 Photography Portfolio")}</div></section>
     <section className="formSection pdfAdminSection"><div className="sectionHeading"><div><h2>设计分类生成</h2><p>输出文件名固定，可重复覆盖缓存。</p></div></div><div className="pdfCategoryGrid">{CASE_CATEGORIES.map((entry) => { const target = `category:${entry.value}` as PdfTarget; return <article key={entry.value}><div><strong>{entry.zh}</strong><span>portfolio-design-{entry.value}.pdf</span></div>{action(target, `生成${entry.zh}合集`, "secondary")}</article>; })}</div></section>
+    <section className="formSection pdfAdminSection"><h2>品牌组 PDF</h2><p>按时间轴中的品牌组导出，可跨年份。</p>
+      <TimelineRepository token={token} cases={initial.cases}>{timeline => <div className="pdfCategoryGrid">{brandBooks(timeline).map(book => {
+        const target = `brand-group:${book.id}` as const;
+        const missing = book.members.filter(member => !caseIds.has(member.id));
+        return <article key={book.id}><div><strong>{book.name}</strong><span>{book.from === book.to ? book.from : book.from + "–" + book.to} · {book.members.length} 个案例</span></div>
+          {missing.length ? <p className="formError">请先在时间轴移除已删除的案例 {missing.map(member => member.id).join("、")}。</p> :
+            <PdfGenerateAction target={target} label="生成" sourceHash={pdfSourceHash(content,target,timeline)} cacheEntry={cache.targets[target]} generatePdf={generatePdf} />}</article>;
+      })}</div>}</TimelineRepository></section>
     <section className="formSection pdfAdminSection"><div className="sectionHeading"><div><h2>案例与合集成员</h2><p>成员开关直接保存到案例；单案例 PDF 不受合集成员状态影响。</p></div><span>{visible.length} / {cases.length}</span></div>
       <div className="pdfAdminFilters"><label>业务<select value={business} onChange={(event) => setBusiness(event.target.value as BusinessFilter)}><option value="all">全部</option><option value="branding">品牌设计</option><option value="photography">商业摄影</option></select></label><label>设计分类<select value={category} onChange={(event) => setCategory(event.target.value as "all" | CaseCategory)}><option value="all">全部</option>{CASE_CATEGORIES.map((entry) => <option key={entry.value} value={entry.value}>{entry.zh}</option>)}</select></label><label>搜索<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="品牌名或项目名" /></label></div>
       {message && <p className={message.startsWith("保存失败") ? "formError" : "saveMessage"} role="status">{message}</p>}

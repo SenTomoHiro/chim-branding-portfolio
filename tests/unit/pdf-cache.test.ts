@@ -52,9 +52,9 @@ describe("PDF source cache", () => {
   });
 
   it("includes the explicit render version in every source hash", () => {
-    expect(PDF_RENDER_VERSION).toBe(3);
-    expect(pdfSourceValue(content, "case:N013")).toMatchObject({ renderVersion: 3 });
-    expect(pdfSourceValue(content, "design")).toMatchObject({ renderVersion: 3 });
+    expect(PDF_RENDER_VERSION).toBe(4);
+    expect(pdfSourceValue(content, "case:N013")).toMatchObject({ renderVersion: 4 });
+    expect(pdfSourceValue(content, "design")).toMatchObject({ renderVersion: 4 });
   });
 
   it("includes formal provenance dimensions used by masonry", () => {

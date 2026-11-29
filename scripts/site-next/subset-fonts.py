@@ -21,7 +21,7 @@ families = [
 ]
 catalog = json.loads((root / "data/corridor.json").read_text())
 # Include both pending 2021 candidates so enabling either takes only a catalog edit.
-gallery = "历年作品后谷咖啡骄慕" + "".join(bay["brandCn"] for bay in catalog["bays"])
+gallery = "历年作品后谷咖啡骄慕" + "".join(group["brandCn"] for year in catalog["years"] for group in year["groups"])
 sources = sys.argv[1:]
 if len(sources) != 4:
     raise SystemExit("Supply Source Han Serif, Source Han Sans, Instrument Serif and Space Grotesk.")

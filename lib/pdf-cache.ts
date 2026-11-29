@@ -2,12 +2,14 @@ import { getPortfolioPdfCases, resolvePortfolioPdfImages } from "./pdf-portfolio
 import { groupBodyAssets } from "./chapters";
 import type { ContentData, PortfolioCase } from "./types";
 
-export type PdfTarget = `case:${string}` | "design" | "photography" | `category:${"food" | "drinks" | "ip" | "other"}`;
+import { brandBooks, type Timeline } from "./timeline";
+
+export type PdfTarget = `brand-group:${string}` | `case:${string}` | "design" | "photography" | `category:${"food" | "drinks" | "ip" | "other"}`;
 export type PdfCacheEntry = { sourceHash: string; filename: string; generatedAt: string; requestId?: string };
 export type PdfCacheManifest = { version: 1; targets: Record<string, PdfCacheEntry> };
 
 export const EMPTY_PDF_CACHE: PdfCacheManifest = { version: 1, targets: {} };
-export const PDF_RENDER_VERSION = 3;
+export const PDF_RENDER_VERSION = 4;
 
 function canonical(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
@@ -88,7 +90,17 @@ function caseSource(item: PortfolioCase) {
   };
 }
 
-export function pdfSourceValue(content: ContentData, target: PdfTarget) {
+export function pdfSourceValue(content: ContentData, target: PdfTarget, timeline?: Timeline) {
+  if (target.startsWith("brand-group:")) {
+    const book = timeline && brandBooks(timeline).find(group => group.id === target.slice(12));
+    if (!book) throw new Error("找不到品牌组：" + target);
+    const cases = book.members.map(({ id }) => {
+      const item = content.cases.find(entry => entry.id === id);
+      if (!item) throw new Error("品牌组案例不存在：" + id);
+      return caseSource(item);
+    });
+    return { renderVersion: PDF_RENDER_VERSION, target, book, cases };
+  }
   if (target.startsWith("case:")) {
     const id = target.slice(5).toLowerCase();
     const item = content.cases.find((entry) => entry.id.toLowerCase() === id);
@@ -100,11 +112,12 @@ export function pdfSourceValue(content: ContentData, target: PdfTarget) {
   return { renderVersion: PDF_RENDER_VERSION, target, cases: getPortfolioPdfCases(content, business, category).map(portfolioCaseSource) };
 }
 
-export function pdfSourceHash(content: ContentData, target: PdfTarget) {
-  return stableSha256(canonical(pdfSourceValue(content, target)));
+export function pdfSourceHash(content: ContentData, target: PdfTarget, timeline?: Timeline) {
+  return stableSha256(canonical(pdfSourceValue(content, target, timeline)));
 }
 
 export function pdfFilename(target: PdfTarget) {
+  if (target.startsWith("brand-group:")) return `brand-${target.slice(12)}.pdf`;
   if (target.startsWith("case:")) return `${target.slice(5).toLowerCase()}.pdf`;
   if (target === "design" || target === "photography") return `portfolio-${target}.pdf`;
   return `portfolio-design-${target.slice(9)}.pdf`;

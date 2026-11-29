@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { prepareUpload } from "./prepare-upload";
 import { AdminDashboard } from "./admin-dashboard";
 import { AdminHeader } from "./admin-header";
-import { CorridorImages } from "./corridor-images";
+import { TimelineAdmin } from "./timeline-admin";
+import { TimelineRepository } from "./timeline-repository";
 import { CaseForm } from "./case-form";
 import { PdfAdmin } from "./pdf-admin";
 import type { PdfGenerator } from "./pdf-generation-panel";
@@ -134,8 +135,9 @@ export function GitHubAdmin() {
   if (!data) return <main className="loginPage"><form onSubmit={(event) => { event.preventDefault(); void connect(); }}><p>CHIM 晴和 / Admin</p><h1>案例管理</h1><label>Fine-grained personal access token<input type="password" value={token} onChange={(event) => setToken(event.target.value)} autoComplete="off" required /></label><p className="fieldHint">仅限此仓库；权限只需 Contents: Read and write。Token 仅保存在当前页面内存中。</p><button disabled={!token}>{status.includes("正在") ? "连接中…" : "连接 GitHub"}</button>{status && <p className="formError">{status}</p>}</form></main>;
 
   let content: React.ReactNode;
-  if (/\/admin\/pdf\/?$/.test(pathname)) content = <PdfAdmin initial={data} cache={cache} persistence={persistence} generatePdf={generatePdf} />;
+  if (/\/admin\/pdf\/?$/.test(pathname)) content = <PdfAdmin token={token} initial={data} cache={cache} persistence={persistence} generatePdf={generatePdf} />;
+  else if (/\/admin\/timeline\/?$/.test(pathname)) content = <TimelineRepository token={token} cases={data.cases}>{(initial, save) => <TimelineAdmin initial={initial} cases={data.cases} save={save} />}</TimelineRepository>;
   else if (isCaseEditor) { const item = id ? data.cases.find((entry) => entry.id === id) : undefined; content = <CaseForm key={id || "new"} initial={isNew ? undefined : item} persistence={persistence} generatePdf={generatePdf} pdfCacheEntry={id ? cache.targets[`case:${id}`] : undefined} />; }
-  else content = <><AdminDashboard initial={data} persistence={persistence} /><CorridorImages token={token} /></>;
+  else content = <AdminDashboard initial={data} persistence={persistence} />;
   return <><AdminHeader onLogout={logout} />{content}</>;
 }

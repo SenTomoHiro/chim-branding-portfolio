@@ -8,7 +8,7 @@ export type Plate = {
   variants: { width: number; avif: string; webp: string }[];
 };
 export type Bay = {
-  id: string; year: number; brandCn: string; brandEn: string; layout: string; hero: Plate; thumbs: Plate[];
+  id: string; year: number; brandCn: string; brandEn: string; layout: string; hero: Plate; thumbs: Plate[]; memberIds: string[];
 };
 
 function Print({ plate, main, size, fallback }: { plate: Plate; main: boolean; size: string; fallback?: boolean }) {
@@ -23,10 +23,10 @@ function Print({ plate, main, size, fallback }: { plate: Plate; main: boolean; s
 
 const GalleryBay = memo(function GalleryBay({ bay, mounted, lazy }: { bay: Bay; mounted: boolean; lazy: boolean }) {
   return <article className={"bay bay--" + bay.layout} data-year={bay.year}
-    data-width={bay.hero.width} data-id={bay.id} style={{ "--limit": bay.hero.width / 2 + "px" } as CSSProperties}>
+    data-members={bay.memberIds.join(" ")} data-width={bay.hero.width} data-id={bay.id} style={{ "--limit": bay.hero.width / 2 + "px" } as CSSProperties}>
     <a className="bay__link" href={assetPath("/site-next/work/?id=" + encodeURIComponent(bay.id))}>
       <div className="bay__inner">
-        <div className="bay__art">
+        <div className={"bay__art" + (bay.layout === "cluster" && bay.thumbs.length > 3 ? " bay__art--many" : "")}>
           {[bay.hero, ...bay.thumbs].map((plate, k) => {
             const size = k || bay.layout === "type" ? "(max-width: 1023px) 36vw, 22vw"
               : bay.layout === "plate" ? "(max-width: 1023px) 76vw, 32vw"

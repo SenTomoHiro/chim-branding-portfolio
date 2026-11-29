@@ -14,6 +14,7 @@ export function prepareCorridor(root: HTMLElement, desktop: boolean, reduced: bo
     layers: Array.from(el.querySelectorAll<HTMLElement>(".bay__layer, .bay__lettering, .bay__caption")),
     center: 0,
   }));
+  if (!items.length) return;
   const native = !desktop || reduced;
   let active = -1, distance = 0, span = 0;
   const control = new AbortController();

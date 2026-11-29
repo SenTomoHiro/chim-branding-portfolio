@@ -2,7 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { CasePdfDocument, PortfolioPdfDocument, type PdfMediaDimensions } from "./pdf-casebook";
+import { brandBooks, type Timeline } from "@/lib/timeline";
+import { assetPath } from "@/lib/site-path";
+import { BrandPdfDocument, CasePdfDocument, PortfolioPdfDocument, type PdfMediaDimensions } from "./pdf-casebook";
 import { RuntimeError, RuntimeLoading } from "./runtime-state";
 import { contentMediaUrl, useRuntimeContent } from "@/lib/runtime-content";
 import { assertPdfConfiguration, getPortfolioPdfCases, resolvePortfolioPdfImages } from "@/lib/pdf-portfolio";
@@ -90,4 +92,32 @@ export function RuntimePortfolioPrintPage() {
   try { assertPdfConfiguration(data); }
   catch (reason) { return <RuntimeError message={reason instanceof Error ? reason.message : "PDF 配置无效"} retry={retry} />; }
   return <RuntimePortfolioDocument cases={getPortfolioPdfCases(data, config.business, config.category)} kind={config.business} category={config.category} />;
+}
+
+function BrandPages({ book, cases }: { book: ReturnType<typeof brandBooks>[number]; cases: PortfolioCase[] }) {
+  const media = useMemo(() => cases.flatMap(item => item.media), [cases]);
+  const resolved = usePdfMediaDimensions(media);
+  if (resolved.error) return <RuntimeError message={resolved.error} retry={() => location.reload()} />;
+  return resolved.dimensions ? <BrandPdfDocument book={book} cases={cases} dimensions={resolved.dimensions} /> : <RuntimeLoading label="正在读取图片真实尺寸…" />;
+}
+
+export function RuntimeBrandPrintPage() {
+  const id = useSearchParams().get("group");
+  const { data, error } = useRuntimeContent();
+  const [timeline, setTimeline] = useState<Timeline>();
+  const [failure, setFailure] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(assetPath("/data/corridor.json"), { signal: controller.signal, cache: "no-store" })
+      .then(r => { if (!r.ok) throw Error("读取时间轴失败"); return r.json(); }).then(setTimeline)
+      .catch(e => { if (!controller.signal.aborted) setFailure(e.message); });
+    return () => controller.abort();
+  }, []);
+  if (error || failure) return <RuntimeError message={error || failure} retry={() => location.reload()} />;
+  if (!timeline || !data) return <RuntimeLoading label="正在准备品牌组…" />;
+  const book = brandBooks(timeline).find(b => b.id === id);
+  if (!book) return <RuntimeError message="找不到品牌组。" retry={() => location.reload()} />;
+  const members = book.members.map(({ id }) => data.cases.find(c => c.id === id));
+  if (!members.every((m): m is PortfolioCase => !!m)) return <RuntimeError message="品牌组引用的案例不存在。" retry={() => location.reload()} />;
+  return <BrandPages book={book} cases={members} />;
 }

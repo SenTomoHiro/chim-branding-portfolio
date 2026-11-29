@@ -13,7 +13,7 @@ import "./works.css";
 export const metadata: Metadata = { title: "作品索引" };
 
 export default function WorksPage() {
-  const years = Object.fromEntries(catalog.bays.map(bay => [bay.id, bay.year]));
+  const years = Object.fromEntries(catalog.years.flatMap(row => row.groups.flatMap(group => group.cases.map(item => [item.id, row.year]))));
   const ordered = works.map(item => {
     const cover = getCaseCover(item);
     const plate = cover && (images as Record<string, Plate>)[cover.src.slice(1)];

@@ -1,3 +1,4 @@
+import { prepareLongPages } from "./pdf-long-pages.mjs";
 import { createReadStream } from "node:fs";
 import { mkdir, readFile, rm, stat } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -29,9 +30,21 @@ async function loadContent() {
 }
 
 const content = await loadContent();
+const brandId = target.startsWith("brand-group:") ? target.slice(12) : undefined;
+if (brandId !== undefined && !/^[a-zA-Z0-9_-]+$/.test(brandId)) throw new Error("无效的品牌组 ID");
+const timeline = brandId ? JSON.parse(await readFile(argument("timeline", "data/corridor.json"), "utf8")) : null;
 const optimizedImageCache = new Map();
 
 function targetCases(data, requestedTarget) {
+  if (brandId) {
+    const ids = timeline.years.flatMap(row => row.groups.filter(g => g.id === brandId).flatMap(g => g.cases.map(c => c.id)));
+    if (!ids.length) throw new Error("找不到品牌组：" + brandId);
+    return ids.map(id => {
+      const item = data.cases.find(c => c.id === id);
+      if (!item) throw new Error("找不到案例：" + id);
+      return { item, media: item.media.filter(asset => asset.type === "image") };
+    });
+  }
   if (requestedTarget === "all") return data.cases.filter((item) => item.published).map((item) => ({ item, media: item.media.filter((asset) => asset.type === "image") }));
   if (requestedTarget.startsWith("case:")) {
     const id = requestedTarget.slice(5).toLowerCase();
@@ -134,6 +147,7 @@ async function render(route, filename) {
   const page = await browser.newPage({ viewport: { width: 1120, height: 1584 }, deviceScaleFactor: 1 });
   await page.route("**/*", async (browserRoute) => {
     const requestUrl = new URL(browserRoute.request().url());
+    if (timeline && requestUrl.pathname.endsWith("/data/corridor.json")) return browserRoute.fulfill({ json: timeline });
     if (requestUrl.pathname.endsWith("/data/content.json")) return browserRoute.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(content), headers: { "cache-control": "no-store" } });
     const marker = "/media/";
     const markerIndex = requestUrl.pathname.indexOf(marker);
@@ -184,35 +198,10 @@ async function render(route, filename) {
   });
   if (browserErrors.length) throw new Error(`PDF 页面运行错误 ${route}：${browserErrors.join(" | ")}`);
   const isLongCase = route.startsWith("/print/case/");
-  const isPortfolio = route.startsWith("/print/portfolio/");
-  const longPageHeight = isLongCase ? await page.evaluate(() => {
-    const documentRoot = document.querySelector("[data-pdf-ready='true']");
-    if (!documentRoot) throw new Error("PDF 长页根节点不存在");
-    return Math.ceil(Math.max(
-      documentRoot.scrollHeight,
-      documentRoot.getBoundingClientRect().height,
-    ) + 2);
-  }) : 0;
-  if (isLongCase) {
-    const longPageHeightMm = (longPageHeight * 25.4 / 96).toFixed(3);
-    await page.addStyleTag({ content: `@page { size: 210mm ${longPageHeightMm}mm; margin: 0; }` });
-  }
-  if (isPortfolio) {
-    const caseHeights = await page.evaluate(() => [...document.querySelectorAll("[data-portfolio-case-page]")].map((element) => ({
-      index: element.getAttribute("data-portfolio-case-page"),
-      height: Math.ceil(Math.max(element.scrollHeight, element.getBoundingClientRect().height) + 2),
-    })));
-    if (!caseHeights.length) throw new Error(`Portfolio 没有可生成的案例页：${route}`);
-    const rules = [
-      "@page portfolioFront { size: A4 portrait; margin: 0; }",
-      ".pdfPortfolioFrontPage { page: portfolioFront; }",
-      ...caseHeights.flatMap(({ index, height }) => {
-        const pageName = `portfolioCase${index}`;
-        const pageHeightMm = (height * 25.4 / 96).toFixed(3);
-        return [`@page ${pageName} { size: 210mm ${pageHeightMm}mm; margin: 0; }`, `[data-portfolio-case-page='${index}'] { page: ${pageName}; }`];
-      }),
-    ];
-    await page.addStyleTag({ content: rules.join("\n") });
+  const isPortfolio = route.startsWith("/print/portfolio/") || route.startsWith("/print/brand/");
+  if (isLongCase || isPortfolio) {
+    const heights = await page.evaluate(prepareLongPages);
+    console.log("Case page heights (pt):", route, heights.join(", "));
   }
   await page.pdf(isLongCase || isPortfolio ? {
     path: filename,
@@ -246,6 +235,8 @@ try {
   }
   if (target === "all") {
     for (const item of content.cases.filter((candidate) => candidate.published)) await render(`/print/case/?id=${encodeURIComponent(item.id)}`, path.join(outputDirectory, "cases", `${item.id.toLowerCase()}.pdf`));
+  } else if (brandId) {
+    await render("/print/brand/?group=" + encodeURIComponent(brandId), path.join(outputDirectory, "brand-" + brandId + ".pdf"));
   } else if (target.startsWith("case:")) {
     const id = target.slice(5).toLowerCase();
     const item = content.cases.find((candidate) => candidate.id.toLowerCase() === id);

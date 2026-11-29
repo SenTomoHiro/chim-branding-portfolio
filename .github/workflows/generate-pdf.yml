@@ -32,18 +32,20 @@ jobs:
           node-version: 24
           cache: npm
       - name: Validate target
-        run: node -e 'if (!/^(?:design|photography|category:(?:food|drinks|ip|other)|case:[A-Za-z0-9_-]+)$/.test(process.env.PDF_TARGET || "")) throw new Error("Invalid PDF target")'
+        run: node -e 'if (!/^(?:design|photography|category:(?:food|drinks|ip|other)|(?:case|brand-group):[A-Za-z0-9_-]+)$/.test(process.env.PDF_TARGET || "")) throw new Error("Invalid PDF target")'
       - run: npm ci
       - name: Preserve source content
-        run: cp data/content.json "$RUNNER_TEMP/pdf-source-content.json"
+        run: |
+          cp data/content.json "$RUNNER_TEMP/pdf-source-content.json"
+          cp data/corridor.json "$RUNNER_TEMP/pdf-source-timeline.json"
       - name: Generate one PDF
-        run: node scripts/generate-pdfs.mjs --origin "$SITE_ORIGIN$NEXT_PUBLIC_BASE_PATH" --output-dir output/pdf --content "$RUNNER_TEMP/pdf-source-content.json" --target "$PDF_TARGET"
+        run: node scripts/generate-pdfs.mjs --origin "$SITE_ORIGIN$NEXT_PUBLIC_BASE_PATH" --output-dir output/pdf --content "$RUNNER_TEMP/pdf-source-content.json" --timeline "$RUNNER_TEMP/pdf-source-timeline.json" --target "$PDF_TARGET"
       - name: Resolve generated file
         id: pdf
         run: |
           node - <<'NODE' >> "$GITHUB_OUTPUT"
           const target = process.env.PDF_TARGET;
-          const filename = target.startsWith("case:") ? `${target.slice(5).toLowerCase()}.pdf` : target.startsWith("category:") ? `portfolio-design-${target.slice(9)}.pdf` : `portfolio-${target}.pdf`;
+          const filename = target.startsWith("brand-group:") ? `brand-${target.slice(12)}.pdf` : target.startsWith("case:") ? `${target.slice(5).toLowerCase()}.pdf` : target.startsWith("category:") ? `portfolio-design-${target.slice(9)}.pdf` : `portfolio-${target}.pdf`;
           const file = target.startsWith("case:") ? `output/pdf/cases/${filename}` : `output/pdf/${filename}`;
           console.log(`filename=${filename}`);
           console.log(`file=${file}`);
@@ -58,7 +60,7 @@ jobs:
       - name: Update cache manifest
         run: |
           git pull --rebase origin main
-          npx tsx scripts/update-pdf-cache.ts --target "$PDF_TARGET" --request-id "$PDF_REQUEST_ID" --content "$RUNNER_TEMP/pdf-source-content.json"
+          npx tsx scripts/update-pdf-cache.ts --target "$PDF_TARGET" --request-id "$PDF_REQUEST_ID" --content "$RUNNER_TEMP/pdf-source-content.json" --timeline "$RUNNER_TEMP/pdf-source-timeline.json"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add data/pdf-cache.json

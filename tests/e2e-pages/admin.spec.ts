@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { pdfSourceHash, type PdfCacheManifest, type PdfTarget } from "../../lib/pdf-cache";
 import type { ContentData } from "../../lib/types";
@@ -13,6 +14,7 @@ const base = "/chim-branding-portfolio";
 const repoApi = "https://api.github.com/repos/SenTomoHiro/chim-branding-portfolio";
 const release = "https://github.com/SenTomoHiro/chim-branding-portfolio/releases/download/pdf-cache";
 const content = await fetchOfficialContent();
+const timeline = JSON.parse(readFileSync(new URL("../../data/corridor.json", import.meta.url), "utf8"));
 const emptyCache: PdfCacheManifest = { version: 1, targets: {} };
 const remote = (value: unknown, sha = "fixture-sha") => ({ content: Buffer.from(JSON.stringify(value)).toString("base64"), sha });
 
@@ -20,6 +22,7 @@ async function mockConnection(page: Page, cache: PdfCacheManifest = emptyCache) 
   await page.route(repoApi, (route) => route.fulfill({ json: { id: 1 } }));
   await page.route(new RegExp(`${repoApi}/git/ref/heads/main\\?v=`), (route) => route.fulfill({ json: { object: { sha: "main-revision" } } }));
   await page.route(`${repoApi}/contents/data/content.json?ref=main`, (route) => route.fulfill({ json: remote(content) }));
+  await page.route(`${repoApi}/contents/data/corridor.json?ref=main`, (route) => route.fulfill({ json: remote(timeline) }));
   await page.route(`${repoApi}/contents/data/pdf-cache.json?ref=main`, (route) => route.fulfill({ json: remote(cache, "cache-sha") }));
 }
 
@@ -179,7 +182,7 @@ test("Pages admin reports the repository dispatch error", async ({ page }) => {
   await page.route(`${repoApi}/dispatches`, (route) => route.fulfill({ status: 403, json: { message: "Resource not accessible by personal access token" } }));
   await page.goto(`${base}/admin/pdf/`); await connect(page);
   await page.getByRole("button", { name: "生成 Design Portfolio" }).click();
-  await expect(page.getByRole("status")).toContainText("HTTP 403：Resource not accessible by personal access token");
+  await expect(page.locator(".pdfAdminActions").getByRole("status")).toContainText("HTTP 403：Resource not accessible by personal access token");
 });
 
 test("PDF generation resumes a persisted request after refresh without a second dispatch", async ({ page }) => {

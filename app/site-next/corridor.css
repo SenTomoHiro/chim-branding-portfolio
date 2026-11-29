@@ -38,6 +38,10 @@
 .site-next .bay--cluster .print-1 { right: 1%; top: 0; width: 34%; height: 49%; }
 .site-next .bay--cluster .print-2 { right: 7%; bottom: 1%; width: 33%; height: 44%; }
 .site-next .bay--cluster .print-3 { left: 42%; bottom: 0; width: 21%; height: 25%; }
+/* Keep every member visible when an editor saves a group above the suggested limit. */
+.site-next .bay__art--many { display: grid; grid-template-columns: 59% 1fr; grid-auto-rows: minmax(0, 1fr); gap: 2%; }
+.site-next .bay--cluster .bay__art--many .bay__layer { position: static; width: auto; height: auto; min-height: 0; grid-column: 2; }
+.site-next .bay--cluster .bay__art--many .print-0 { position: absolute; inset: 6% auto 7% 0; width: 59%; grid-column: auto; }
 .site-next .bay--paper .print-0 { inset: 2% 26% 10% 1%; }
 .site-next .bay--paper .print-1 { inset: 38% 0 0 62%; }
 .site-next .bay--type .print-0 { right: 4%; width: 41%; top: 6%; bottom: 31%; }
