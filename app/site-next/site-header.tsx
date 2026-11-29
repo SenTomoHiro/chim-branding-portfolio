@@ -7,19 +7,20 @@ import { scrollToHomeAnchor } from "./home-anchor";
 
 const home = assetPath("/site-next/");
 const sections = [
-  ["作品", "works"], ["服务", "services"], ["历年", "corridor"], ["工艺", "craft"], ["联系", "contact"],
+  ["作品", "works"], ["服务", "services"], ["历年", "corridor"], ["关于", "about"], ["联系", "contact"],
 ];
 
 export function SiteHeader() {
   const segment = useSelectedLayoutSegment();
   const onHome = segment === null;
+  const onAbout = segment === "about";
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const bar = header.current!;
-    const root = onHome ? document.querySelector<HTMLElement>(".site-next") : null;
+    const root = (onHome || onAbout) ? document.querySelector<HTMLElement>(".site-next") : null;
     const dialog = menu.current!;
     const desktop = matchMedia("(min-width: 768px)");
     const control = new AbortController();
@@ -56,12 +57,13 @@ export function SiteHeader() {
       dialog.close();
       toggle.current?.setAttribute("aria-expanded", "false");
     };
-  }, [onHome, segment]);
+  }, [onHome, onAbout, segment]);
 
   function follow(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     menu.current?.close();
-    if (!onHome) return;
+    if ((!onHome && !onAbout) || !event.currentTarget.hash ||
+      event.currentTarget.pathname !== location.pathname) return;
     const hash = event.currentTarget.hash;
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     if (scrollToHomeAnchor(hash, behavior)) {
@@ -70,8 +72,9 @@ export function SiteHeader() {
     }
   }
 
-  const link = (id: string) => `${onHome ? "" : home}#${id}`;
-  const links = sections.map(([label, id]) => <a key={id} href={link(id)} onClick={follow}>{label}</a>);
+  const link = (id: string) => id === "about" ? assetPath("/site-next/about/") :
+    `${onHome || (onAbout && (id === "contact" || id === "wechat")) ? "" : home}#${id}`;
+  const links = sections.map(([label, id]) => <a key={id} href={link(id)} aria-current={id === "about" && onAbout ? "page" : undefined} onClick={follow}>{label}</a>);
 
   return <header className="sn-site-header" lang="zh-CN" ref={header}>
     <div className="sn-site-bar">

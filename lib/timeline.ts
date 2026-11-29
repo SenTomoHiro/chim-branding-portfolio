@@ -1,9 +1,29 @@
 import type { PortfolioCase } from "./types";
 
-export type TimelineCase = { id: string; layout?: string; hero: string; thumbs: string[] };
+export type TimelineCase = { id: string; layout?: string; hero: string; thumbs: string[]; home?: boolean };
 export type BrandGroup = { id: string; brandCn: string; brandEn: string; order: number; cases: TimelineCase[] };
 export type TimelineYear = { year: number; groups: BrandGroup[] };
-export type Timeline = { startYear: number; years: TimelineYear[] };
+export type Timeline = { startYear: number; aboutStartYear?: number; years: TimelineYear[] };
+export type TimelineView = "home" | "about";
+export const defaultAboutStartYear = 2018;
+
+export function validTimelineYear(year: unknown): year is number {
+  return typeof year === "number" && Number.isInteger(year) && year >= 1;
+}
+
+export function validateTimeline(timeline: Timeline) {
+  if (!validTimelineYear(timeline.startYear)) throw new Error("请输入有效的首页起始年份");
+  if (timeline.aboutStartYear !== undefined && !validTimelineYear(timeline.aboutStartYear)) {
+    throw new Error("请输入有效的关于页起始年份");
+  }
+  for (const { groups } of timeline.years) {
+    for (const { cases } of groups) {
+      if (cases.some(item => item.home !== undefined && typeof item.home !== "boolean")) {
+        throw new Error("首页显示必须为布尔值");
+      }
+    }
+  }
+}
 type LegacyBay = TimelineCase & { year: number; brandCn: string; brandEn: string };
 
 export function migrateTimeline(source: Timeline | { bays: LegacyBay[] }, cases: PortfolioCase[]): Timeline {
@@ -31,6 +51,17 @@ export function chronological(timeline: Timeline) {
   return [...timeline.years].sort((a, b) => a.year - b.year).map(row => ({
     ...row, groups: [...row.groups].sort((a, b) => a.order - b.order),
   }));
+}
+
+export function timelineForView(timeline: Timeline, view: TimelineView): TimelineYear[] {
+  const start = view === "home" ? timeline.startYear : timeline.aboutStartYear ?? defaultAboutStartYear;
+  return chronological(timeline).filter(row => row.year >= start).map(row => ({
+    ...row,
+    groups: row.groups.map(group => ({
+      ...group,
+      cases: group.cases.filter(item => view === "about" || item.home !== false),
+    })).filter(group => group.cases.length > 0),
+  })).filter(row => row.groups.length > 0);
 }
 
 export function brandBooks(timeline: Timeline) {

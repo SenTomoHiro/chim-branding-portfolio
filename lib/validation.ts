@@ -70,7 +70,11 @@ export function parseCase(value: unknown, existing?: PortfolioCase): PortfolioCa
     const type = media.type === "video" ? "video" as const : "image" as const;
     return { id: String(media.id || `${Date.now()}-${index}`), type, src: String(media.src || ""), layout: media.layout === "half" ? "half" as const : "full" as const, width: Number(media.width) > 0 ? Number(media.width) : undefined, height: Number(media.height) > 0 ? Number(media.height) : undefined, ...(type === "image" && Boolean(media.portfolioPdfSelected) ? { portfolioPdfSelected: true } : {}), section: mediaSection(media.section), provenance: provenance(media.provenance) };
   }).filter((item) => item.src) : []);
+  const deliverables = strings(input.deliverables);
+  if (deliverables.length > 12) throw new Error("交付内容最多 12 项");
+  if (deliverables.some(item => Array.from(item).length > 20)) throw new Error("每项交付内容最多 20 字");
   const result: PortfolioCase = {
+    ...(deliverables.length ? { deliverables } : {}),
     id: existing?.id || String(input.id || `C${Date.now()}`), brandName, projectName,
     intro: String(input.intro || "").trim(), business,
     categories: categories as CaseCategory[], primaryIndustry: String(input.primaryIndustry || "").trim(),

@@ -3,7 +3,6 @@ import { CustomEase } from "gsap/CustomEase";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { startSiteScroll } from "./scroll";
 import { prepareCorridor } from "./corridor-motion";
-import { prepareCraft } from "./craft/craft-motion";
 import { scrollToHomeAnchor } from "./home-anchor";
 import { prepareTitle } from "./title-motion";
 
@@ -111,14 +110,14 @@ function startMotion(root: HTMLElement) {
     // Keep the column division legible across the picture until the very last part of the expansion.
     timeline.to(root.querySelector(".sn-rule"), { autoAlpha: 0, duration: .06, ease: "none" }, .94);
     const stopCorridor = prepareCorridor(root, desktop, false);
-    const stopCraft = prepareCraft(root, desktop);
+    root.dataset.scrollTriggers = String(ScrollTrigger.getAll().length);
     ScrollTrigger.refresh();
     scroll.resize();
     return () => {
       stopCorridor?.();
-      stopCraft?.();
       nav.classList.remove("is-hidden");
       delete root.dataset.heroHeader;
+      delete root.dataset.scrollTriggers;
       root.dispatchEvent(new Event("site-next:header"));
       scroll.stop();
     };

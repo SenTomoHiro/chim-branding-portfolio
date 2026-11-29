@@ -171,6 +171,9 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
       <label>品牌名<input required value={item.brandName} onChange={(event) => set("brandName", event.target.value)} /></label>
       <label>项目名（可选）<input value={item.projectName} onChange={(event) => set("projectName", event.target.value)} /></label>
       <label className="fullField">简介<textarea rows={3} value={item.intro} onChange={(event) => set("intro", event.target.value)} /></label>
+      <label className="fullField">交付内容（可选）<textarea rows={4} value={item.deliverables?.join("\n") ?? ""}
+        onChange={event => set("deliverables", event.target.value.split("\n"))}
+        placeholder="每行一项，最多 12 项，每项最多 20 字" /></label>
       <fieldset className="taxonomyField"><legend>所属业务</legend><div className="optionRow">{BUSINESSES.map((business) => <label key={business.value}><input type="radio" name="business" value={business.value} checked={item.business === business.value} onChange={() => setBusiness(business.value)} />{business.zh}</label>)}</div></fieldset>
       <fieldset className="taxonomyField" disabled={item.business === "photography"}><legend>所属分类</legend><div className="optionRow">{CASE_CATEGORIES.map((category) => <label key={category.value}><input type="checkbox" checked={item.categories.includes(category.value)} onChange={() => toggleCategory(category.value)} />{category.zh}</label>)}</div>{item.business === "photography" && <p className="fieldHint">商业摄影无需选择所属分类</p>}</fieldset>
       <label className="fullField">细分品类<input value={item.primaryIndustry} onChange={(event) => set("primaryIndustry", event.target.value)} placeholder="例如：汉堡、水饺、咖啡、奶茶" /></label>

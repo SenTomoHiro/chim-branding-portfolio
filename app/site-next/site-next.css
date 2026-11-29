@@ -117,3 +117,25 @@ html:has(.site-next) { scroll-behavior: auto; }
   .site-next .sn-nav { transition: none; }
   .site-next .sn-title-second[data-typing] .sn-title-cursor { display: none; }
 }
+
+.site-next .sn-craft-entry {
+  min-height: 40dvh;
+  display: grid;
+  align-content: center;
+  padding: clamp(48px, 9dvh, 96px) var(--gutter);
+  background: var(--paper-deep);
+  border-block: 1px solid var(--ink-line);
+}
+.site-next .sn-craft-entry h2 {
+  margin: 0;
+  font: 900 var(--title-zh)/1.2 var(--serif);
+}
+.site-next .sn-craft-entry p { margin: 16px 0 24px; color: var(--ink-soft); }
+.site-next .sn-craft-entry a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .8em;
+  color: var(--amber-deep);
+  border-bottom: 1px solid currentColor;
+}

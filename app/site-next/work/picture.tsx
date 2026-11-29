@@ -17,10 +17,11 @@ export type WorkImage = {
 export function WorkPicture({ image, alt, role, paired = false }: {
   image: WorkImage;
   alt: string;
-  role: "cover" | "body" | "next";
+  role: "cover" | "body" | "related";
   paired?: boolean;
 }) {
-  const { width, height, variants } = image;
+  const { width, height } = image;
+  const variants = role === "related" ? image.variants.filter(variant => variant.width <= 1080) : image.variants;
   const maxWidth = width / 2;
   const maxHeight = height / 2;
   const first = role === "cover";
@@ -29,7 +30,7 @@ export function WorkPicture({ image, alt, role, paired = false }: {
   const columnWidth = paired ? `calc((${viewportWidth} - clamp(14px, 2.6vw, 40px)) / 2)` : viewportWidth;
   const sizes = first
     ? `${coverQuery} max(100vw, ${100 * width / height}dvh), min(100vw, ${maxWidth}px, ${100 * width / height}dvh)`
-    : role === "next" ? `min(38vw, 440px, ${maxWidth}px)`
+    : role === "related" ? "(max-width: 639px) 90vw, (max-width: 1023px) 45vw, min(30vw, 500px)"
     : `(max-width: 767px) min(calc(100vw - 48px), ${maxWidth}px), min(${columnWidth}, ${maxWidth}px, 1480px)`;
 
   const srcSet = (format: "avif" | "webp") => {

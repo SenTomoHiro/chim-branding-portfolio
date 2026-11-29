@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import initial from "@/data/corridor.json";
-import { migrateTimeline, type Timeline } from "@/lib/timeline";
+import { migrateTimeline, validateTimeline, type Timeline } from "@/lib/timeline";
 import type { PortfolioCase } from "@/lib/types";
 import { repositoryApi, adminBranch, writeRepositoryFile } from "./repository-file";
 
@@ -25,13 +25,16 @@ export function TimelineRepository({ token, cases, children }: {
       if (!response.ok) throw new Error("读取时间轴失败（HTTP " + response.status + "）");
       const body = await response.json();
       const json = new TextDecoder().decode(Uint8Array.from(atob(body.content), c => c.charCodeAt(0)));
-      setFile({ timeline: migrateTimeline(JSON.parse(json), cases), sha: body.sha });
+      const timeline = migrateTimeline(JSON.parse(json), cases);
+      validateTimeline(timeline);
+      setFile({ timeline, sha: body.sha });
     }
     setError("");
     void load().catch(e => { if (!controller.signal.aborted) setError(e.message); });
     return () => controller.abort();
   }, [token, cases, attempt]);
   async function save(next: Timeline) {
+    validateTimeline(next);
     const { sha } = await writeRepositoryFile({ branch: adminBranch, path, headers: { Authorization: "Bearer " + token },
       bytes: new TextEncoder().encode(JSON.stringify(next, null, 2) + "\n"), message: "Update timeline", sha: file?.sha });
     setFile({ timeline: next, sha });

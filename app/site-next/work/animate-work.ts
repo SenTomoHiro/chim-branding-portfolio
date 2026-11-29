@@ -11,6 +11,30 @@ export function attachWorkMotion(root: HTMLElement) {
   art.forEach(element => reveal.observe(element));
 
   const context = gsap.matchMedia();
+  let disposed = false;
+  let coverTween: gsap.core.Tween | undefined;
+  const cover = root.querySelector<HTMLImageElement>(".sn-work-cover img");
+  if (cover && !root.dataset.coverEntered) {
+    void cover.decode().then(() => {
+      if (disposed) return;
+      root.dataset.coverEntered = "true";
+      coverTween = gsap.fromTo(cover, { scale: 1.12 }, {
+        scale: 1, duration: 1.6, ease: "power3.out", clearProps: "transform",
+      });
+    }).catch(() => { /* Keep the native image fallback visible. */ });
+  }
+
+  const related = root.querySelector<HTMLElement>(".sn-work-related");
+  const relatedMotion = gsap.context(() => {
+    if (!related || root.dataset.relatedEntered) return;
+    gsap.fromTo(related, { y: 40, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: .9, ease: "power3.out",
+      scrollTrigger: { trigger: related, start: "top 88%", once: true },
+      onStart() { root.dataset.relatedEntered = "true"; },
+      clearProps: "transform,opacity,visibility",
+    });
+  }, root);
+
   context.add({ mobile: "(max-width: 767px)", desktop: "(min-width: 768px)" }, ({ conditions }) => {
     const mobile = conditions?.mobile;
     const sweep = mobile ? 8 : 18;
@@ -22,7 +46,7 @@ export function attachWorkMotion(root: HTMLElement) {
       light: element.querySelector<HTMLElement>(".sn-work-light")!,
     }));
 
-    if (layers.length <= 40) {
+    if (layers.length <= 39) {
       for (const { element, image, light } of layers) {
         const timeline = gsap.timeline({
           defaults: { duration: 1, ease: "none" },
@@ -32,7 +56,6 @@ export function attachWorkMotion(root: HTMLElement) {
           { "--work-scale": scale, "--work-y": `${drift}%` }, 0);
         timeline.fromTo(light, { x: 0, xPercent: -sweep }, { xPercent: sweep }, 0);
       }
-      root.dataset.scrollTriggers = String(layers.length);
     } else {
       const progress = { y: 0 };
       const positions = layers.map(layer => ({
@@ -64,7 +87,6 @@ export function attachWorkMotion(root: HTMLElement) {
           },
         },
       });
-      root.dataset.scrollTriggers = "1";
       return () => {
         for (const { image, light } of layers) {
           image.style.removeProperty("--work-scale");
@@ -78,10 +100,15 @@ export function attachWorkMotion(root: HTMLElement) {
   const refresh = () => {
     scroll.resize();
     ScrollTrigger.refresh();
+    root.dataset.scrollTriggers = String(ScrollTrigger.getAll().length);
   };
   const resize = new ResizeObserver(refresh);
   resize.observe(root);
+  refresh();
   return () => {
+    disposed = true;
+    coverTween?.revert();
+    relatedMotion.revert();
     resize.disconnect();
     reveal.disconnect();
     art.forEach(element => element.classList.remove("is-near"));

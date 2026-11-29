@@ -7,8 +7,9 @@ import { moveIdOver } from "@/lib/reorder";
 import { contentMediaUrl } from "@/lib/runtime-content";
 import { assetPath } from "@/lib/site-path";
 import { CASE_CATEGORIES, formatCaseMetadata } from "@/lib/taxonomy";
-import { chronological, type Timeline, type TimelineCase, type TimelineYear, type BrandGroup } from "@/lib/timeline";
+import { chronological, defaultAboutStartYear, timelineForView, validTimelineYear, type Timeline, type TimelineCase, type TimelineView, type TimelineYear, type BrandGroup } from "@/lib/timeline";
 import type { PortfolioCase } from "@/lib/types";
+import { CaseSearch, matchesCaseSearch } from "./case-search";
 import { useLiveSortable } from "./use-live-sortable";
 
 type Manifest = Record<string, { variants: { webp: string }[] }>;
@@ -46,6 +47,7 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
   const [category, setCategory] = useState("");
   const [membership, setMembership] = useState("");
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<TimelineView>("home");
   const [defaultYear, setDefaultYear] = useState(new Date().getFullYear());
   const [manifest, setManifest] = useState<Manifest>({});
   const [mediaError, setMediaError] = useState("");
@@ -58,10 +60,12 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
   const groups = draft.years.flatMap(row => row.groups);
   const library = new Map(groups.map(group => [group.id, group]));
   const latest = Math.max(new Date().getFullYear(), ...draft.years.map(row => row.year));
-  const years = Array.from({ length: latest - 2019 }, (_,i) => i + 2020);
+  const earliest = Math.min(defaultAboutStartYear, ...draft.years.map(row => row.year));
+  const years = Array.from({ length: latest - earliest + 1 }, (_, i) => i + earliest);
   const visible = cases.filter(item => (!category || item.categories.some(c => c === category)) &&
     (!membership || assigned.has(item.id) === (membership === "in")) &&
-    caseFullTitle(item).toLowerCase().includes(query.trim().toLowerCase()));
+    matchesCaseSearch(item, query));
+  const preview = timelineForView(draft, view);
   useEffect(() => {
     const controller = new AbortController();
     async function refresh() {
@@ -136,12 +140,16 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
   }
   return <main className="adminPage timelineAdmin"><fieldset disabled={saving}>
     <section className="adminTitle"><div><p>Content / Timeline</p><h1>时间轴</h1></div>
-      <div><span role="status">{status}</span> <button className="primaryButton" disabled={draft === initial || !Number.isInteger(draft.startYear) || draft.startYear < 1} onClick={submit}>保存时间轴</button></div></section>
-    <section className="formSection"><label>起始年份<input type="number" min={1} value={draft.startYear || ""} onChange={e => edit(next => { next.startYear = Number(e.target.value); })} /></label><p>早于该年份的案例不显示，数据保留。</p></section>
-    <section className="formSection"><div className="pdfAdminFilters">
+      <div><span role="status">{status}</span> <button className="primaryButton" disabled={draft === initial || !validTimelineYear(draft.startYear) || !validTimelineYear(draft.aboutStartYear ?? defaultAboutStartYear)} onClick={submit}>保存时间轴</button></div></section>
+    <section className="formSection"><label>首页起始年份<input type="number" min={1} value={draft.startYear || ""} onChange={e => edit(next => { next.startYear = Number(e.target.value); })} /></label><p>早于该年份的案例不显示，数据保留。</p>
+      <label>关于页起始年份<input type="number" min={1} value={draft.aboutStartYear === 0 ? "" : draft.aboutStartYear ?? defaultAboutStartYear}
+        onChange={event => edit(next => { next.aboutStartYear = Number(event.target.value); })} /></label>
+      <p>关于页显示该年份及之后的全部案例。</p>
+    </section>
+    <section className="formSection"><div className="pdfAdminFilters timelineFilters">
       <label>品类<select value={category} onChange={e => setCategory(e.target.value)}><option value="">全部</option>{CASE_CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.value === "drinks" ? "茶饮" : c.zh}</option>)}</select></label>
       <label>时间轴状态<select value={membership} onChange={e => setMembership(e.target.value)}><option value="">全部</option><option value="in">已加入</option><option value="out">未加入</option></select></label>
-      <label>搜索<input type="search" value={query} placeholder="品牌名或项目名" onChange={e => setQuery(e.target.value)} /></label>
+      <CaseSearch value={query} onChange={setQuery} />
       <label>默认年份<select value={defaultYear} onChange={e => setDefaultYear(+e.target.value)}>{years.map(y => <option key={y}>{y}</option>)}</select></label></div>
       {mediaError && <p role="alert">{mediaError}</p>}
       {visible.map(item => {
@@ -149,7 +157,14 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
         const rowYear = p?.year ?? memory.current.get(item.id)?.year ?? saved.get(item.id)?.year ?? defaultYear;
         const local = draft.years.find(row => row.year === rowYear)?.groups || [];
         return <article className="timelineRow" key={item.id} data-case={item.id}>
-          <label><input type="checkbox" checked={!!p} onChange={e => place(item,e.target.checked ? rowYear : undefined)} />进入时间轴</label>
+          <div className="timelineMembership">
+            <label><input type="checkbox" checked={!!p} onChange={e => place(item, e.target.checked ? rowYear : undefined)} />进入时间轴</label>
+            <label><input type="checkbox" checked={(p?.member ?? memory.current.get(item.id)?.member ?? saved.get(item.id)?.member)?.home !== false}
+              disabled={!p} onChange={event => {
+                const home = event.target.checked;
+                if (p) updateGroup(p.year, p.group.id, group => { group.cases.find(member => member.id === item.id)!.home = home; });
+              }} />首页显示</label>
+          </div>
           {cover && <img loading="lazy" src={contentMediaUrl(cover.src)} alt="" />}
           <div><strong>{caseFullTitle(item)}</strong><small>{formatCaseMetadata(item)} · {item.published ? "已发布" : "草稿"}</small></div>
           <label>年份<select disabled={!p} value={rowYear} onChange={e => place(item,+e.target.value)}>{[...new Set([rowYear,...years])].sort().map(y => <option key={y}>{y}</option>)}</select></label>
@@ -160,10 +175,26 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
           <optgroup label="复用其他年份品牌组">{[...library.values()].filter(g => !local.some(x => x.id === g.id)).map(g => <option key={g.id} value={g.id}>{g.brandCn}</option>)}</optgroup><option value="+">＋ 新建组</option></select></label>
           {p && <MediaEditor member={p.member} manifest={manifest} change={patch => updateGroup(p.year,p.group.id,g => Object.assign(g.cases.find(m => m.id === item.id)!,patch))} />}
         </article>;
-      })}{!visible.length && <p>没有符合筛选条件的案例。</p>}</section>
-    <section className="formSection"><h2>时间轴预览</h2><div className="timelinePreview">{chronological(draft).map(row => {
-      const hidden = row.year < draft.startYear;
-      return <details key={row.year + "-" + hidden} open={!hidden}><summary>{row.year} · {row.groups.length} 组 · {row.groups.reduce((n,g) => n + g.cases.length,0)} 案例 {hidden && " · 不显示"}</summary>
+      })}{!visible.length && <p>没有符合条件的案例。</p>}</section>
+    <section className="formSection">
+      <h2>时间轴预览</h2>
+      <div className="timelineViewOptions" role="group" aria-label="预览视图">
+        <button type="button" aria-pressed={view === "home"} onClick={() => setView("home")}>首页视图</button>
+        <button type="button" aria-pressed={view === "about"} onClick={() => setView("about")}>关于页视图</button>
+      </div>
+      <div className="timelinePreview" data-view={view}>
+        {preview.map(row => <section key={row.year} data-year={row.year}>
+          <h3>{row.year} · {row.groups.length} 组 · {row.groups.reduce((total, group) => total + group.cases.length, 0)} 案例</h3>
+          {row.groups.map(group => <div key={group.id} className="timelineGroup">
+            <strong>{group.brandCn}</strong>
+            <ul>{group.cases.map(member => <li key={member.id} data-member={member.id}>{byId.has(member.id) ? caseFullTitle(byId.get(member.id)!) : member.id + "（已删除）"}</li>)}</ul>
+          </div>)}
+        </section>)}
+        {!preview.length && <p>没有符合条件的案例。</p>}
+      </div>
+      <details className="timelineManage"><summary>管理全部分组</summary>
+        <div className="timelinePreview">{chronological(draft).map(row => {
+      return <details key={row.year} open={row.year >= draft.startYear}><summary>{row.year} · {row.groups.length} 组 · {row.groups.reduce((n,g) => n + g.cases.length,0)} 案例</summary>
         {row.groups.length > 4 && <p className="timelineWarning">本年超过 4 个品牌组</p>}
         {row.groups.map(g => {
           const key = row.year + "/" + g.id;
@@ -178,6 +209,6 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
               <>{m.id}（已删除）<button type="button" onClick={() => updateGroup(row.year, g.id, group => { group.cases = group.cases.filter(member => member.id !== m.id); })}>从时间轴移除</button></>}</div>)}</div>
           </article>;
         })}</details>;
-    })}</div></section>
+    })}</div></details></section>
   </fieldset></main>;
 }

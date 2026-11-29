@@ -3,6 +3,7 @@ import scenes from "@/data/craft.json";
 import { assetPath } from "@/lib/site-path";
 import type { Plate } from "../corridor";
 import "./craft.css";
+import { craftTitle, craftDescription } from "./copy";
 
 type Fold = { axis: string; lines: number[]; bottom?: number; wrapBounds?: number[] };
 type CraftScene = {
@@ -74,8 +75,8 @@ export function Craft({ manifest }: { manifest: Record<string, Plate> }) {
   return <section id="craft" className="sn-craft" aria-labelledby="craft-title" lang="zh-CN">
     <header className="sn-craft-heading">
       <div>
-        <h2 id="craft-title">从图纸，到手里</h2>
-        <p>刀线、出血、尺寸，我们直接和印厂对接。</p>
+        <h2 id="craft-title">{craftTitle}</h2>
+        <p>{craftDescription}</p>
       </div>
       <span className="sn-craft-count" aria-hidden="true">
         <span>01</span> / {String(craftScenes.length).padStart(2, "0")}

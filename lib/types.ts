@@ -54,6 +54,7 @@ export type PortfolioCase = {
   brandName: string;
   projectName: string;
   intro: string;
+  deliverables?: string[];
   business: Business;
   categories: CaseCategory[];
   primaryIndustry: string;

@@ -1,0 +1,68 @@
+.sn-about-hero {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 80dvh;
+  padding: calc(var(--site-header-height) + clamp(32px, 8dvh, 96px)) var(--gutter) clamp(48px, 10dvh, 120px);
+  border-bottom: 1px solid var(--ink-line);
+}
+.sn-about-kicker { margin: 0 0 20px; color: var(--amber-deep); }
+.sn-about-hero h1 {
+  margin: 0;
+  font: 900 var(--title-zh)/1.18 var(--serif);
+  letter-spacing: .02em;
+}
+.sn-about-line { display: block; position: relative; width: fit-content; }
+.sn-about-line > span { display: block; }
+.sn-about-line i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--amber);
+  transform: scaleX(0);
+}
+.sn-about-description { margin: clamp(24px, 4vw, 48px) 0 0; max-width: 34em; color: var(--ink-soft); }
+.site-next.sn-about .corridor { margin-top: 0; }
+.sn-about [id="craft"] { scroll-margin-top: var(--site-header-height); }
+.sn-about-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
+.site-next .sn-about-process {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+  gap: clamp(28px, 6vw, 120px);
+  padding: clamp(80px, 14dvh, 160px) var(--gutter);
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+.site-next .sn-about-process[data-motion] { background: transparent; }
+.sn-about-process h2 {
+  margin: 0;
+  font: 700 clamp(2rem, 4vw, 4.5rem)/1.15 "Closing Serif", var(--serif);
+}
+.sn-about-process ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--process-line, var(--ink-line)); }
+.sn-about-process li {
+  display: grid;
+  grid-template-columns: minmax(2.3em, 13%) 1fr;
+  gap: clamp(12px, 3vw, 38px);
+  align-items: baseline;
+  min-height: clamp(100px, 18dvh, 186px);
+  padding-block: clamp(22px, 4dvh, 44px);
+  border-bottom: 1px solid var(--process-line, var(--ink-line));
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+}
+.sn-about-step-number { color: var(--process-number, var(--amber)); font: 500 clamp(2.1rem, 5vw, 5rem)/1 var(--latin); }
+@media (max-width: 767.98px) {
+  .sn-about-hero h1 { font-size: min(var(--title-zh), 10vw); }
+  .site-next .sn-about-process { grid-template-columns: minmax(0, 1fr); }
+}
+@media (scripting: none) and (max-width: 767.98px) {
+  .sn-about-hero { padding-top: calc(var(--site-header-height) + 72px); }
+}

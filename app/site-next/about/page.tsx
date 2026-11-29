@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import images from "@/public/site-next/images/manifest.json";
+import { assetPath } from "@/lib/site-path";
+import { ContactSection, SiteFooter } from "../closing/closing";
+import { questions } from "../closing/copy";
+import { Craft } from "../craft/craft";
+import { SiteTimeline } from "../site-timeline";
+import { AboutMotion } from "./about-motion";
+import "./about.css";
+
+export const metadata: Metadata = { title: "关于" };
+
+const titleLines = ["2018 至今，", "只做品牌这一件事"];
+const description = "茶饮与餐饮品牌的设计与落地，从标志到包装，从开业到长期维护。";
+
+export default function AboutPage() {
+  return <>
+    <link rel="stylesheet" href={assetPath("/fonts/site-next/faces.css")} precedence="site-next-fonts" />
+    <main className="site-next sn-about" lang="zh-CN">
+      <header className="sn-about-hero">
+        <p className="sn-about-kicker">关于</p>
+        <h1 aria-label={titleLines.join("")}>{titleLines.map(line =>
+          <span key={line} className="sn-about-line" aria-hidden="true">
+            <span>{line}</span><i />
+          </span>)}</h1>
+        <p className="sn-about-description">{description}</p>
+      </header>
+      <SiteTimeline view="about" />
+      <Craft manifest={images} />
+      <div className="sn-about-veil" aria-hidden="true" />
+      <section className="sn-about-process sn-ending" aria-labelledby="about-process-title">
+        <h2 id="about-process-title">合作流程</h2>
+        <ol>{questions[2][1].map(line => {
+          const number = line.slice(0, 2);
+          return <li key={line}><span className="sn-about-step-number" aria-hidden="true">{number}</span><span>{line.slice(2)}</span></li>;
+        })}</ol>
+      </section>
+      <div className="sn-ending">
+        <ContactSection />
+        <SiteFooter />
+      </div>
+      <AboutMotion />
+    </main>
+  </>;
+}

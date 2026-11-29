@@ -9,7 +9,7 @@ import { caseFullTitle } from "@/lib/case-title";
 import { groupBodyAssets, renumberChapters } from "@/lib/chapters";
 import { pairedHalfIds } from "@/lib/media-layout";
 import { assetPath } from "@/lib/site-path";
-import { formatCaseMetadata } from "@/lib/taxonomy";
+import { businessLabel, categoryLabels, formatCaseMetadata } from "@/lib/taxonomy";
 import type { CaseMedia } from "@/lib/types";
 import { works } from "../../catalog";
 import { workCanonical, workPath, worksIndexPath } from "../paths";
@@ -88,8 +88,10 @@ export default async function WorkDetail({ params }: Route) {
   const body = renumberChapters(getCaseBodyMedia(item));
   const groups = groupBodyAssets(body);
   const paired = pairedHalfIds(body);
-  const next = publishedWorks[(index + 1) % publishedWorks.length];
-  const nextCover = getCaseCover(next);
+  const sameCategory = publishedWorks.filter(work => work.id !== id && work.brandName.trim().toLowerCase() !== item.brandName.trim().toLowerCase()
+    && work.categories.some(category => item.categories.includes(category)));
+  const following = [...publishedWorks.slice(index + 1), ...publishedWorks.slice(0, index)];
+  const related = [...new Set([...sameCategory, ...following])].slice(0, 3);
   const year = years.get(id);
   const name = caseFullTitle(item);
   const category = formatCaseMetadata(item);
@@ -123,6 +125,10 @@ export default async function WorkDetail({ params }: Route) {
               {category && <span>{category}</span>}
               {year && <time dateTime={String(year)}>{year}</time>}
             </p>}
+            {item.deliverables?.length ? <div className="sn-work-deliverables">
+              <h2>交付内容</h2>
+              <ul>{item.deliverables.map((deliverable, index) => <li key={index}>{deliverable}</li>)}</ul>
+            </div> : null}
             {item.intro && <p className="sn-work-summary">{item.intro}</p>}
           </div>
         </header>
@@ -141,11 +147,20 @@ export default async function WorkDetail({ params }: Route) {
           </Fragment>)}
           {!body.length && reelBlock}
         </div>
-        {next.id !== id && <a className="sn-work-next" href={assetPath(workPath(next.id))}>
-          <div><span>下一个案例</span><strong>{next.brandName}</strong></div>
-          {nextCover && <WorkPicture image={getImage(nextCover.src)} alt="" role="next" />}
-          <span aria-hidden="true">→</span>
-        </a>}
+        <section className="sn-work-related" aria-labelledby="sn-work-related-title">
+          <h2 id="sn-work-related-title">相关案例</h2>
+          <a className="sn-work-related-index" href={worksIndexPath}>查看全部作品 <span aria-hidden="true">→</span></a>
+          <div className="sn-work-related-grid">
+            {related.map(work => {
+              const cardCover = getCaseCover(work)!;
+              return <a className="sn-work-related-card" key={work.id} href={assetPath(workPath(work.id))} data-related-id={work.id}>
+                <div className="sn-work-related-image"><WorkPicture image={getImage(cardCover.src)} alt="" role="related" /></div>
+                <h3><span>{work.brandName}</span></h3>
+                <p>{categoryLabels(work.categories) || businessLabel(work.business)}</p>
+              </a>;
+            })}
+          </div>
+        </section>
       </div>
       <noscript><style>{".sn-work-image-layer > picture[data-deferred] { display: none; }"}</style></noscript>
       <WorkMotion />
