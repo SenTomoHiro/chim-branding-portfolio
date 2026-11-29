@@ -63,6 +63,8 @@ function EditorialMedia({ images, chapter = false, portfolio = false, compositio
 function CaseArticle({ item, dimensions, book }: { item: PortfolioCase; dimensions?: PdfMediaDimensions; book?: { year: number; index: number } }) {
   const heroAsset = getCaseHero(item)!;
   const hero = mediaInfo(heroAsset, dimensions);
+  // N069 opens on its first chapter. Preserve the existing masthead for other casebooks.
+  const openingChapter = item.id === "N069" ? heroAsset.section : undefined;
   const groups = groupBodyAssets(getCaseBodyMedia(item));
   const resolvedGroups = groups.map((group) => ({
     ...group,
@@ -71,8 +73,8 @@ function CaseArticle({ item, dimensions, book }: { item: PortfolioCase; dimensio
   return <article className="pdfLongCase" data-portfolio-case-page={book?.index}>
       <header className="pdfLongHero">
         <div className="pdfLongHeroMeta" data-single-case-edge-meta="true"><b>{book ? "CHIM 晴和" : "CHIM®"}</b>
-          {heroAsset.section && <span className="pdfHeroChapter">{heroAsset.section.eyebrow} · {heroAsset.section.title}
-            {heroAsset.section.description && <small>{heroAsset.section.description}</small>}</span>}
+          {openingChapter && <span className="pdfHeroChapter">{openingChapter.eyebrow} · {openingChapter.title}
+            {openingChapter.description && <small>{openingChapter.description}</small>}</span>}
           <span>{book && book.year + " / "}Project / {item.id}</span></div>
         <Picture image={hero} mode="contain" />
       </header>
