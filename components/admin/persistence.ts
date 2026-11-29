@@ -1,6 +1,6 @@
-import type { ContentData, MediaType, PortfolioCase } from "@/lib/types";
+import type { AdminUploadProvenance, ContentData, MediaType, PortfolioCase } from "@/lib/types";
 
-export type UploadedMedia = { type: MediaType; src: string; width?: number; height?: number; note?: string };
+export type UploadedMedia = { type: MediaType; src: string; provenance: AdminUploadProvenance; note?: string };
 
 export type AdminPersistence = {
   saveCase: (item: PortfolioCase, isEdit: boolean) => Promise<void>;

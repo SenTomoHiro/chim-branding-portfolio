@@ -22,5 +22,8 @@ export async function writeRepositoryFile(options: {
     }
     throw new Error("提交失败（HTTP " + response.status + "）：" + (body.message || response.statusText));
   }
-  return body.content.sha as string;
+  return {
+    sha: body.content.sha as string,
+    committedAt: body.commit?.committer?.date as string | undefined,
+  };
 }

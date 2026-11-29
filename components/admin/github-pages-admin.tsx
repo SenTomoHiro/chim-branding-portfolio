@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { prepareUpload } from "./prepare-upload";
+import { prepareUpload, readVideoDimensions } from "./prepare-upload";
 import { AdminDashboard } from "./admin-dashboard";
 import { AdminHeader } from "./admin-header";
 import { TimelineAdmin } from "./timeline-admin";
@@ -46,7 +46,7 @@ export function GitHubAdmin() {
   const headers = () => ({ Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" });
 
   async function save(next: ContentData, message: string) {
-    const nextSha = await writeRepositoryFile({
+    const { sha: nextSha } = await writeRepositoryFile({
       path: contentPath, branch: adminBranch, headers: headers(), message, sha,
       bytes: new TextEncoder().encode(JSON.stringify(next, null, 2) + "\n"),
     });
@@ -58,14 +58,22 @@ export function GitHubAdmin() {
     const type = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") ? "image" : undefined;
     if (!type) throw new Error("仅支持图片、MP4 或 WebM");
     if (type === "video" && file.size > 25 * 1024 * 1024) throw new Error("视频必须在 25MiB 以内");
-    const prepared = type === "image" ? await prepareUpload(file) : { file, width: undefined, height: undefined, note: undefined };
+    const prepared = type === "image" ? await prepareUpload(file) : { file, ...await readVideoDimensions(file), note: undefined };
+    const { width, height, note } = prepared;
+    if (!width || !height) throw new Error("无法读取媒体宽高，请检查文件格式");
     file = prepared.file;
+    const bytes = await file.arrayBuffer();
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
     const safeId = caseId.replace(/[^a-zA-Z0-9_-]/g, "-") || "new-case";
     const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || (type === "video" ? "mp4" : "webp");
     const path = `public/media/cases/${safeId}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    await writeRepositoryFile({ path, branch: adminBranch, headers: headers(),
-      bytes: new Uint8Array(await file.arrayBuffer()), message: `Upload media for ${safeId}` });
-    return { type, src: `/${path.replace("public/", "")}`, width: prepared.width, height: prepared.height, note: prepared.note };
+    const { committedAt } = await writeRepositoryFile({ path, branch: adminBranch, headers: headers(),
+      bytes: new Uint8Array(bytes), message: `Upload media for ${safeId}` });
+    return {
+      type, src: `/${path.replace("public/", "")}`, note,
+      provenance: { sourceType: "admin-upload", uploadedAt: new Date(committedAt || Date.now()).toISOString(), sha256, width, height },
+    };
   }
 
   const persistence = useMemo<AdminPersistence>(() => ({

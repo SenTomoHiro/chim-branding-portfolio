@@ -1,4 +1,4 @@
-import type { AssetProvenance, Business, CaseCategory, ContentData, PortfolioCase } from "./types";
+import type { AdminUploadProvenance, AssetProvenance, Business, CaseCategory, ContentData, PortfolioCase } from "./types";
 import { renumberChapters } from "./chapters";
 import { BUSINESSES, CASE_CATEGORIES } from "./taxonomy";
 import { resolvePortfolioPdfImages } from "./pdf-portfolio";
@@ -15,9 +15,23 @@ const mediaSection = (value: unknown) => {
   const description = String(section.description || "").trim();
   return { eyebrow: String(section.eyebrow || "").trim(), title, description: description || undefined };
 };
+export function parseAdminUploadProvenance(value: unknown): AdminUploadProvenance | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { sourceType, uploadedAt, sha256, width, height } = value as Record<string, unknown>;
+  if (sourceType !== "admin-upload" || typeof uploadedAt !== "string" ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(uploadedAt)) return undefined;
+  const timestamp = new Date(uploadedAt);
+  if (!Number.isFinite(timestamp.getTime()) || timestamp.toISOString() !== uploadedAt) return undefined;
+  if (typeof sha256 !== "string" || !/^[a-f0-9]{64}$/.test(sha256)) return undefined;
+  if (typeof width !== "number" || !Number.isSafeInteger(width) || width <= 0 ||
+      typeof height !== "number" || !Number.isSafeInteger(height) || height <= 0) return undefined;
+  return { sourceType, uploadedAt, sha256, width, height };
+}
+
 const provenance = (value: unknown): AssetProvenance | undefined => {
   if (!value || typeof value !== "object") return undefined;
   const item = value as Record<string, unknown>;
+  if (item.sourceType === "admin-upload") return parseAdminUploadProvenance(item);
   if (item.finalWorkVerified !== true || (item.classification !== "final_design" && item.classification !== "mixed")) return undefined;
   const boundingBox = Array.isArray(item.boundingBox) && item.boundingBox.length === 4
     ? item.boundingBox.map(Number) as [number, number, number, number]

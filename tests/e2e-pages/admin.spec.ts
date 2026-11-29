@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import sharp from "sharp";
 import { pdfSourceHash, type PdfCacheManifest, type PdfTarget } from "../../lib/pdf-cache";
 import type { ContentData } from "../../lib/types";
 import { fetchOfficialContent } from "../helpers/official-content";
@@ -61,24 +63,65 @@ test("Pages admin keeps Contents-only auth and uses one generic case editor", as
 });
 
 test("Pages admin uploads case media without calling the Pages or Actions API", async ({ page }) => {
-  const uploads: string[] = [];
+  const uploads: Buffer[] = [];
+  const uploadedAt = "2026-11-29T07:00:00.000Z";
+  const image = await sharp({ create: { width: 32, height: 24, channels: 3, background: "#b0662f" } }).webp().toBuffer();
+  let saved: ContentData | undefined;
   let actionsCalls = 0;
   page.on("request", (request) => { if (new URL(request.url()).pathname.includes("/actions/")) actionsCalls += 1; });
   await mockConnection(page);
   await page.route(new RegExp(`${repoApi}/contents/public/media/cases/`), async (route) => {
-    uploads.push(Buffer.from((route.request().postDataJSON() as { content: string }).content, "base64").toString());
-    await route.fulfill({ json: { content: { sha: `upload-${uploads.length}` } } });
+    uploads.push(Buffer.from((route.request().postDataJSON() as { content: string }).content, "base64"));
+    await route.fulfill({ json: { content: { sha: `upload-${uploads.length}` }, commit: { committer: { date: uploadedAt } } } });
+  });
+  await page.route(`${repoApi}/contents/data/content.json`, async route => {
+    saved = JSON.parse(Buffer.from(route.request().postDataJSON().content, "base64").toString("utf8")) as ContentData;
+    await route.fulfill({ json: { content: { sha: "saved-content" } } });
   });
   await page.goto(`${base}/admin/cases/?new=1`);
   await connect(page);
+  const videoBase64 = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 48;
+    canvas.height = 32;
+    const ink = canvas.getContext("2d")!;
+    const stream = canvas.captureStream(20);
+    const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = event => chunks.push(event.data);
+    const done = new Promise<void>(resolve => { recorder.onstop = () => resolve(); });
+    recorder.start();
+    for (let i = 0; i < 4; i++) {
+      ink.fillStyle = i % 2 ? "#b0662f" : "#12203a";
+      ink.fillRect(0, 0, 48, 32);
+      await new Promise(resolve => setTimeout(resolve, 60));
+    }
+    recorder.stop();
+    await done;
+    stream.getTracks().forEach(track => track.stop());
+    const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());
+    return btoa(String.fromCharCode(...bytes));
+  });
+  const video = Buffer.from(videoBase64, "base64");
   await page.locator('.bodyMediaActions input[type="file"]').setInputFiles([
-    { name: "first.png", mimeType: "image/png", buffer: Buffer.from("first") },
-    { name: "second.png", mimeType: "image/png", buffer: Buffer.from("second") },
+    { name: "first.webp", mimeType: "image/webp", buffer: image },
+    { name: "second.webp", mimeType: "image/webp", buffer: image },
+    { name: "clip.webm", mimeType: "video/webm", buffer: video },
   ]);
-  await expect(page.locator(".bodyAssetList article")).toHaveCount(2);
-  expect(uploads).toEqual(["first", "second"]);
+  await expect(page.locator(".caseEditor [data-media-id]")).toHaveCount(3);
+  expect(uploads).toEqual([image, image, video]);
   await expect(page.locator('[data-media-role="cover"]')).toContainText("封面");
   await expect(page.locator('[data-media-role="hero"]')).toContainText("详情页首图");
+  await page.getByLabel("品牌名").fill("Provenance fixture");
+  await page.getByRole("checkbox", { name: "饮品", exact: true }).check();
+  await page.getByRole("button", { name: "保存案例" }).click();
+  await expect(page.getByText("保存成功", { exact: true })).toBeVisible();
+  expect(saved?.cases.at(-1)?.media.map(asset => asset.provenance)).toEqual(
+    uploads.map((bytes, index) => ({
+      sourceType: "admin-upload", uploadedAt, sha256: createHash("sha256").update(bytes).digest("hex"),
+      width: index === 2 ? 48 : 32, height: index === 2 ? 32 : 24,
+    })),
+  );
   expect(actionsCalls).toBe(0);
 });
 

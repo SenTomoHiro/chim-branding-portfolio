@@ -101,7 +101,9 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
       setUploadProgress(`正在上传 ${index + 1} / ${queued.length}`);
       try {
         const body = await persistence.upload(file, item.id);
-        const asset: CaseMedia = { id: `upload-${crypto.randomUUID()}`, type: body.type, src: body.src, layout: "full", width: body.width, height: body.height };
+        const { provenance } = body;
+        const asset: CaseMedia = { id: `upload-${crypto.randomUUID()}`, type: body.type, src: body.src, layout: "full",
+          width: provenance.width, height: provenance.height, provenance };
         previews.current.set(asset.id, URL.createObjectURL(file));
         if (body.note) setUploadNotes(previous => ({ ...previous, [asset.id]: body.note! }));
         setItem(current => ({ ...current, media: replaceCaseBodyMedia(current, insertAssetInGroup(getCaseBodyMedia(current), asset, groupId)) }));
@@ -150,7 +152,9 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
       {chapterDraft?.assetId === asset.id && <ChapterCreate draft={chapterDraft} candidates={chapterCandidates} media={item.media} onChange={setChapterDraft} onCreate={createChapter} onCancel={() => setChapterDraft(null)} />}
       <article data-media-id={asset.id} data-media-role={role} {...sortable.rowProps(asset.id)}>
         <div className="assetPreview">{asset.type === "video" ? <video src={preview} controls playsInline /> : <Image src={preview} alt={`媒体 ${index + 1} 预览`} fill sizes="160px" />}</div>
-        <div className="mediaDetails"><strong><button type="button" className="dragHandle" aria-label={`拖动媒体 ${index + 1}`} {...sortable.handleProps(asset.id)}>⠿</button> 媒体 {index + 1} {role && <span className="mediaRoleBadge">{role === "cover" ? "封面" : "详情页首图"}</span>}</strong><span title={asset.src}>{asset.src}</span>{uploadNotes[asset.id] && <small role="status">{uploadNotes[asset.id]}</small>}{asset.provenance && <small title={asset.provenance.extractionMethod}>来源 {asset.provenance.assetId}</small>}</div>
+        <div className="mediaDetails"><strong><button type="button" className="dragHandle" aria-label={`拖动媒体 ${index + 1}`} {...sortable.handleProps(asset.id)}>⠿</button> 媒体 {index + 1} {role && <span className="mediaRoleBadge">{role === "cover" ? "封面" : "详情页首图"}</span>}</strong><span title={asset.src}>{asset.src}</span>{uploadNotes[asset.id] && <small role="status">{uploadNotes[asset.id]}</small>}{asset.provenance?.sourceType === "admin-upload"
+          ? <small title={asset.provenance.uploadedAt}>来源 后台上传</small>
+          : asset.provenance && <small title={asset.provenance.extractionMethod}>来源 {asset.provenance.assetId}</small>}</div>
         {asset.type === "image" ? pdfChoice(Boolean(asset.portfolioPdfSelected), (selected) => { const next = [...item.media]; next[index] = { ...asset, portfolioPdfSelected: selected }; setMedia(next); }, `媒体 ${index + 1} 合集精选`) : <span className="pdfUnavailable">视频不进入合集</span>}
         <select className="mediaLayout" aria-label={`媒体 ${index + 1} 宽度`} value={asset.layout} onChange={(event) => { const next = [...item.media]; next[index] = { ...asset, layout: event.target.value === "half" ? "half" : "full" }; setMedia(next); }}><option value="full">全屏</option><option value="half">半屏</option></select>
         {isBody && hasChapters && groupId && <select className="chapterMove" aria-label={`移动媒体 ${index + 1} 到章节`} value={groupId} onChange={(event) => transformBody((body) => moveAssetToGroup(body, asset.id, event.target.value))}><option value={UNSECTIONED_GROUP}>未分章节</option>{chapterGroups.map((chapter, number) => <option key={chapter.id} value={chapter.id}>CHAPTER {String(number + 1).padStart(2, "0")} · {chapter.section?.title}</option>)}</select>}

@@ -32,7 +32,7 @@ export function TimelineRepository({ token, cases, children }: {
     return () => controller.abort();
   }, [token, cases, attempt]);
   async function save(next: Timeline) {
-    const sha = await writeRepositoryFile({ branch: adminBranch, path, headers: { Authorization: "Bearer " + token },
+    const { sha } = await writeRepositoryFile({ branch: adminBranch, path, headers: { Authorization: "Bearer " + token },
       bytes: new TextEncoder().encode(JSON.stringify(next, null, 2) + "\n"), message: "Update timeline", sha: file?.sha });
     setFile({ timeline: next, sha });
   }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getCaseBodyMedia, getCaseCover, getCaseHero } from "../../lib/case-media";
 import { groupBodyAssets, UNSECTIONED_GROUP } from "../../lib/chapters";
 import { getBrandingCases, getPhotographyCases, sortPublishedCases } from "../../lib/sort-cases";
+import { parseAdminUploadProvenance } from "../../lib/validation";
 import { fetchOfficialContent, fetchOfficialJson } from "../helpers/official-content";
 
 const [content, audit] = await Promise.all([
@@ -72,7 +73,12 @@ describe("GitHub official portfolio data", () => {
     for (const item of cases) {
       const sources = item.media.flatMap((asset) => asset.provenance ? [asset.provenance] : []);
       expect(sources.length, `${item.id} provenance`).toBeGreaterThan(0);
+      if (sources.every(source => source.sourceType === "admin-upload")) expect(sources).toHaveLength(item.media.length);
       for (const source of sources) {
+        if (source.sourceType === "admin-upload") {
+          expect(parseAdminUploadProvenance(source), `${item.id} admin-upload provenance`).toEqual(source);
+          continue;
+        }
         expect(source.sourcePdf).toMatch(/\.pdf$/i);
         expect(source.sourcePdf).not.toMatch(/\.(?:pptx?|docx?)(?:$|[?#])/i);
         expect(source.classification).toBe("final_design");

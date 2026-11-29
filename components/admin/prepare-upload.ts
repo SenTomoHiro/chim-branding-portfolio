@@ -1,5 +1,26 @@
 const size = (bytes: number) => bytes >= 1000000 ? (bytes / 1000000).toFixed(2) + " MB" : (bytes / 1000).toFixed(1) + " KB";
 
+export async function readVideoDimensions(file: File) {
+  const video = document.createElement("video");
+  const url = URL.createObjectURL(file);
+  try {
+    const signal = AbortSignal.timeout(15000);
+    await new Promise<void>((resolve, reject) => {
+      const fail = () => reject(new Error("无法读取视频宽高，请检查文件格式"));
+      video.addEventListener("loadedmetadata", () => resolve(), { once: true, signal });
+      video.addEventListener("error", fail, { once: true, signal });
+      signal.addEventListener("abort", fail, { once: true });
+      video.preload = "metadata";
+      video.src = url;
+    });
+    return { width: video.videoWidth, height: video.videoHeight };
+  } finally {
+    video.removeAttribute("src");
+    video.load();
+    URL.revokeObjectURL(url);
+  }
+}
+
 export async function prepareUpload(original: File) {
   const canvas = document.createElement("canvas");
   const image = new Image();

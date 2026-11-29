@@ -16,96 +16,194 @@
           "id": "upload-1791281376491-445b5e",
           "type": "image",
           "src": "/media/cases/N001/1791281370830-f5546337.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:35.000Z",
+            "sha256": "c7f0f2bbdfc7f2cbf218467e5192bdbda5c82b5ae64a918f0ddded2de6e5222d",
+            "width": 1155,
+            "height": 1617
+          }
         },
         {
           "id": "upload-1791281380248-ea546a",
           "type": "image",
           "src": "/media/cases/N001/1791281376492-0d89d021.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:39.000Z",
+            "sha256": "8f24438e7e82b36c43085d8a3ea2c58475a2c2396ab5225125b0dce0484cad2a",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791281388640-c72ea3",
           "type": "image",
           "src": "/media/cases/N001/1791281380249-0e9e4f16.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:46.000Z",
+            "sha256": "3bdb6cab1b4bb9a8a104c7c48e4813e442471f47464690abde87b950c0d1232b",
+            "width": 2658,
+            "height": 3182
+          }
         },
         {
           "id": "upload-1791281392823-b35a66",
           "type": "image",
           "src": "/media/cases/N001/1791281388641-93b9e0a1.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:51.000Z",
+            "sha256": "34df2f60f7c4bb9fac6e02bd038634c9ed9d2274e7e7a244dc2d7f33c3cb5e58",
+            "width": 2659,
+            "height": 3083
+          }
         },
         {
           "id": "upload-1791281396625-619f62",
           "type": "image",
           "src": "/media/cases/N001/1791281392825-7a230449.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:55.000Z",
+            "sha256": "d665473d9574aad52bfc2831463d467365afb56db76c345c5e64700c6c68d1c6",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791281399796-ac7e0f",
           "type": "image",
           "src": "/media/cases/N001/1791281396626-b799fdaf.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:09:58.000Z",
+            "sha256": "65d3a536c5acb5c1eb4684b58c37118328345ef28d4d5eb02ada634e3abbb771",
+            "width": 2652,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791281405039-709265",
           "type": "image",
           "src": "/media/cases/N001/1791281399797-cb4b4362.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:03.000Z",
+            "sha256": "734f381285f157b087843cf1e2b6af873c01571e273fa888e343681ede9abd9c",
+            "width": 2657,
+            "height": 1771
+          }
         },
         {
           "id": "upload-1791281422878-1fc9b9",
           "type": "image",
           "src": "/media/cases/N001/1791281416102-ebf79e47.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:21.000Z",
+            "sha256": "fafe36cc7959d0614a13ad49e20572a7ed1acbb039d95c05513e4d1d53dd8358",
+            "width": 2657,
+            "height": 2126
+          }
         },
         {
           "id": "upload-1791281416101-22fc8f",
           "type": "image",
           "src": "/media/cases/N001/1791281409518-632684ef.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:14.000Z",
+            "sha256": "437a4597e03f3a48114eafc7bd7877c0c398a71bcdc93682e2816fc7aad2eb20",
+            "width": 2657,
+            "height": 2126
+          }
         },
         {
           "id": "upload-1791281409517-c4553e",
           "type": "image",
           "src": "/media/cases/N001/1791281405040-1396cba6.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:08.000Z",
+            "sha256": "96ba63da90e3c8c169dcaaec1a5329eab3589470c51ef0aaff16513bb8df86d3",
+            "width": 1329,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791281425981-ab135f",
           "type": "image",
           "src": "/media/cases/N001/1791281422879-9322c181.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:24.000Z",
+            "sha256": "efdb37fe1db457f9f1b0262caed051574086b56db88214220e9844d6fcedb06a",
+            "width": 2657,
+            "height": 1771
+          }
         },
         {
           "id": "upload-1791281430190-a535ff",
           "type": "image",
           "src": "/media/cases/N001/1791281425981-c56b1653.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:29.000Z",
+            "sha256": "7ab02a037672e116c1a91f271f8d2558f09ff50ff07ecf4a7ff621b0d1a8c84c",
+            "width": 2663,
+            "height": 1690
+          }
         },
         {
           "id": "upload-1791281440233-942d7a",
           "type": "image",
           "src": "/media/cases/N001/1791281430190-b9ea5642.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:38.000Z",
+            "sha256": "ef8f95de66571ab8c5f0ffc99adaa86311cae9dea351ab592acd1c66e4ccb878",
+            "width": 2657,
+            "height": 3248
+          }
         },
         {
           "id": "upload-1791281445016-7c670e",
           "type": "image",
           "src": "/media/cases/N001/1791281440233-ccdefb82.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T10:10:43.000Z",
+            "sha256": "bfd88b2818b577842c53f595114218b030a265b610d750b21df0090011bdbc1e",
+            "width": 2657,
+            "height": 1772
+          }
         }
       ],
       "published": true,
@@ -499,116 +597,235 @@
           "id": "upload-1791279648348-22ae4e",
           "type": "image",
           "src": "/media/cases/N003/1791279626475-f9de73e4.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:40:47.000Z",
+            "sha256": "44ef5d6e2728d97d790aa04f7c5493f276eee363b6915e3c61157442849d5bb3",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791279656554-046c3c",
           "type": "image",
           "src": "/media/cases/N003/1791279648348-74716f6f.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:40:55.000Z",
+            "sha256": "4ba0c44678b557b2d569288ef107a77e3d2c37f7ad2208ea57f5ea077a63130c",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791279673982-2cf57a",
           "type": "image",
           "src": "/media/cases/N003/1791279656555-e0e2d69a.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:41:12.000Z",
+            "sha256": "687ef639b5f253f2e95c9c8ed7053c9cf62745329ffdbf4132b6fb2a90266266",
+            "width": 2656,
+            "height": 2741
+          }
         },
         {
           "id": "upload-1791279686775-4e2bdf",
           "type": "image",
           "src": "/media/cases/N003/1791279673982-432fec44.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:41:25.000Z",
+            "sha256": "c2839da3478fac50cf9f887057c788c8e79cc71dbbbd792bf0b42fc24a4f29e9",
+            "width": 2657,
+            "height": 3102
+          }
         },
         {
           "id": "upload-1791279701990-37ab2d",
           "type": "image",
           "src": "/media/cases/N003/1791279686776-d7007099.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:41:40.000Z",
+            "sha256": "1b92b661a9ef23c82f2fa6608557d2c8d1d9b27ef496b46b6c3679b3a90c5d73",
+            "width": 3000,
+            "height": 1688
+          }
         },
         {
           "id": "upload-1791279706982-1eb9c4",
           "type": "image",
           "src": "/media/cases/N003/1791279701990-32c2038b.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:41:46.000Z",
+            "sha256": "0638874101d84ded66e4674700437bb766ca0f326004d9e119fefb33c20b6624",
+            "width": 1949,
+            "height": 1462
+          }
         },
         {
           "id": "upload-1791279717379-37de6b",
           "type": "image",
           "src": "/media/cases/N003/1791279706982-c7e3039b.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:41:56.000Z",
+            "sha256": "112d66ed21c71f2eb9f9c947d6186ad2c99538afdf92faa0421fed8f67d1f048",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791279740777-fe637d",
           "type": "image",
           "src": "/media/cases/N003/1791279717379-859dbbcf.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:42:19.000Z",
+            "sha256": "95fae98452fb2239cd10992163c9b47d9a183a06d36e181abf293cb50a3468d5",
+            "width": 1624,
+            "height": 2126
+          }
         },
         {
           "id": "upload-1791279752095-5d0c62",
           "type": "image",
           "src": "/media/cases/N003/1791279740778-818010e9.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:42:30.000Z",
+            "sha256": "a4eefc7bf4efe9a514506ba11edf9fddd51cf5b5ddeba6ef19de6318a4608473",
+            "width": 2658,
+            "height": 1854
+          }
         },
         {
           "id": "upload-1791279756961-6645e7",
           "type": "image",
           "src": "/media/cases/N003/1791279752097-f7ff9242.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:42:35.000Z",
+            "sha256": "4ca03cb52e3b1b966f808f1a1ce86bb359e9a4c6aed9fc6a214af4bdc49ad8cb",
+            "width": 1022,
+            "height": 1622
+          }
         },
         {
           "id": "upload-1791279766448-979e90",
           "type": "image",
           "src": "/media/cases/N003/1791279756962-8c7888b1.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:42:45.000Z",
+            "sha256": "4b83915a9b0d07c83009e6f57d1e6dcee5f5831cbe8961cf5e10dbb1531dc3ae",
+            "width": 1635,
+            "height": 1622
+          }
         },
         {
           "id": "upload-1791279778521-e14cce",
           "type": "image",
           "src": "/media/cases/N003/1791279766449-25181d04.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:42:57.000Z",
+            "sha256": "6fcfe99f3ed3a5d47a967e79c5ca4ac64fc70ab1f060fa6eb126f40a57fd69e0",
+            "width": 2657,
+            "height": 1674
+          }
         },
         {
           "id": "upload-1791279790654-6db416",
           "type": "image",
           "src": "/media/cases/N003/1791279778522-2befb952.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:43:09.000Z",
+            "sha256": "f7c79a2bf4537ceb4e64a434a36f2cafaebe0665495b5e4764569e278f17dcf4",
+            "width": 2658,
+            "height": 1772
+          }
         },
         {
           "id": "upload-1791279800584-9cfb5f",
           "type": "image",
           "src": "/media/cases/N003/1791279790655-71f9a756.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:43:19.000Z",
+            "sha256": "23793f7fd1c050003f36abb799aed181e0969a4c99780213f6af54ed7f3a0899",
+            "width": 2657,
+            "height": 1772
+          }
         },
         {
           "id": "upload-1791279805640-c19bd3",
           "type": "image",
           "src": "/media/cases/N003/1791279800585-0dcecdf8.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:43:24.000Z",
+            "sha256": "5f5e4e84f2ff87bbab6db73d02d0a053e81e2b4a5b9184afe474acdda2e746f6",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791279811084-1e58e2",
           "type": "image",
           "src": "/media/cases/N003/1791279805640-bb9a9ce5.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:43:29.000Z",
+            "sha256": "e4ef3463c1bb62b2d8c7714f894b057f105ccc99fda9948b64bc7ca86912628d",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791279817040-33c20b",
           "type": "image",
           "src": "/media/cases/N003/1791279811085-f4ffb8d1.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:43:35.000Z",
+            "sha256": "cefc4ffe463a8707cfda154ea966ad21eb9be02135c025dfbcdfca6e9fa512e6",
+            "width": 2657,
+            "height": 1624
+          }
         }
       ],
       "published": true,
@@ -844,127 +1061,260 @@
           "id": "upload-1791259514228-e787d8",
           "type": "image",
           "src": "/media/cases/N005/1791259506856-c28c115c.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:14.000Z",
+            "sha256": "eb39e6a05a1f6ba6289bcb2c5b17e93f092c5f63effe63aceacb9b452ebfcd8f",
+            "width": 2250,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791259480141-faaa2c",
           "type": "image",
           "src": "/media/cases/N005/1791259469832-5674b22c.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:04:41.000Z",
+            "sha256": "9c4db59a7d9fa41f7286e7ac0f8d3511f4e4300ac58bcc607999eaca6fb01252",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791259490367-b35154",
           "type": "image",
           "src": "/media/cases/N005/1791259486682-ce766b4c.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:04:51.000Z",
+            "sha256": "df9fcc32d0e82320deee4fab9719ede2945990db4b984a95e54e606367326f91",
+            "width": 2434,
+            "height": 1224
+          }
         },
         {
           "id": "upload-1791259486682-27df4d",
           "type": "image",
           "src": "/media/cases/N005/1791259483333-20b9d0eb.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:04:47.000Z",
+            "sha256": "cc3e4d5263c51df460455904ea4dce53f68cf75809180e9b5c17880b107fb0de",
+            "width": 1578,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791259499481-ba1fa0",
           "type": "image",
           "src": "/media/cases/N005/1791259490367-66edd0cf.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:00.000Z",
+            "sha256": "f3c9d1f48840c014575f42652aec6f6b79791173525ff4127f5696ed641463d5",
+            "width": 2112,
+            "height": 1543
+          }
         },
         {
           "id": "upload-1791259483333-53881b",
           "type": "image",
           "src": "/media/cases/N005/1791259480141-f68331c9.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:04:44.000Z",
+            "sha256": "66ac2ec3a273c29cd0dc4042e4abe9cc82355b5e56b99ec1718895f923f6eca6",
+            "width": 1451,
+            "height": 1530
+          }
         },
         {
           "id": "upload-1791259503585-b3dc81",
           "type": "image",
           "src": "/media/cases/N005/1791259499482-10337c42.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:04.000Z",
+            "sha256": "c60a3f31bb21837726324912ef81f51901e3a8af26ee60660246deb9756550d9",
+            "width": 904,
+            "height": 1322
+          }
         },
         {
           "id": "upload-1791259506856-ea4209",
           "type": "image",
           "src": "/media/cases/N005/1791259503586-10fea358.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:08.000Z",
+            "sha256": "a4a891bf2e18a131101b96e9529388d2d05dc57ab12280f172be2da86fd6c40d",
+            "width": 904,
+            "height": 1322
+          }
         },
         {
           "id": "upload-1791259520575-a39763",
           "type": "image",
           "src": "/media/cases/N005/1791259514228-bdc4b7a2.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:21.000Z",
+            "sha256": "00a9e7e95d6cb8ec8ed872a05202fee245a075cbc11217a6b53556c159c5b5e7",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791259538268-a6ac30",
           "type": "image",
           "src": "/media/cases/N005/1791259520576-7a82b6bf.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:38.000Z",
+            "sha256": "5f68ac78a88f555aed795794c040fb1a7c679d4f286588dc0df8b46c62955a94",
+            "width": 2676,
+            "height": 1963
+          }
         },
         {
           "id": "upload-1791259543186-d9d8c0",
           "type": "image",
           "src": "/media/cases/N005/1791259538268-bc0c0eba.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:44.000Z",
+            "sha256": "9bc53988d17867bfa67d408265f1e32571c5deef423e2170e6129934a188f1e8",
+            "width": 2655,
+            "height": 1948
+          }
         },
         {
           "id": "upload-1791259560390-79b3f2",
           "type": "image",
           "src": "/media/cases/N005/1791259556518-fe8c311c.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:01.000Z",
+            "sha256": "775da40bd1b04bfe3afa4a5f50d22d565e61131c4d917d0b41ae74e4562efd3a",
+            "width": 1549,
+            "height": 2072
+          }
         },
         {
           "id": "upload-1791259567163-88fe8d",
           "type": "image",
           "src": "/media/cases/N005/1791259563944-c8af4ca7.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:08.000Z",
+            "sha256": "a744496ed559f51ea995c44e39e5448320da6dea9ae1652dd7850e742c00b351",
+            "width": 1534,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791259556518-c07286",
           "type": "image",
           "src": "/media/cases/N005/1791259543186-2d2dd2c5.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:05:56.000Z",
+            "sha256": "24d9b3fe30ba88b7c2280221fbee36c68eb206a3dd64d357371e38ac1a69ab4c",
+            "width": 2662,
+            "height": 1775
+          }
         },
         {
           "id": "upload-1791259563943-1b92e4",
           "type": "image",
           "src": "/media/cases/N005/1791259560390-76917947.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:04.000Z",
+            "sha256": "b7178649ef22708e6a07bc80e27ffd7e2da04c7961bad24bd9f5f71d955070df",
+            "width": 2657,
+            "height": 1770
+          }
         },
         {
           "id": "upload-1791259570419-d0ad71",
           "type": "image",
           "src": "/media/cases/N005/1791259567163-271ce968.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:11.000Z",
+            "sha256": "c577d6822d9e22b0b2ab84180a49e4c98d0e1805d11c5007be2edff308598714",
+            "width": 2714,
+            "height": 2111
+          }
         },
         {
           "id": "upload-1791259582788-1e2c25",
           "type": "image",
           "src": "/media/cases/N005/1791259570419-92475e5b.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:23.000Z",
+            "sha256": "dff0993ef9432aa77ec8a6d99a46ab71f676c104aad18ea066a5c4eadfa8c012",
+            "width": 2673,
+            "height": 1829
+          }
         },
         {
           "id": "upload-1791259597485-df7d55",
           "type": "image",
           "src": "/media/cases/N005/1791259582789-4a1a117c.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:37.000Z",
+            "sha256": "dcf645b69b0888a0b1c962d5c8333934a745ba7c9386e56e236c7d062c01ff0a",
+            "width": 2657,
+            "height": 1772
+          }
         },
         {
           "id": "upload-1791259606383-3c33f5",
           "type": "image",
           "src": "/media/cases/N005/1791259597485-19352e37.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:06:45.000Z",
+            "sha256": "aa682026d730785c1685251135913eb4b71770f08db3d814e4fe72f2f97d2979",
+            "width": 3299,
+            "height": 2199
+          }
         }
       ],
       "published": true,
@@ -987,124 +1337,250 @@
           "type": "image",
           "src": "/media/cases/N006/1791278303561-7894539f.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:25.000Z",
+            "sha256": "7a9467832d2f6dc2ad6a36e90643fe7ed7bdf98822c45a5b677d6dea54dfe8ec",
+            "width": 2030,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278190455-74bd12",
           "type": "image",
           "src": "/media/cases/N006/1791278181937-2562b0e6.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:16:29.000Z",
+            "sha256": "3047d53bb965dfbe4c4052244121da55146566b3141b466debd91230ef7a0138",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278200893-939e4a",
           "type": "image",
           "src": "/media/cases/N006/1791278190456-93ee725f.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:16:39.000Z",
+            "sha256": "ed97d8390efa65f7060a652fa032a0bb30173cf9f8757ca0186b919388bfd273",
+            "width": 2657,
+            "height": 3248
+          }
         },
         {
           "id": "upload-1791278207804-607ad1",
           "type": "image",
           "src": "/media/cases/N006/1791278200894-6afdc952.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:16:44.000Z",
+            "sha256": "37248f4f03d3b02f7879dd366d9fb61f81844ececc4208d6d11f0b3f858626bf",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278216450-b620c0",
           "type": "image",
           "src": "/media/cases/N006/1791278207804-6a51e6d9.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:16:54.000Z",
+            "sha256": "7bcc2644eb48bff5a488e2f5df12676375293e584bd7317c853e13e79e52fea4",
+            "width": 2658,
+            "height": 1994
+          }
         },
         {
           "id": "upload-1791278248183-7db384",
           "type": "image",
           "src": "/media/cases/N006/1791278239327-162c9404.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:17:27.000Z",
+            "sha256": "eef4fd2034fde665b2fc080b6ff6d87ba48b5dbbb90b63c2a1739c4fcb96ef0e",
+            "width": 1807,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278239327-0c4500",
           "type": "image",
           "src": "/media/cases/N006/1791278216451-0a2b640c.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:16:58.000Z",
+            "sha256": "bfe4f2647297825e01b7d253bd31de98a419592a0df62c61b26fbf8275992a7e",
+            "width": 2148,
+            "height": 1619
+          }
         },
         {
           "id": "upload-1791278254504-d2832f",
           "type": "image",
           "src": "/media/cases/N006/1791278248183-61fdd54b.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:17:33.000Z",
+            "sha256": "140578b3c0b95259ce767ba3574d29c06f0926d444b7d1211c51c9e2b590fbc4",
+            "width": 2657,
+            "height": 1670
+          }
         },
         {
           "id": "upload-1791278287455-05b35f",
           "type": "image",
           "src": "/media/cases/N006/1791278282848-d549b5b4.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:06.000Z",
+            "sha256": "4860d3306e54367a77b0e6efe9cd824ed515798e2b7a3b51124df57ccfe629e8",
+            "width": 2030,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278264145-0e1d6c",
           "type": "image",
           "src": "/media/cases/N006/1791278254505-151dd721.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:17:41.000Z",
+            "sha256": "9416624f98bb5c610ed47993fdfcd68d57d34bf2f5bf4ec2632fada837efc4db",
+            "width": 2672,
+            "height": 1782
+          }
         },
         {
           "id": "upload-1791278270227-3a7526",
           "type": "image",
           "src": "/media/cases/N006/1791278264146-68c17a54.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:17:48.000Z",
+            "sha256": "dd9b8b5b570f3760367f74fc647b7e5bada98c47d35e0fb4f5e53bd06187fcad",
+            "width": 2657,
+            "height": 1708
+          }
         },
         {
           "id": "upload-1791278282848-633757",
           "type": "image",
           "src": "/media/cases/N006/1791278275268-985f5c71.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:01.000Z",
+            "sha256": "80f5074779477fa64fd39a9c3a7981c486eac258b72758d199462a92e3491af6",
+            "width": 3352,
+            "height": 2186
+          }
         },
         {
           "id": "upload-1791278275267-1a0920",
           "type": "image",
           "src": "/media/cases/N006/1791278270228-71b3b6b5.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:17:53.000Z",
+            "sha256": "aa22f8402c0e6b6ed66a82cfdb98f8fa7f147edb93d787ac9acc5419fdd9c4e2",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278299360-6c9696",
           "type": "image",
           "src": "/media/cases/N006/1791278296199-6a88af33.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:18.000Z",
+            "sha256": "cc7506bd6fb7510320201786fb41805f6a95447b63366b743f6cf5d913516bc6",
+            "width": 1949,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278292029-7bf02a",
           "type": "image",
           "src": "/media/cases/N006/1791278287456-19dd72d2.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:10.000Z",
+            "sha256": "083cbe1d12a435505b7233cdef36a4d2daf8d3fbb0d24c078653797678e36304",
+            "width": 2668,
+            "height": 2001
+          }
         },
         {
           "id": "upload-1791278296199-b0f967",
           "type": "image",
           "src": "/media/cases/N006/1791278292030-cebececd.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:14.000Z",
+            "sha256": "599bb253dbfa97e5a4e416c3881e48e620f9d54754f336f177470a16e7df8542",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278303560-02812f",
           "type": "image",
           "src": "/media/cases/N006/1791278299361-c64880af.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:22.000Z",
+            "sha256": "57110687997eea453dbe4bb09a5f97e234534e5397c96c79f918dc04ad50b7cf",
+            "width": 1734,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791278310733-6bf3dc",
           "type": "image",
           "src": "/media/cases/N006/1791278307473-c6762aef.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:18:29.000Z",
+            "sha256": "c452b4a436cff1d0db37fbc6f34900bb2ba3ca3758ba2034926ce0d261e02128",
+            "width": 2656,
+            "height": 1771
+          }
         }
       ],
       "published": true,
@@ -1638,109 +2114,221 @@
           "type": "image",
           "src": "/media/cases/N009/1791277165202-bf2c1cb0.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:33.000Z",
+            "sha256": "aa06ac01f6ac6256cd1dc6f53b079d12a417865237cb4297fad4264082d28677",
+            "width": 2656,
+            "height": 1669
+          }
         },
         {
           "id": "upload-1791277165202-86468f",
           "type": "image",
           "src": "/media/cases/N009/1791277155156-a1c9cda7.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:23.000Z",
+            "sha256": "9cef663903387417a0a83359996d577d6ed795d3ccbf8c989c909c52e4d6a8f9",
+            "width": 1354,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791277180278-a674e2",
           "type": "image",
           "src": "/media/cases/N009/1791277174517-8b444f60.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:38.000Z",
+            "sha256": "c915c9c3a7034c2f272e4c9f84359cdf987315c9c52d9a56205a2cb209c6734c",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791277203065-f684f5",
           "type": "image",
           "src": "/media/cases/N009/1791277199029-f3160d85.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:01.000Z",
+            "sha256": "0a241cf4d56a5955e1e6f71ae156b2d0e3664fe5b58bffeeb53a89d35cfbf40b",
+            "width": 2660,
+            "height": 1676
+          }
         },
         {
           "id": "upload-1791277274076-a37b2d",
           "type": "image",
           "src": "/media/cases/N009/1791277267219-375038a1.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:01:09.000Z",
+            "sha256": "49688c61dda3ae01a8f519c4f27c09cfdf74b448a716448d760356f7fb3a012a",
+            "width": 1318,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791277199029-8cb37c",
           "type": "image",
           "src": "/media/cases/N009/1791277194011-0223d5f4.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:57.000Z",
+            "sha256": "676e6f68d36d40ffed656a804792e6016c2855844141cddd86a65798442247e0",
+            "width": 2648,
+            "height": 2118
+          }
         },
         {
           "id": "upload-1791277194008-67cf4b",
           "type": "image",
           "src": "/media/cases/N009/1791277189352-d2ece2ba.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:51.000Z",
+            "sha256": "79bce8c05015d39188715173bc66f14421354433947b83e6c22274eab527f70b",
+            "width": 2657,
+            "height": 2208
+          }
         },
         {
           "id": "upload-1791277267218-04cefc",
           "type": "image",
           "src": "/media/cases/N009/1791277263286-384dd718.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:01:05.000Z",
+            "sha256": "2d9427075b4a0b689885c41e7cd0dd98ab814d10ff0338f5ea8a67e0de6acc47",
+            "width": 1735,
+            "height": 1157
+          }
         },
         {
           "id": "upload-1791277189351-aac243",
           "type": "image",
           "src": "/media/cases/N009/1791277180279-7b57d750.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:59:47.000Z",
+            "sha256": "1c958f4554cae8d972aeb26d75f8e14cedc3ffbcba59c6c4658b037c07f979ab",
+            "width": 2841,
+            "height": 1894
+          }
         },
         {
           "id": "upload-1791277209359-0a285c",
           "type": "image",
           "src": "/media/cases/N009/1791277203066-08c67d0a.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:07.000Z",
+            "sha256": "1fdc210db6a5a8f1648c35c6dbbae9a847cf3cc3b1a338b8deadd4ce779a654e",
+            "width": 2673,
+            "height": 2005
+          }
         },
         {
           "id": "upload-1791277215919-c03765",
           "type": "image",
           "src": "/media/cases/N009/1791277209359-ed3bb824.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:14.000Z",
+            "sha256": "60395a6da6f6f86ef29eb09c9e51676bc95e14d869499ac9ff701bce75eb5baf",
+            "width": 2818,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791277285812-7bb5d7",
           "type": "image",
           "src": "/media/cases/N009/1791277274076-c34d7057.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:01:24.000Z",
+            "sha256": "01180ab76d13f2638a671cdfeedbc5ec3180598ca5416ad11f9d60503e25bd31",
+            "width": 2657,
+            "height": 1670
+          }
         },
         {
           "id": "upload-1791277263285-a3137e",
           "type": "image",
           "src": "/media/cases/N009/1791277259504-6a923c83.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:01:02.000Z",
+            "sha256": "fc76abba2ce0880f749f2dc9c687674aa3057e9b0854941cd2135de785dde9a1",
+            "width": 2236,
+            "height": 1677
+          }
         },
         {
           "id": "upload-1791277234071-0e7876",
           "type": "image",
           "src": "/media/cases/N009/1791277215919-9d445fc7.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:28.000Z",
+            "sha256": "e7086d34a67bb7be3f31c453756d2f96f1cee6d22c95c87bc589b7aee36489b9",
+            "width": 3173,
+            "height": 2380
+          }
         },
         {
           "id": "upload-1791277251043-dcf904",
           "type": "image",
           "src": "/media/cases/N009/1791277234071-9ab01e11.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:48.000Z",
+            "sha256": "e954182d6183190e674f6adcc48e41dec59a1735ee151e023ba8c83c0eb05040",
+            "width": 3761,
+            "height": 2821
+          }
         },
         {
           "id": "upload-1791277259500-21f873",
           "type": "image",
           "src": "/media/cases/N009/1791277251044-a8f8beb2.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T09:00:57.000Z",
+            "sha256": "f3c3419b0c0b9dcf9b7bfd65f8dff135346188910c02bb6be6ccaaed69b4d4fc",
+            "width": 2660,
+            "height": 1774
+          }
         }
       ],
       "published": true,
@@ -1880,115 +2468,234 @@
           "type": "image",
           "src": "/media/cases/N011/1791276246733-06ae0dd9.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:44:10.000Z",
+            "sha256": "38f758b1dd0f815931b59f0885fef865946a9dd83f4696a381256b72b2413cce",
+            "width": 1473,
+            "height": 1772
+          }
         },
         {
           "id": "upload-1791274807881-042862",
           "type": "image",
           "src": "/media/cases/N011/1791274804673-49c729aa.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:06.000Z",
+            "sha256": "6501e21386c750aac573c91cbda53691178c0749f9ec24d8b9b76d3a6c1fffd5",
+            "width": 1016,
+            "height": 1544
+          }
         },
         {
           "id": "upload-1791274804672-563059",
           "type": "image",
           "src": "/media/cases/N011/1791274801253-98ddebff.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:03.000Z",
+            "sha256": "38436be450182c49c3ef80c0703557a26ba22f6aed0b22e5fee95add92207cf2",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274817916-508393",
           "type": "image",
           "src": "/media/cases/N011/1791274815109-127930db.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:16.000Z",
+            "sha256": "78175b835b073e89839430f80c00944101fe1829b902f1f873061b879c382cea",
+            "width": 1689,
+            "height": 1032
+          }
         },
         {
           "id": "upload-1791274815109-f8d2a0",
           "type": "image",
           "src": "/media/cases/N011/1791274807881-85ebdfc8.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:14.000Z",
+            "sha256": "1cadf5dd9c231bc5971ee321e44473e8d72533db52728c693656e514d02df1b9",
+            "width": 1016,
+            "height": 1544
+          }
         },
         {
           "id": "upload-1791274821359-92a7a3",
           "type": "image",
           "src": "/media/cases/N011/1791274817917-01873d6e.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:20.000Z",
+            "sha256": "0aa87dc07ad8826ec01695097b47dda2dda50c8dde0f52447ea1d3b4b48e281c",
+            "width": 1990,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274801252-ac93ed",
           "type": "image",
           "src": "/media/cases/N011/1791274796841-d4a79f56.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:00.000Z",
+            "sha256": "39461b26e6948e867acbb9e713c83f1a23cc506b98c22a8203720d1ad15a802d",
+            "width": 1143,
+            "height": 1376
+          }
         },
         {
           "id": "upload-1791274841085-52ef22",
           "type": "image",
           "src": "/media/cases/N011/1791274831853-aa41f617.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:35.000Z",
+            "sha256": "1198872f687532bf98ff6a8e30573cff7762f0b0404d39eba400bb79c13ddc9a",
+            "width": 2076,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274831853-a4b997",
           "type": "image",
           "src": "/media/cases/N011/1791274821360-ba8f9814.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:30.000Z",
+            "sha256": "19fd463667b995ccc7f510c35e49652c77067775a02ed8f29e6fce8c50a2277a",
+            "width": 2678,
+            "height": 2142
+          }
         },
         {
           "id": "upload-1791274856290-0fe78f",
           "type": "image",
           "src": "/media/cases/N011/1791274849323-631e55ca.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:54.000Z",
+            "sha256": "5e5f78bd05ef54ccc835446342d2d592b50340491b42474dd30d223c950a9245",
+            "width": 1213,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274849323-d93bdf",
           "type": "image",
           "src": "/media/cases/N011/1791274841086-c53cddf9.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:20:47.000Z",
+            "sha256": "9d61b74760267f7f08a3d8665f58e6020cbd65fcd82d6c286537d34e17b3cc59",
+            "width": 1444,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274869671-eafd1e",
           "type": "image",
           "src": "/media/cases/N011/1791274864891-e75e484f.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:08.000Z",
+            "sha256": "07659dc1504f63bc96bf0f13657bd22bff9cbd9718a1ff731d60767d35b28d40",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274864891-874796",
           "type": "image",
           "src": "/media/cases/N011/1791274856291-abbe1932.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:03.000Z",
+            "sha256": "4b616d57724ab7d6a3b0de270acf17b13f0130b4448f5edc2ede1d895a73d124",
+            "width": 2658,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274873759-0e2d46",
           "type": "image",
           "src": "/media/cases/N011/1791274869672-4115acd9.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:12.000Z",
+            "sha256": "cbbfcfb50196421c3bde06dad9de4594d568be40b50ff77ee36a3c740b801053",
+            "width": 2791,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791274877839-ac0e0b",
           "type": "image",
           "src": "/media/cases/N011/1791274873760-d56518a1.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:16.000Z",
+            "sha256": "130efee2c039ec8bfaf0ad997bc02c12563c3a7eab3e8ab5acf7ee33df185d9a",
+            "width": 1329,
+            "height": 1990
+          }
         },
         {
           "id": "upload-1791274883630-7aa463",
           "type": "image",
           "src": "/media/cases/N011/1791274877840-d12ff823.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:22.000Z",
+            "sha256": "aca5ab053bc756de1dbd7f228dc50b92c10419f804b696dbc2aea3495be2ec17",
+            "width": 1329,
+            "height": 1990
+          }
         },
         {
           "id": "upload-1791274889363-ea5331",
           "type": "image",
           "src": "/media/cases/N011/1791274883631-b1d6dd73.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T08:21:27.000Z",
+            "sha256": "e8e6c15801dba724a70a64dde035cb0df3083804d19ffb7fc86fa58e8301b627",
+            "width": 2656,
+            "height": 1771
+          }
         }
       ],
       "published": true,
@@ -2010,118 +2717,237 @@
           "type": "image",
           "src": "/media/cases/N012/1791260837750-730e32ef.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:28.000Z",
+            "sha256": "8eeea385b9f3ce1b693ef15e1a1c8454e206082a181632cf90f28a4266822d74",
+            "width": 2165,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791260828612-f31ef2",
           "type": "image",
           "src": "/media/cases/N012/1791260823388-7e807260.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:09.000Z",
+            "sha256": "a48b702a611c84aeb81d5a54bc85d08c50670ba28292b10f38095b32756b0274",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791260859601-03edc6",
           "type": "image",
           "src": "/media/cases/N012/1791260855500-0f7018d6.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:40.000Z",
+            "sha256": "0d5ab9dd1824041c00eea7b3481d254fa903c48a46c2ba6a856db6b00ed0c13d",
+            "width": 1935,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791260855499-9af6d5",
           "type": "image",
           "src": "/media/cases/N012/1791260847255-e2e2dbe2.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:36.000Z",
+            "sha256": "5418b28a9fed5e43bf061c93f997c2f6b643698a1c2b0c8eff56ee3be3277b0b",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791260873669-12789a",
           "type": "image",
           "src": "/media/cases/N012/1791260859602-d9eebf89.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:54.000Z",
+            "sha256": "130064937110859998a601de158f653480d9f1b1719e00d20001efe81e749656",
+            "width": 2660,
+            "height": 2128
+          }
         },
         {
           "id": "upload-1791260876399-368f0a",
           "type": "image",
           "src": "/media/cases/N012/1791260873669-1e419ef8.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:57.000Z",
+            "sha256": "b0f41909c30d588b53fd4d2424e504df610b38154aef9744ecddeb518bfdc4fc",
+            "width": 2400,
+            "height": 974
+          }
         },
         {
           "id": "upload-1791260837749-f130f3",
           "type": "image",
           "src": "/media/cases/N012/1791260828612-f9c9e1aa.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:27:18.000Z",
+            "sha256": "0b9b3be65a69354413990dd021bc3ef9365d24715323f4b637fd6f500ad627a8",
+            "width": 2220,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791260881864-618586",
           "type": "image",
           "src": "/media/cases/N012/1791260879122-2bf7a494.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:03.000Z",
+            "sha256": "04e1262a7c5be73b9cc98867adb10684841345589104d2ec58c19e6ae5cc781b",
+            "width": 1451,
+            "height": 1622
+          }
         },
         {
           "id": "upload-1791260887444-fcfddf",
           "type": "image",
           "src": "/media/cases/N012/1791260884374-ce34e736.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:08.000Z",
+            "sha256": "8b30ade7fefa7ceb2c91392357b5358a1581e09ef9426b3b2defa9b18d8b8bee",
+            "width": 2657,
+            "height": 1772
+          }
         },
         {
           "id": "upload-1791260879121-6c077d",
           "type": "image",
           "src": "/media/cases/N012/1791260876399-3a8e309d.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:00.000Z",
+            "sha256": "c73b39dd5baabe267de37c20bdbdf67ca3375c931b54caec3a49471b4cd8115f",
+            "width": 2420,
+            "height": 838
+          }
         },
         {
           "id": "upload-1791260884374-9c01d0",
           "type": "image",
           "src": "/media/cases/N012/1791260881865-53f1909d.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:05.000Z",
+            "sha256": "2c717ae5deb993df8d14f78c53711e222ac4558bd656d25b98ec713de150b5ef",
+            "width": 1207,
+            "height": 1622
+          }
         },
         {
           "id": "upload-1791260890054-c99d6c",
           "type": "image",
           "src": "/media/cases/N012/1791260887445-045b0c8d.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:11.000Z",
+            "sha256": "429d404f295c82a5d1d800dab093bfa84ffd4fdb6ef8a75751b5bdbf65577b88",
+            "width": 2091,
+            "height": 1955
+          }
         },
         {
           "id": "upload-1791260892437-898166",
           "type": "image",
           "src": "/media/cases/N012/1791260890055-4ae80a77.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:13.000Z",
+            "sha256": "46e84ebd0d3d08c67a87541c43591b406fb8d7eb38d724a4581b957f1dc492cc",
+            "width": 2657,
+            "height": 1993
+          }
         },
         {
           "id": "upload-1791260928233-9a8e53",
           "type": "image",
           "src": "/media/cases/N012/1791260921596-91ed4d8f.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:49.000Z",
+            "sha256": "250ff6b1862b56167d5f69a8116d58ac99da14c65e9859ed5eacf6eb444980c6",
+            "width": 2200,
+            "height": 1685
+          }
         },
         {
           "id": "upload-1791260933469-11cee7",
           "type": "image",
           "src": "/media/cases/N012/1791260928234-349e4285.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:54.000Z",
+            "sha256": "2dc113a398fbd09ff29763b18096ceab89398e13c4d26b77361d67621aa22819",
+            "width": 1461,
+            "height": 2041
+          }
         },
         {
           "id": "upload-1791260938464-6d5860",
           "type": "image",
           "src": "/media/cases/N012/1791260933470-4698e9ca.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:59.000Z",
+            "sha256": "c3ae4c436a76819fe21b2abe19a0e837989e61b8ea54e23d853b5ab9719a4b25",
+            "width": 1454,
+            "height": 2049
+          }
         },
         {
           "id": "upload-1791260921596-6df04c",
           "type": "image",
           "src": "/media/cases/N012/1791260892438-1a9a1a26.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:28:39.000Z",
+            "sha256": "c51250edf7705a562a9d7447a3c8a445f53f59e6397a711b8800ecb637d09477",
+            "width": 2657,
+            "height": 1993
+          }
         }
       ],
       "published": true,
@@ -2291,132 +3117,272 @@
           "type": "image",
           "src": "/media/cases/N014/1791256731951-6d7b3083.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:02.000Z",
+            "sha256": "f2d33fe2ec390b929165933618a8b819e6e9518328501bade68837b4c9050780",
+            "width": 2106,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791256715519-c42a12",
           "type": "image",
           "src": "/media/cases/N014/1791256702249-cba36e53.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:18:36.000Z",
+            "sha256": "45b80d86c572ce297d930174b9e3b3dff7e0b6f982238eda0f4c3b6fccd94acf",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791256731951-f6b69e",
           "type": "image",
           "src": "/media/cases/N014/1791256715520-9408f07b.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:18:52.000Z",
+            "sha256": "5aade6a4309b9ef808624932b7652c0fe8a4917a8fe65bd2a90b86c3c058fd1f",
+            "width": 1988,
+            "height": 2399
+          }
         },
         {
           "id": "upload-1791256702249-e38ed9",
           "type": "image",
           "src": "/media/cases/N014/1791256672478-d3889112.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:18:21.000Z",
+            "sha256": "8c3ac9ee33f2e939f88ee77f064007b375949f84dcb8a106d85b8fc05d8f032b",
+            "width": 5733,
+            "height": 4000
+          }
         },
         {
           "id": "upload-1791256744979-4a7b2b",
           "type": "image",
           "src": "/media/cases/N014/1791256741704-3a1a51de.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:06.000Z",
+            "sha256": "a7d2b1c7093e6a068544f02c8b1fec542cd7681d17fad69d3fe8bf255dd3e6a0",
+            "width": 2224,
+            "height": 2168
+          }
         },
         {
           "id": "upload-1791256857080-712c4b",
           "type": "image",
           "src": "/media/cases/N014/1791256843270-4a377fa5.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:56.000Z",
+            "sha256": "43aa89cfc6d6f25fcbee9eea76a1b25f37db7f37fab775d0f42e00277a62d8c3",
+            "width": 5500,
+            "height": 3739
+          }
         },
         {
           "id": "upload-1791256750501-4b7dca",
           "type": "image",
           "src": "/media/cases/N014/1791256747615-1c097dc3.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:11.000Z",
+            "sha256": "a7088e09e732e0f4a1abfab5b466758f7f6101de15a3257f74f816ddb7a315f3",
+            "width": 1447,
+            "height": 1670
+          }
         },
         {
           "id": "upload-1791256839962-941568",
           "type": "image",
           "src": "/media/cases/N014/1791256833506-57601243.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:40.000Z",
+            "sha256": "cbe16fe4b6ec6a8efdc01dbb63fb18b5527381f86c1dca965ac04fbe09674543",
+            "width": 4016,
+            "height": 6016
+          }
         },
         {
           "id": "upload-1791256747615-e15d3b",
           "type": "image",
           "src": "/media/cases/N014/1791256744979-18e45547.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:08.000Z",
+            "sha256": "019939d5e8920de360f746d23e46910ad1ffab72a8372139889bf01d13401ed4",
+            "width": 2671,
+            "height": 2049
+          }
         },
         {
           "id": "upload-1791256754290-a203f3",
           "type": "image",
           "src": "/media/cases/N014/1791256750502-ff051343.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:15.000Z",
+            "sha256": "9e2973107ec7a28931e9ecd396caada54e694220d4d7924b107204b1fc0dcc7e",
+            "width": 2036,
+            "height": 1623
+          }
         },
         {
           "id": "upload-1791256768303-610e1d",
           "type": "image",
           "src": "/media/cases/N014/1791256757648-67a0cda1.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:29.000Z",
+            "sha256": "560b80210ad7933f4ab143a3f655da708475f84d7c29cb1812afbdefe0784987",
+            "width": 2657,
+            "height": 1670
+          }
         },
         {
           "id": "upload-1791256799955-bfd331",
           "type": "image",
           "src": "/media/cases/N014/1791256789820-327e7e82.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:59.000Z",
+            "sha256": "66a8922aac696031f8773b99f7a02bcc7604717ee42b945d597745f11aea4c57",
+            "width": 3584,
+            "height": 4608
+          }
         },
         {
           "id": "upload-1791256811949-8b0bd8",
           "type": "image",
           "src": "/media/cases/N014/1791256799956-79ac430b.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:12.000Z",
+            "sha256": "99ac8ea7cb51ca59f5888e0daadb2637ad24ce8040995b70d2ce0b702f7445c5",
+            "width": 5000,
+            "height": 3334
+          }
         },
         {
           "id": "upload-1791256814494-e4a9c9",
           "type": "image",
           "src": "/media/cases/N014/1791256811950-0fb0bab6.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:15.000Z",
+            "sha256": "d13fe51fd4711308285e380a0509dfb7ff78c5fc1a74b0f869ae330d5aaa91ff",
+            "width": 4500,
+            "height": 3375
+          }
         },
         {
           "id": "upload-1791256833505-e59ba1",
           "type": "image",
           "src": "/media/cases/N014/1791256819107-0abe7df4.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:26.000Z",
+            "sha256": "26580c88a4111ee761d0e8fe90a58986c622fb80b72e9ec7ea5e892500496e64",
+            "width": 4000,
+            "height": 3000
+          }
         },
         {
           "id": "upload-1791256843269-0a48b3",
           "type": "image",
           "src": "/media/cases/N014/1791256839963-35c00ddf.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:44.000Z",
+            "sha256": "33a8c42b51fdf70dd80ed9bf4c461f96f7b62d0a9b63d08bfda7d91cc2c7ddfb",
+            "width": 5500,
+            "height": 3500
+          }
         },
         {
           "id": "upload-1791256819106-11518b",
           "type": "image",
           "src": "/media/cases/N014/1791256814494-a4b2144a.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:20:19.000Z",
+            "sha256": "da1a0c94202314cca5d5ae7b85eb2ad9aff8d6113735f0cb806c6e178ce89be1",
+            "width": 8976,
+            "height": 5224
+          }
         },
         {
           "id": "upload-1791256868804-3b811b",
           "type": "image",
           "src": "/media/cases/N014/1791256857082-4acc3c0f.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:21:09.000Z",
+            "sha256": "256ee7cae1f293a6e3a523dc2fb5335d3c625a91dca07e66891ab63f2db7bee1",
+            "width": 3004,
+            "height": 4500
+          }
         },
         {
           "id": "upload-1791256878356-2970c2",
           "type": "image",
           "src": "/media/cases/N014/1791256868804-3a534ab3.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:21:19.000Z",
+            "sha256": "da6e1b0e9716e713a2abac9ab127fbb52b5db2abc117f96fe07b934b9a727d12",
+            "width": 3004,
+            "height": 4500
+          }
         },
         {
           "id": "upload-1791256786950-41df61",
           "type": "image",
           "src": "/media/cases/N014/1791256768303-7e10323b.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:19:46.000Z",
+            "sha256": "9fb2ac0c7c47ec73e0dcfe491a580dac4355c1c67ebb3a9f988cbd9ecfa37428",
+            "width": 2579,
+            "height": 1448
+          }
         }
       ],
       "published": true,
@@ -2673,101 +3639,206 @@
           "id": "upload-1791257961269-28fb39",
           "type": "image",
           "src": "/media/cases/N016/1791257950329-8ed651ab.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:39:22.000Z",
+            "sha256": "6c2be56663232e3d880ba6b8045f3bac17b9bfa24f9fe5cfa5b228596540da1e",
+            "width": 3003,
+            "height": 1687
+          }
         },
         {
           "id": "upload-1791258053086-890b64",
           "type": "image",
           "src": "/media/cases/N016/1791258050111-a27a57f6.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:53.000Z",
+            "sha256": "3a307d9686afe1fd6cf9ce5308e20d16d1b6d2e84b61097c79c9213198be4603",
+            "width": 1083,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791257973130-5b6ffa",
           "type": "image",
           "src": "/media/cases/N016/1791257961270-66a72717.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:39:33.000Z",
+            "sha256": "6a5d06cc291872b449e6d55752f005d32d58c4987d40a945ae1a40580c4c3a62",
+            "width": 2936,
+            "height": 1650
+          }
         },
         {
           "id": "upload-1791257981936-1471ec",
           "type": "image",
           "src": "/media/cases/N016/1791257973131-2f101b76.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:39:42.000Z",
+            "sha256": "5101cd507415988aba7a5306670bf0abda01144b68c4dd76f9672db4ebda4926",
+            "width": 2383,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791258033914-80cf48",
           "type": "image",
           "src": "/media/cases/N016/1791258029344-9f0c7520.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:34.000Z",
+            "sha256": "52221934c44ccc073fbeb8fd000881f3dfe0ad4d64fc6fb496eaf56350e68d25",
+            "width": 1397,
+            "height": 1796
+          }
         },
         {
           "id": "upload-1791257989221-8598b0",
           "type": "image",
           "src": "/media/cases/N016/1791257981936-fef78538.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:39:49.000Z",
+            "sha256": "26f0ef391eb933c5202e0fe1a99821881d3ed8a2a33629fd1dde6847a9cfffcd",
+            "width": 2436,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791258043646-2a7404",
           "type": "image",
           "src": "/media/cases/N016/1791258041149-3d677072.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:44.000Z",
+            "sha256": "95ac90bc76d3a2df5a32c67f3cb18c8d3262ac2f8e43a6ab01a68f88fadd25ea",
+            "width": 1179,
+            "height": 1276
+          }
         },
         {
           "id": "upload-1791257999687-1f7daf",
           "type": "image",
           "src": "/media/cases/N016/1791257994307-14d2f194.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:00.000Z",
+            "sha256": "9a7e7a2861a4d9cc561e0fccbd7757ca46bc06d02c5b96372265c7d03a8b3525",
+            "width": 2653,
+            "height": 1769
+          }
         },
         {
           "id": "upload-1791258025964-13e5c5",
           "type": "image",
           "src": "/media/cases/N016/1791258020810-7a68bb63.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:26.000Z",
+            "sha256": "69a5bd5d6eb36923e43c0ba15dbdfaee91916739b85dbd8a5aa1aa1a917dd3ba",
+            "width": 1742,
+            "height": 1601
+          }
         },
         {
           "id": "upload-1791257994307-6c036c",
           "type": "image",
           "src": "/media/cases/N016/1791257989221-312c275a.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:39:55.000Z",
+            "sha256": "d752ae2c968a872a71036687759e745c2e0c7898ac102d1586d13bf2440e8aed",
+            "width": 2436,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791258029344-2dff13",
           "type": "image",
           "src": "/media/cases/N016/1791258025965-39b6e508.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:30.000Z",
+            "sha256": "53409670ff7bbd0b7db37a5332a60b239624baf358844cb2a0eebd4457b1272e",
+            "width": 1263,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791258020809-f8e930",
           "type": "image",
           "src": "/media/cases/N016/1791257999688-6ef992e2.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:19.000Z",
+            "sha256": "5c6e7c93b42862906e42749d31a310c5cb507f05c9509a0bf80e33a7b7360708",
+            "width": 2665,
+            "height": 1777
+          }
         },
         {
           "id": "upload-1791258041149-6e80b8",
           "type": "image",
           "src": "/media/cases/N016/1791258038514-3d371b8a.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:42.000Z",
+            "sha256": "83c0452a1657d882a3b391d3c65f4d2ba390f2e63f4c98a9644f4d87e7097c18",
+            "width": 1261,
+            "height": 1574
+          }
         },
         {
           "id": "upload-1791258046632-fe9910",
           "type": "image",
           "src": "/media/cases/N016/1791258043647-8d4a4348.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:47.000Z",
+            "sha256": "f3715cd0b4d4491401e09adb8d5935b22f16a8af3f9648f823be84164fcce127",
+            "width": 1263,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791258050110-ea6d9f",
           "type": "image",
           "src": "/media/cases/N016/1791258046632-718cdc7d.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T03:40:50.000Z",
+            "sha256": "cf8d758a1f6897bf631447ab97b3572871b379fc2fe4252aad4b4e6af129280e",
+            "width": 1395,
+            "height": 1793
+          }
         }
       ],
       "published": true,
@@ -2788,114 +3859,233 @@
           "id": "upload-1791261998128-1041ec",
           "type": "image",
           "src": "/media/cases/N017/1791261989762-589e5753.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:46:38.000Z",
+            "sha256": "796501f14ba952dabef819b56db77727253301467889514e779dbe720add37dd",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262015624-1b52c9",
           "type": "image",
           "src": "/media/cases/N017/1791261998128-134f8022.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:46:56.000Z",
+            "sha256": "f36248cb25ef21820441ba0b2670d0acb838b729f94d4ede25b4313a8d58df6c",
+            "width": 2657,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262031083-32304b",
           "type": "image",
           "src": "/media/cases/N017/1791262015625-4c3112f7.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:11.000Z",
+            "sha256": "b7ef8af515b3c14b61694e197378a88afa30f1fe87552c9bc8a9a0cb5a668e1d",
+            "width": 2657,
+            "height": 2881
+          }
         },
         {
           "id": "upload-1791262082841-dd26cd",
           "type": "image",
           "src": "/media/cases/N017/1791262073985-abc81f27.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:57.000Z",
+            "sha256": "0a43b549ebfd4bf6d22c7c4bc889afcb360fcf97aeee4ae81def78ed671719bf",
+            "width": 2650,
+            "height": 1987
+          }
         },
         {
           "id": "upload-1791262042910-e72895",
           "type": "image",
           "src": "/media/cases/N017/1791262036428-fe21de1e.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:23.000Z",
+            "sha256": "e8c0b46c456cd31b08f93d7623558f16bdf4bcf44aa9935ad09c15b86ce5525a",
+            "width": 1288,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262056455-2c3e11",
           "type": "image",
           "src": "/media/cases/N017/1791262047564-ce49adde.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:37.000Z",
+            "sha256": "7fc79dbda8d1ed7283aacd2c5210ace7e15fe653c4bb2908797e6b1ac3e3ea31",
+            "width": 2657,
+            "height": 1670
+          }
         },
         {
           "id": "upload-1791262069004-ef27c3",
           "type": "image",
           "src": "/media/cases/N017/1791262056456-53813246.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:43.000Z",
+            "sha256": "53d9a63d5f2844e52b52d06462a4a7d64978553303502c21dd308f2f87faab63",
+            "width": 1906,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262036427-35a5d1",
           "type": "image",
           "src": "/media/cases/N017/1791262031084-add446c6.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:15.000Z",
+            "sha256": "cb764550d3e70bbeba5e2fa6a9f6d61f9793b021427d66644f3d8b17edff5447",
+            "width": 1981,
+            "height": 1527
+          }
         },
         {
           "id": "upload-1791262073984-41d38f",
           "type": "image",
           "src": "/media/cases/N017/1791262069005-4ffd8267.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:54.000Z",
+            "sha256": "4c5ae82a863ee676b491c39ee7203b037b2ed48324961f81ceffad2e81462c85",
+            "width": 2662,
+            "height": 1682
+          }
         },
         {
           "id": "upload-1791262047563-6ba38b",
           "type": "image",
           "src": "/media/cases/N017/1791262042910-5a90f7fe.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:47:28.000Z",
+            "sha256": "4f3819d6476c9800e79d2203f08cc0e74d715dde0c62f7da52782bfe8a0a4e17",
+            "width": 2164,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262088625-141d52",
           "type": "image",
           "src": "/media/cases/N017/1791262085552-805f4471.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:09.000Z",
+            "sha256": "601b6d304008f20569fa0897c85fc6feb8dc006b91710d68d236440de15a91bc",
+            "width": 1394,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262085552-79ad68",
           "type": "image",
           "src": "/media/cases/N017/1791262082841-3524e869.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:06.000Z",
+            "sha256": "b7be3fa0222d1f973b91976e4660ea5c4ddf56c9ea7a65fc05d0d9bf494f6c07",
+            "width": 1263,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262092619-a03b1b",
           "type": "image",
           "src": "/media/cases/N017/1791262088626-68f949dc.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:13.000Z",
+            "sha256": "9947244358c25f786be6d2550c04e354c90cc5357f38ac0e6c360f6d14208599",
+            "width": 1150,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262104086-844c97",
           "type": "image",
           "src": "/media/cases/N017/1791262092619-ad6c0f64.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:25.000Z",
+            "sha256": "7f5895d1644359a51a069df343de2cc68ea8bdb8a0ea90a8f0bee1e9b1db0f78",
+            "width": 2651,
+            "height": 1952
+          }
         },
         {
           "id": "upload-1791262111168-aa7d10",
           "type": "image",
           "src": "/media/cases/N017/1791262107675-ff879669.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:32.000Z",
+            "sha256": "d4c1f44660070549384c3a12bd20eccbd8b0c89fab577f0b79ce50c761cd0a90",
+            "width": 1263,
+            "height": 1624
+          }
         },
         {
           "id": "upload-1791262107675-7fabca",
           "type": "image",
           "src": "/media/cases/N017/1791262104087-3ede0113.jpg",
-          "layout": "full"
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:28.000Z",
+            "sha256": "694b362a406814b4ee2bc10f403a2afc5b5f6ddbefa69840c56689acbc793c24",
+            "width": 1394,
+            "height": 1118
+          }
         },
         {
           "id": "upload-1791262115766-8ac1c6",
           "type": "image",
           "src": "/media/cases/N017/1791262111168-c9e36441.jpg",
           "layout": "full",
-          "portfolioPdfSelected": true
+          "portfolioPdfSelected": true,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-10-06T04:48:36.000Z",
+            "sha256": "bd461311b528079156fc6c953a28295f3d4a8c119159a6acdffd00b208f8cbe2",
+            "width": 2652,
+            "height": 1768
+          }
         }
       ],
       "published": true,

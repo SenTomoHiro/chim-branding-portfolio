@@ -3,7 +3,7 @@ export type MediaLayout = "full" | "half";
 export type Business = "branding" | "photography";
 export type CaseCategory = "food" | "drinks" | "ip" | "other";
 
-export type AssetProvenance = {
+export type ImportedAssetProvenance = {
   assetId: string;
   sourceType?: "pdf" | "psd" | "ai";
   sourcePdf?: string;
@@ -22,6 +22,16 @@ export type AssetProvenance = {
   classification: "final_design" | "mixed";
   finalWorkVerified: true;
 };
+
+export type AdminUploadProvenance = {
+  sourceType: "admin-upload";
+  uploadedAt: string;
+  sha256: string;
+  width: number;
+  height: number;
+};
+
+export type AssetProvenance = ImportedAssetProvenance | AdminUploadProvenance;
 
 export type CaseMedia = {
   id: string;
