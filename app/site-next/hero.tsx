@@ -5,6 +5,7 @@ import { assetPath } from "@/lib/site-path";
 import { chinese, english } from "./content";
 import { prepareHero } from "./motion";
 import { cacheFirstScreen } from "./offline";
+import { heroWords } from "./title-motion";
 
 type Variant = { width: number; avif: string; webp: string };
 const destinations = ["/site-next/works/", "/food/", "/drinks/", "/photo/"];
@@ -28,11 +29,16 @@ export function Hero({ variants, children }: { variants: Variant[]; children: Re
   }
 
   return (
-    <main className="site-next" lang={isEnglish ? "en" : "zh-CN"} ref={root}>
-      <section className="sn-hero" aria-labelledby="sn-title">
+    <main className="site-next" id="top" lang={isEnglish ? "en" : "zh-CN"} ref={root}>
+      <section className="sn-hero" id="works" aria-labelledby="sn-title">
         <div className="sn-rule" aria-hidden="true" />
-        <h1 className="sn-title" id="sn-title">
-          {copy.title.map(line => <span key={line}>{line}</span>)}
+        <h1 className="sn-title" id="sn-title" aria-label={`${copy.title[0]} ${heroWords[0]}`}>
+          <span className="sn-title-first" aria-hidden="true" key={copy.title[0]}>
+            {Array.from(copy.title[0], (letter, i) => <span className="sn-title-letter" key={i}>{letter}</span>)}
+          </span>
+          <span className="sn-title-second" lang="zh-CN" aria-hidden="true">
+            <span className="sn-title-word">{heroWords[0]}</span><span className="sn-title-cursor">_</span>
+          </span>
         </h1>
         <nav className="sn-nav" aria-label={isEnglish ? "Navigation" : "导航"}>
           {copy.nav.map((label, i) => <a key={destinations[i]} href={assetPath(destinations[i])}>{label}</a>)}

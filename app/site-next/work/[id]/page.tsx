@@ -64,12 +64,13 @@ function MediaFigure({ asset, paired, name, poster }: {
     data-media-id={asset.id} data-layout={asset.layout}>
     {image ? <div className="sn-work-art" style={{
       "--source-cap": `${image.width / 2}px`,
-      "--art-aspect": `${image.width} / ${image.height * 1.04}`,
+      "--art-aspect": `${image.width} / ${image.height}`,
     } as CSSProperties}>
-      <WorkPicture image={image} alt={label} role="body" paired={paired} />
-      <span className="sn-work-light" aria-hidden="true" />
-      <span className="sn-work-vignette" aria-hidden="true" />
-      <span className="sn-work-grain" aria-hidden="true" />
+      <div className="sn-work-image-layer">
+        <WorkPicture image={image} alt={label} role="body" paired={paired} />
+        <span className="sn-work-light" aria-hidden="true" />
+        <span className="sn-work-vignette" aria-hidden="true" />
+      </div>
     </div> : <LoopVideo src={asset.src} poster={asset.poster || poster} label={label}
       aspect={asset.width && asset.height ? `${asset.width} / ${asset.height}` : undefined} />}
   </figure>;
@@ -146,7 +147,7 @@ export default async function WorkDetail({ params }: Route) {
           <span aria-hidden="true">→</span>
         </a>}
       </div>
-      <noscript><style>{".sn-work-image-layer[data-deferred] { display: none; }"}</style></noscript>
+      <noscript><style>{".sn-work-image-layer > picture[data-deferred] { display: none; }"}</style></noscript>
       <WorkMotion />
     </main>
   </>;

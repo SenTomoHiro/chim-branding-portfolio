@@ -45,7 +45,7 @@ export function WorkPicture({ image, alt, role, paired = false }: {
   const webp = srcSet("webp");
   const fallback = assetPath(variants[0].webp);
   const body = role === "body";
-  const picture = (deferred: boolean) => <picture className={body ? "sn-work-image-layer" : undefined}
+  const picture = (deferred: boolean) => <picture
     data-deferred={deferred ? "" : undefined}
     style={body ? undefined : { "--source-cap": `${maxWidth}px` } as CSSProperties}>
     <source type="image/avif" srcSet={deferred ? undefined : avif} data-srcset={deferred ? avif : undefined} sizes={sizes} />

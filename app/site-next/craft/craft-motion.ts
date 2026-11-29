@@ -158,9 +158,16 @@ export function prepareCraft(root: HTMLElement, desktop: boolean) {
       active = index;
       count.textContent = String(index + 1).padStart(2, "0");
     });
+    const updateHeader = ({ isActive }: ScrollTrigger) => {
+      const state = isActive ? "pinned" : "free";
+      if (root.dataset.craftHeader === state) return;
+      root.dataset.craftHeader = state;
+      root.dispatchEvent(new Event("site-next:header"));
+    };
     ScrollTrigger.create({
       animation: timeline, trigger: section, start: "top top",
       end: () => "+=" + scenes.length * innerHeight * .8, scrub: .35, pin: true, anticipatePin: 1,
+      onToggle: updateHeader, onRefresh: updateHeader,
     });
   } else {
     scenes.forEach((scene, index) => {
@@ -174,6 +181,8 @@ export function prepareCraft(root: HTMLElement, desktop: boolean) {
   return () => {
     panels.forEach(panel => panel.dispose());
     delete section.dataset.motion;
+    delete root.dataset.craftHeader;
+    root.dispatchEvent(new Event("site-next:header"));
     count.textContent = "01";
   };
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { assetPath } from "@/lib/site-path";
 import { ContactEnding } from "../closing/closing";
-import "../site-next.css";
 
 export const metadata: Metadata = { title: "联系" };
 

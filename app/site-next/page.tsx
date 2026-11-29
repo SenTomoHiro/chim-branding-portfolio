@@ -9,7 +9,6 @@ import { works } from "./catalog";
 import catalog from "@/data/corridor.json";
 import { Corridor, type Plate } from "./corridor";
 import { Numbers, Services } from "./home-sections";
-import "./site-next.css";
 import "./corridor.css";
 
 export const metadata: Metadata = { title: "品牌设计作品选集" };

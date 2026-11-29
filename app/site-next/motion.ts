@@ -4,6 +4,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { startSiteScroll } from "./scroll";
 import { prepareCorridor } from "./corridor-motion";
 import { prepareCraft } from "./craft/craft-motion";
+import { scrollToHomeAnchor } from "./home-anchor";
+import { prepareTitle } from "./title-motion";
 
 const readyEvent = "site-next:ready";
 const sessionKey = "site-next:entered";
@@ -68,16 +70,26 @@ function startMotion(root: HTMLElement) {
     const cardHeight = () => desktop ? Math.min(300, height() / 3) : width() * .55 * .72;
     const scroll = startSiteScroll();
 
+    function updateHeader({ progress }: ScrollTrigger) {
+      const previous = root.dataset.heroHeader;
+      const state = progress < .02 ? "top"
+        : progress >= 1 ? "expanded"
+        : progress > .07 ? "expanding" : previous;
+      if (state !== previous) {
+        root.dataset.heroHeader = state;
+        root.dispatchEvent(new Event("site-next:header"));
+      }
+      if (progress > .07) nav.classList.add("is-hidden");
+      if (progress < .02) nav.classList.remove("is-hidden");
+    }
+
     // Drop the CSS pre-hydration transform before GSAP reads the transform matrix.
     gsap.set(card, { transform: "none" });
     const timeline = gsap.timeline({ scrollTrigger: {
       trigger: hero, start: "top top", end: desktop ? "+=100%" : () => "+=" + Math.round(height() * .3),
       scrub: desktop ? .5 : true, pin: desktop, anticipatePin: desktop ? 1 : 0,
       invalidateOnRefresh: true,
-      onUpdate: ({ progress }) => {
-        if (progress > .07) nav.classList.add("is-hidden");
-        if (progress < .02) nav.classList.remove("is-hidden");
-      },
+      onUpdate: updateHeader, onRefresh: updateHeader,
     } });
     // On mobile the section scrolls normally. Offset its movement on the card alone
     // so the expanding image stays centered without pinning the page.
@@ -106,6 +118,8 @@ function startMotion(root: HTMLElement) {
       stopCorridor?.();
       stopCraft?.();
       nav.classList.remove("is-hidden");
+      delete root.dataset.heroHeader;
+      root.dispatchEvent(new Event("site-next:header"));
       scroll.stop();
     };
   });
@@ -116,15 +130,30 @@ export function prepareHero(root: HTMLElement) {
   const previous = history.scrollRestoration;
   history.scrollRestoration = "manual";
   const reset = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  reset();
-  const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) reset(); };
+  const restoreAnchor = () => {
+    if (location.hash && scrollToHomeAnchor(location.hash, "instant")) return;
+    reset();
+  };
+  if (!location.hash) reset();
+  const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) restoreAnchor(); };
   window.addEventListener("pageshow", onPageShow);
   const loader = root.querySelector<HTMLElement>(".sn-loader")!;
   const photo = root.querySelector<HTMLImageElement>("picture img")!;
   const control = new AbortController();
   const stopHomeSections = prepareHomeSections(root);
+  const stopTitle = prepareTitle(root);
   let stopMotion: (() => void) | undefined;
-  root.addEventListener(readyEvent, () => { reset(); stopMotion = startMotion(root); }, { once: true, signal: control.signal });
+  root.addEventListener(readyEvent, () => {
+    stopMotion = startMotion(root);
+    restoreAnchor();
+  }, { once: true, signal: control.signal });
+  let anchorFrame = 0;
+  function syncHistoryAnchor() {
+    cancelAnimationFrame(anchorFrame);
+    anchorFrame = requestAnimationFrame(restoreAnchor);
+  }
+  window.addEventListener("popstate", syncHistoryAnchor, { signal: control.signal });
+  window.addEventListener("hashchange", syncHistoryAnchor, { signal: control.signal });
   let done = false;
   let timer: number | undefined;
   function finish() {
@@ -165,9 +194,11 @@ export function prepareHero(root: HTMLElement) {
   }
   return () => {
     control.abort();
+    cancelAnimationFrame(anchorFrame);
     window.clearTimeout(timer);
     window.removeEventListener("pageshow", onPageShow);
     stopHomeSections();
+    stopTitle();
     stopMotion?.();
     history.scrollRestoration = previous;
   };

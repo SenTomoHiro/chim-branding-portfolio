@@ -7,7 +7,6 @@ import type { Plate } from "../corridor";
 import { getCaseCover } from "@/lib/case-media";
 import { works } from "../catalog";
 import { WorkIndex } from "./work-index";
-import "../site-next.css";
 import "./works.css";
 
 export const metadata: Metadata = { title: "作品索引" };

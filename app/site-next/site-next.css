@@ -1,4 +1,4 @@
-.site-next {
+:is(.site-next, .sn-site-header) {
   --paper: #f4f3ef;
   --paper-deep: #ebe9e3;
   --ink: #12203a;
@@ -16,6 +16,9 @@
   --latin: "Next Space", Arial, sans-serif;
   --display: "Next Instrument", Georgia, serif;
   --gutter: clamp(28px, 4.7vw, 90px);
+  --site-header-height: calc(64px + env(safe-area-inset-top));
+}
+.site-next {
   --division: 56%;
   position: relative;
   isolation: isolate;
@@ -27,16 +30,26 @@ html:has(.site-next) { scroll-behavior: auto; }
 .site-next .sn-hero { position: relative; height: 100dvh; overflow: clip; isolation: isolate; }
 .site-next .sn-rule { position: absolute; inset: 0 auto 0 var(--division); width: 1px; background: var(--ink-line); z-index: 3; pointer-events: none; }
 .site-next .sn-title {
-  position: absolute; z-index: 2; margin: 0; left: var(--gutter); top: clamp(32px, 6.4dvh, 96px);
+  position: absolute; z-index: 2; margin: 0; left: var(--gutter); top: calc(var(--site-header-height) + clamp(14px, 3dvh, 32px));
   font: 900 var(--title-zh)/1.2 var(--serif); letter-spacing: .02em;
 }
-.site-next .sn-title span { display: block; }
-.site-next .sn-title span + span { color: var(--ink-soft); }
+.site-next .sn-title-first { display: block; color: var(--ink); overflow: clip; }
+.site-next .sn-title-letter { display: inline-block; white-space: pre; }
+.site-next .sn-title-second {
+  display: block; inline-size: 5em; block-size: 1.2em; white-space: nowrap;
+  color: var(--ink-soft); font: 900 var(--title-zh)/1.2 var(--serif); letter-spacing: .02em;
+}
+.site-next .sn-title-cursor {
+  display: none; margin-inline-start: .06em; color: var(--amber); font-family: var(--latin);
+  animation: sn-cursor-blink 1s step-end infinite;
+}
+.site-next .sn-title-second[data-typing] .sn-title-cursor { display: inline; }
+@keyframes sn-cursor-blink { 50% { opacity: 0; } }
 .site-next:lang(en) .sn-title { font: 400 var(--title-en)/.95 var(--display); letter-spacing: -.03em; }
 .site-next:lang(en) { font-family: var(--latin); }
 .site-next .sn-subtitle { font: 900 var(--subtitle-zh)/1.35 var(--serif); }
 .site-next .sn-nav {
-  position: absolute; z-index: 4; top: clamp(28px, 6.4dvh, 96px); right: var(--gutter);
+  position: absolute; z-index: 4; top: calc(var(--site-header-height) + clamp(12px, 2.6dvh, 28px)); right: var(--gutter);
   display: flex; align-items: center; gap: clamp(16px, 2.2vw, 40px);
   max-width: calc(100% - 2 * var(--gutter)); overflow-x: auto; overscroll-behavior-x: contain; white-space: nowrap;
   font-weight: 500; font-size: .88rem; letter-spacing: .04em;
@@ -81,16 +94,17 @@ html:has(.site-next) { scroll-behavior: auto; }
 .site-next .sn-count { position: absolute; right: var(--gutter); bottom: 6dvh; color: var(--amber-deep); font-size: 1.5rem; }
 
 @media (max-width: 1023.98px) {
-  .site-next { --gutter: max(24px, env(safe-area-inset-left)); --division: 67%; min-height: 130dvh; overflow-x: clip; }
+  :is(.site-next, .sn-site-header) { --gutter: max(24px, env(safe-area-inset-left)); }
+  .site-next { --division: 67%; min-height: 130dvh; overflow-x: clip; }
   .site-next .sn-hero { overflow: visible; }
-  .site-next .sn-nav { top: max(12px, env(safe-area-inset-top)); gap: clamp(14px, 4vw, 29px); }
-  .site-next .sn-title { top: max(80px, 14dvh); }
+  .site-next .sn-nav { top: var(--site-header-height); gap: clamp(14px, 4vw, 29px); }
+  .site-next .sn-title { top: max(calc(var(--site-header-height) + 50px), 14dvh); }
   .site-next .sn-card { width: 55vw; height: 39.6vw; }
   .site-next .sn-note { bottom: max(7dvh, env(safe-area-inset-bottom)); }
   .site-next .sn-play { left: 8px; bottom: 8px; width: 36px; height: 36px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .site-next .sn-title { top: 20px; font-size: min(var(--title-zh), 10dvh); }
+  .site-next .sn-title { --title-zh: min(2.6rem, 10dvh); }
   .site-next .sn-note { bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -101,4 +115,5 @@ html:has(.site-next) { scroll-behavior: auto; }
   .site-next .sn-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--paper); opacity: .78; }
   .site-next .sn-card .sn-play { z-index: 1; left: calc(var(--gutter) + 20px); bottom: 8dvh; }
   .site-next .sn-nav { transition: none; }
+  .site-next .sn-title-second[data-typing] .sn-title-cursor { display: none; }
 }

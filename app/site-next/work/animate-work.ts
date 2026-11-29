@@ -13,9 +13,9 @@ export function attachWorkMotion(root: HTMLElement) {
   const context = gsap.matchMedia();
   context.add({ mobile: "(max-width: 767px)", desktop: "(min-width: 768px)" }, ({ conditions }) => {
     const mobile = conditions?.mobile;
-    const drift = mobile ? 1 : 2;
     const sweep = mobile ? 8 : 18;
-    const scale = mobile ? 1.02 : 1;
+    const scale = mobile ? .94 : .88;
+    const drift = -1.5;
     const layers = art.map(element => ({
       element,
       image: element.querySelector<HTMLElement>(".sn-work-image-layer")!,
@@ -28,7 +28,8 @@ export function attachWorkMotion(root: HTMLElement) {
           defaults: { duration: 1, ease: "none" },
           scrollTrigger: { trigger: element, start: "top bottom", end: "bottom top", scrub: .8 },
         });
-        timeline.fromTo(image, { scale: 1.06, y: 0, yPercent: -drift }, { scale, yPercent: drift }, 0);
+        timeline.fromTo(image, { "--work-scale": 1, "--work-y": "0%" },
+          { "--work-scale": scale, "--work-y": `${drift}%` }, 0);
         timeline.fromTo(light, { x: 0, xPercent: -sweep }, { xPercent: sweep }, 0);
       }
       root.dataset.scrollTriggers = String(layers.length);
@@ -42,9 +43,9 @@ export function attachWorkMotion(root: HTMLElement) {
           const fraction = gsap.utils.clamp(0, 1, (progress.y - item.start) / item.distance);
           if (fraction === item.previous) continue;
           item.previous = fraction;
-          const y = -drift + 2 * drift * fraction;
           const x = -sweep + 2 * sweep * fraction;
-          item.image.style.transform = `translateY(${y}%) scale(${1.06 + (scale - 1.06) * fraction})`;
+          item.image.style.setProperty("--work-scale", String(1 + (scale - 1) * fraction));
+          item.image.style.setProperty("--work-y", `${drift * fraction}%`);
           item.light.style.transform = `translateX(${x}%)`;
         }
       };
@@ -66,7 +67,8 @@ export function attachWorkMotion(root: HTMLElement) {
       root.dataset.scrollTriggers = "1";
       return () => {
         for (const { image, light } of layers) {
-          image.style.removeProperty("transform");
+          image.style.removeProperty("--work-scale");
+          image.style.removeProperty("--work-y");
           light.style.removeProperty("transform");
         }
       };

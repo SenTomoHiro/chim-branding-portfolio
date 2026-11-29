@@ -82,7 +82,7 @@ export function Numbers({ manifest, works, years }: { manifest: Manifest; works:
 }
 
 export function Services({ manifest }: { manifest: Manifest }) {
-  return <section className="sn-services" aria-label="设计服务" lang="zh-CN">
+  return <section className="sn-services" id="services" aria-label="设计服务" lang="zh-CN">
     {homeServices.map(({ number, title, description, image, href }) => {
       const plate = manifest[image];
       const thumb = plate?.variants.find(variant => variant.width >= 640) ?? plate?.variants.at(-1);

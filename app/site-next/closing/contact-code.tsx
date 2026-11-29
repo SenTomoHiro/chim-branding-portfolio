@@ -119,7 +119,7 @@ export function ContactCode() {
     return () => { reduced.removeEventListener("change", stop); stop(); };
   }, []);
 
-  return <div className="qr" ref={figure}>
+  return <div className="qr" id="wechat" ref={figure}>
     <img ref={image} src={assetPath("/qr/wechat.png")} width={480} height={480}
       alt="扫码添加微信，沟通品牌设计需求" />
     <canvas className="qr__anim" ref={overlay} aria-hidden="true" />
