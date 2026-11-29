@@ -21,6 +21,7 @@ try {
     cp(path.join(root, "data/content.json"), path.join(staging, "data/content.json")),
     cp(path.join(root, "data/corridor.json"), path.join(staging, "data/corridor.json")),
     cp(path.join(root, "data/reels.json"), path.join(staging, "data/reels.json")),
+    cp(path.join(root, "data/craft.json"), path.join(staging, "data/craft.json")),
     cp(path.join(root, "app"), path.join(staging, "app"), { recursive: true, filter: (source) => !source.includes(`${path.sep}admin${path.sep}`) && !source.includes(`${path.sep}api${path.sep}`) }),
     cp(path.join(root, "components"), path.join(staging, "components"), { recursive: true }),
     cp(path.join(root, "lib"), path.join(staging, "lib"), { recursive: true }),

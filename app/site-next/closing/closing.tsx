@@ -31,10 +31,3 @@ export function ContactEnding() {
     </footer>
   </div>;
 }
-
-export function Closing() {
-  return <>
-    <div data-placeholder="craft" aria-hidden="true" />
-    <ContactEnding />
-  </>;
-}

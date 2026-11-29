@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { assetPath } from "@/lib/site-path";
 import images from "@/public/site-next/images/manifest.json";
-import { Closing } from "./closing/closing";
+import { ContactEnding } from "./closing/closing";
+import { Craft } from "./craft/craft";
 import { Hero } from "./hero";
 import { chronological } from "@/lib/timeline";
 import { works } from "./catalog";
@@ -42,7 +43,8 @@ export default function SiteNextPage() {
         <Numbers manifest={manifest} works={works} years={catalog.years} />
         <Services manifest={manifest} />
         <Corridor bays={bays} />
-        <Closing />
+        <Craft manifest={manifest} />
+        <ContactEnding />
       </Hero>
     </>
   );

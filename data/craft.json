@@ -1,0 +1,30 @@
+[
+  {
+    "caseId": "N004",
+    "title": "三餐好乡邻",
+    "material": "手提礼盒",
+    "drawing": "site-next/sources/craft/n004-drawing.jpg",
+    "drawingDieline": "site-next/sources/craft/n004-dieline.jpg",
+    "photo": "site-next/sources/craft/n004-photo.jpg",
+    "fold": { "axis": "x", "lines": [0.3883, 0.5125, 0.8592] },
+    "href": "/site-next/work/N004/"
+  },
+  {
+    "caseId": "L012",
+    "title": "文柠记",
+    "material": "打包封签",
+    "drawing": "site-next/sources/craft/l012-drawing.jpg",
+    "photo": "site-next/sources/craft/l012-photo.jpg",
+    "fold": { "axis": "x", "lines": [0.4936] },
+    "href": "/site-next/work/L012/"
+  },
+  {
+    "caseId": "N023",
+    "title": "春莱小院",
+    "material": "菜单三折页内侧",
+    "drawing": "site-next/sources/craft/n023-drawing.jpg",
+    "photo": "site-next/sources/craft/n023-photo.jpg",
+    "fold": { "axis": "x", "lines": [0.3377, 0.6744] },
+    "href": "/site-next/work/N023/"
+  }
+]

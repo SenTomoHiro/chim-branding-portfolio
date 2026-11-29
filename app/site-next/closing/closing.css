@@ -9,7 +9,6 @@
 .site-next .ending-contact {
   display: grid; justify-items: center; align-content: center; text-align: center;
 }
-.site-next [data-placeholder="craft"] { height: 200dvh; }
 .site-next .sn-ending { color: var(--ink); font: 400 1rem/1.75 "Closing Sans", var(--sans); }
 .site-next .ending-contact h2, .site-next .ending-faq h2 {
   margin: 0; font: 700 var(--title-zh)/1.2 "Closing Serif", var(--serif); letter-spacing: .02em;
