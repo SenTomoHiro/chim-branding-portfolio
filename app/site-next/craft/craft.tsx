@@ -4,7 +4,7 @@ import { assetPath } from "@/lib/site-path";
 import type { Plate } from "../corridor";
 import "./craft.css";
 
-type Fold = { axis: string; lines: number[] };
+type Fold = { axis: string; lines: number[]; bottom?: number; wrapBounds?: number[] };
 type CraftScene = {
   caseId: string; title: string; material: string; drawing: string; drawingDieline?: string;
   photo: string; fold: Fold; href: string;
@@ -29,6 +29,8 @@ function PrintMarks({ image, fold, index }: { image: Plate; fold: Fold; index: n
   const bottom = height + 28;
   const left = -21;
   const vertical = fold.axis === "x";
+  const wrap = fold.wrapBounds;
+  const bottomFold = fold.bottom;
   const bleedMask = "sn-craft-bleed-" + index;
   return <svg className="sn-craft-marks" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
     <g fill="none" stroke="currentColor" strokeWidth=".9">
@@ -47,6 +49,8 @@ function PrintMarks({ image, fold, index }: { image: Plate; fold: Fold; index: n
       <path pathLength="1" d={`M${left - 4} 0h8 M${left} 0V${height} M${left - 4} ${height}h8`} />
       {fold.lines.map(position => <path key={position} pathLength="1"
         d={vertical ? `M${position * width} -4v-11` : `M${width + 4} ${position * height}h11`} />)}
+      {bottomFold !== undefined && <path pathLength="1" d={`M${width + 4} ${bottomFold * height}h11`} />}
+      {wrap && <path pathLength="1" d={`M${wrap[0] * width} -7H${wrap[2] * width}m-5 -4 5 4-5 4`} />}
     </g>
     <g className="sn-craft-mark-type" fill="currentColor">
       <text x={width / 2} y={bottom + 11} textAnchor="middle">120 mm</text>
@@ -57,6 +61,8 @@ function PrintMarks({ image, fold, index }: { image: Plate; fold: Fold; index: n
       {fold.lines.length > 0 && (vertical
         ? <text x={fold.lines[0] * width} y="-19" textAnchor="middle">FOLD</text>
         : <text x={width + 14} y={fold.lines[0] * height - 4} textAnchor="end">FOLD</text>)}
+      {bottomFold !== undefined && <text x={width + 14} y={bottomFold * height - 4} textAnchor="end">FOLD</text>}
+      {wrap && <text x={width / 2} y="-17" textAnchor="middle">WRAP</text>}
       {["#009bc9", "#e4007f", "#e7c339", "var(--ink)"].map((color, i) =>
         <rect key={color} fill={color} x={2 + i * 12} y="-15" width="10" height="6" />)}
     </g>
@@ -91,7 +97,8 @@ export function Craft({ manifest }: { manifest: Record<string, Plate> }) {
           "--image-ratio": sharedSize ? Math.min(sheet.width / sheet.height, product.width / product.height) : image.width / image.height,
         } as CSSProperties);
         return <article key={index} className="sn-craft-scene" data-case={details.caseId}
-          data-axis={details.fold.axis} data-lines={details.fold.lines.join(",")}>
+          data-axis={details.fold.axis} data-lines={details.fold.lines.join(",")}
+          data-bottom={details.fold.bottom} data-wrap-bounds={details.fold.wrapBounds?.join(",")}>
           <div className="sn-craft-visuals">
             <figure className="sn-craft-drawing">
               <div className="sn-craft-sheet" style={sizeStyle(sheet)}>

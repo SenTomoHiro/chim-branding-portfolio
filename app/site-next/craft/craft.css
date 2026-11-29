@@ -101,6 +101,18 @@
   inset: 0;
   background: var(--craft-texture) center / 100% 100% no-repeat;
 }
+.site-next .sn-craft-wrap-panel {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.site-next .sn-craft-scene[data-case="SL005"] .sn-craft-wrap-panel .sn-craft-panel {
+  /* Exclude the flat proof's white margin around the die-cut portrait. */
+  clip-path: polygon(0 65.2%, 40.2% 65.2%, 41.4% 62.1%, 42.9% 59%,
+    45.7% 55.6%, 48.4% 53.5%, 48.7% 49.8%, 49.2% 46.4%, 50.8% 44.1%,
+    51.6% 44.1%, 54% 46.4%, 54.8% 49.8%, 54.5% 53.5%, 58.3% 55.6%,
+    59.4% 59%, 60.7% 62.1%, 60.9% 65.2%, 100% 65.2%, 100% 100%, 0 100%);
+}
 .site-next .sn-craft-shade {
   position: absolute;
   inset: 0;

@@ -4,11 +4,37 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 function buildPanels(scene: HTMLElement, desktop: boolean) {
   const fold = scene.querySelector<HTMLElement>(".sn-craft-fold")!;
   const image = scene.querySelector<HTMLImageElement>(".sn-craft-sheet > picture img")!;
-  const vertical = scene.dataset.axis === "x";
+  const wrap = scene.dataset.wrapBounds?.split(",").map(value => Number(value) * 100);
+  const vertical = scene.dataset.axis !== "y";
   const lines = scene.dataset.lines?.split(",").filter(Boolean).map(Number) ?? [];
-  const edges = [0, ...lines.map(line => line * 100), 100];
-  const arms: { hinge: HTMLElement; direction: number }[] = [];
+  const [left, top, right, bottom] = wrap ?? [0, 0, 100, 100];
+  const slices = desktop ? 9 : 7;
+  const edges = wrap
+    ? Array.from({ length: slices + 1 }, (_, index) => left + (right - left) * index / slices)
+    : [0, ...lines.map(line => line * 100), 100];
+  const bottomFold = scene.dataset.bottom ? Number(scene.dataset.bottom) * 100 : undefined;
+  const arms: { hinge: HTMLElement; rotation: "rotationX" | "rotationY"; angle: number }[] = [];
   const shades: HTMLElement[] = [];
+
+  function addFace(parent: HTMLElement, bounds: number[], direction: string, shaded: boolean) {
+    const panel = document.createElement("div");
+    panel.className = "sn-craft-panel";
+    let slice = panel;
+    if (wrap) {
+      slice = document.createElement("div");
+      slice.className = "sn-craft-wrap-panel";
+      slice.append(panel);
+    }
+    slice.style.clipPath = `inset(${bounds.map(value => value + "%").join(" ")})`;
+    parent.append(slice);
+    if (shaded) {
+      const shade = document.createElement("div");
+      shade.className = "sn-craft-shade";
+      shade.style.setProperty("--shade-direction", direction);
+      panel.append(shade);
+      shades.push(shade);
+    }
+  }
 
   function addPanel(index: number, anchor: number, parent: HTMLElement, side: number, depth: number) {
     const hinge = document.createElement("div");
@@ -17,34 +43,38 @@ function buildPanels(scene: HTMLElement, desktop: boolean) {
     hinge.style.transformOrigin = vertical ? position + "% 50%" : "50% " + position + "%";
     parent.append(hinge);
 
-    const panel = document.createElement("div");
-    panel.className = "sn-craft-panel";
     const leading = edges[index];
     const trailing = 100 - edges[index + 1];
-    panel.style.clipPath = vertical
-      ? `inset(0 ${trailing}% 0 ${leading}%)`
-      : `inset(${leading}% 0 ${trailing}% 0)`;
-    const shade = document.createElement("div");
-    shade.className = "sn-craft-shade";
-    shade.style.setProperty("--shade-direction", vertical ? (side < 0 ? "270deg" : "90deg") : (side < 0 ? "0deg" : "180deg"));
-    panel.append(shade);
-    hinge.append(panel);
+    const direction = vertical ? (side < 0 ? "270deg" : "90deg") : (side < 0 ? "0deg" : "180deg");
+    const bounds = vertical
+      ? [top, trailing, 100 - (bottomFold ?? bottom), leading]
+      : [leading, 0, trailing, 0];
+    addFace(hinge, bounds, direction, depth > 0);
     if (depth) {
-      arms.push({ hinge, direction: depth % 2 === 1 ? 1 : -1 });
-      shades.push(shade);
+      const angle = wrap ? (desktop ? 27 : 23) * -side : (desktop ? 85 : 75) * (depth % 2 === 1 ? 1 : -1);
+      arms.push({ hinge, rotation: vertical ? "rotationY" : "rotationX", angle });
+    }
+    if (bottomFold !== undefined) {
+      const flap = document.createElement("div");
+      flap.className = "sn-craft-hinge";
+      flap.style.transformOrigin = `50% ${bottomFold}%`;
+      hinge.append(flap);
+      addFace(flap, [bottomFold, trailing, 0, leading], "180deg", true);
+      arms.push({ hinge: flap, rotation: "rotationX", angle: desktop ? 78 : 66 });
     }
     return hinge;
   }
 
   // Each arm is nested under its neighbour so adjoining faces keep one shared edge.
-  const centre = Math.floor(lines.length / 2);
+  const last = edges.length - 2;
+  const centre = Math.floor(last / 2);
   const base = addPanel(centre, centre, fold, 1, 0);
   let parent = base;
   for (let index = centre - 1; index >= 0; index--) {
     parent = addPanel(index, index + 1, parent, 1, centre - index);
   }
   parent = base;
-  for (let index = centre + 1; index <= lines.length; index++) {
+  for (let index = centre + 1; index <= last; index++) {
     parent = addPanel(index, index, parent, -1, index - centre);
   }
   function updateTexture() {
@@ -53,7 +83,7 @@ function buildPanels(scene: HTMLElement, desktop: boolean) {
   updateTexture();
   image.addEventListener("load", updateTexture);
   return {
-    fold, image, shades, arms, rotation: vertical ? "rotationY" : "rotationX", angle: desktop ? 85 : 75,
+    fold, image, shades, arms, wrap,
     dispose() {
       image.removeEventListener("load", updateTexture);
       fold.replaceChildren();
@@ -71,7 +101,7 @@ export function prepareCraft(root: HTMLElement, desktop: boolean) {
   const count = section.querySelector(".sn-craft-count span")!;
 
   function animateScene(timeline: gsap.core.Timeline, scene: HTMLElement, index: number, start: number) {
-    const { fold, image, arms, shades, rotation, angle } = panels[index];
+    const { fold, image, arms, shades, wrap } = panels[index];
     const marks = scene.querySelector<SVGElement>(".sn-craft-marks")!;
     const strokes = [...marks.querySelectorAll<SVGPathElement>("path")];
     const markDetails = marks.querySelectorAll(".sn-craft-mark-type");
@@ -93,10 +123,11 @@ export function prepareCraft(root: HTMLElement, desktop: boolean) {
     }
     if (arms.length) {
       timeline.set(fold, { autoAlpha: 1 }, start + .39)
-        .set(image, { visibility: "hidden" }, start + .39)
         .set(sheet, { boxShadow: "none" }, start + .39);
-      arms.forEach(({ hinge, direction }) => timeline.to(hinge, {
-        [rotation]: direction * angle, duration: .25, ease: "power1.inOut",
+      if (wrap) timeline.to(image, { autoAlpha: 0, duration: .08, ease: "none" }, start + .39);
+      else timeline.set(image, { visibility: "hidden" }, start + .39);
+      arms.forEach(({ hinge, rotation, angle }) => timeline.to(hinge, {
+        [rotation]: angle, duration: .25, ease: "power1.inOut",
       }, start + .39));
       timeline.to(shades, { opacity: .82, duration: .25, ease: "power1.inOut" }, start + .39);
     }
