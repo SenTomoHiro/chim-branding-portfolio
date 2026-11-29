@@ -122,7 +122,7 @@ html:has(.site-next) { scroll-behavior: auto; }
   min-height: 40dvh;
   display: grid;
   align-content: center;
-  padding: clamp(48px, 9dvh, 96px) var(--gutter);
+  padding: clamp(24px, 5dvh, 64px) var(--gutter);
   background: var(--paper-deep);
   border-block: 1px solid var(--ink-line);
 }
