@@ -7,6 +7,7 @@ import { chronological } from "@/lib/timeline";
 import { works } from "./catalog";
 import catalog from "@/data/corridor.json";
 import { Corridor, type Plate } from "./corridor";
+import { Numbers, Services } from "./home-sections";
 import "./site-next.css";
 import "./corridor.css";
 
@@ -37,7 +38,12 @@ export default function SiteNextPage() {
     <>
       <link rel="stylesheet" href={assetPath("/fonts/site-next/faces.css")} precedence="site-next-fonts" />
       <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={assetPath("/fonts/site-next/title.woff2")} />
-      <Hero variants={photo.variants}><Corridor bays={bays} /><Closing /></Hero>
+      <Hero variants={photo.variants}>
+        <Numbers manifest={manifest} works={works} years={catalog.years} />
+        <Services manifest={manifest} />
+        <Corridor bays={bays} />
+        <Closing />
+      </Hero>
     </>
   );
 }

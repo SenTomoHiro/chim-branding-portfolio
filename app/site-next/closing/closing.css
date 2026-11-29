@@ -6,13 +6,12 @@
   font-family: "Closing Sans"; src: url("./closing-sans.woff2") format("woff2");
   font-display: swap; font-weight: 400;
 }
-.site-next .ending-pause, .site-next .ending-contact {
+.site-next .ending-contact {
   display: grid; justify-items: center; align-content: center; text-align: center;
 }
-.site-next .ending-pause { height: 100dvh; }
 .site-next [data-placeholder="craft"] { height: 200dvh; }
 .site-next .sn-ending { color: var(--ink); font: 400 1rem/1.75 "Closing Sans", var(--sans); }
-.site-next .ending-pause h2, .site-next .ending-contact h2, .site-next .ending-faq h2 {
+.site-next .ending-contact h2, .site-next .ending-faq h2 {
   margin: 0; font: 700 var(--title-zh)/1.2 "Closing Serif", var(--serif); letter-spacing: .02em;
 }
 .site-next .ending-contact { min-height: 100dvh; padding: clamp(64px,9dvh,110px) 0; }

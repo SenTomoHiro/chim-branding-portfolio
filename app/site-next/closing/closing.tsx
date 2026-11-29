@@ -34,7 +34,6 @@ export function ContactEnding() {
 
 export function Closing() {
   return <>
-    <section className="ending-pause" lang="zh-CN"><h2>十年，还在继续</h2></section>
     <div data-placeholder="craft" aria-hidden="true" />
     <ContactEnding />
   </>;

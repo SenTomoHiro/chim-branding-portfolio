@@ -7,6 +7,46 @@ import { prepareCorridor } from "./corridor-motion";
 const readyEvent = "site-next:ready";
 const sessionKey = "site-next:entered";
 
+function prepareHomeSections(root: HTMLElement) {
+  const numbers = [...root.querySelectorAll<HTMLElement>(".sn-number__value")];
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!preference.matches) gsap.set(numbers, { yPercent: 115 });
+  const enter = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      enter.unobserve(entry.target);
+      const value = entry.target.querySelector(".sn-number__value");
+      if (value) {
+        if (preference.matches) gsap.set(value, { clearProps: "transform" });
+        else gsap.to(value, { yPercent: 0, duration: 1.1, ease: "power4.out" });
+      }
+      entry.target.querySelectorAll<HTMLSourceElement>("source[data-srcset]").forEach(source => {
+        source.srcset = source.dataset.srcset!;
+      });
+      entry.target.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(img => {
+        img.src = img.dataset.src!;
+      });
+    }
+  });
+  root.querySelectorAll(".sn-number__mask, .sn-number__strip").forEach(element => enter.observe(element));
+
+  const services = root.querySelector<HTMLElement>(".sn-services");
+  function moveViewButton(event: PointerEvent) {
+    const row = (event.target as Element).closest<HTMLElement>(".sn-service");
+    if (!row || event.pointerType === "touch") return;
+    const rect = row.getBoundingClientRect();
+    const x = gsap.utils.clamp(48, rect.width - 48, event.clientX - rect.left);
+    row.style.setProperty("--service-x", x + "px");
+  }
+  services?.addEventListener("pointermove", moveViewButton);
+  return () => {
+    enter.disconnect();
+    gsap.killTweensOf(numbers);
+    gsap.set(numbers, { clearProps: "transform" });
+    services?.removeEventListener("pointermove", moveViewButton);
+  };
+}
+
 function startMotion(root: HTMLElement) {
   gsap.registerPlugin(ScrollTrigger, CustomEase);
   const curve = getComputedStyle(root).getPropertyValue("--ease-out");
@@ -79,6 +119,7 @@ export function prepareHero(root: HTMLElement) {
   const loader = root.querySelector<HTMLElement>(".sn-loader")!;
   const photo = root.querySelector<HTMLImageElement>("picture img")!;
   const control = new AbortController();
+  const stopHomeSections = prepareHomeSections(root);
   let stopMotion: (() => void) | undefined;
   root.addEventListener(readyEvent, () => { reset(); stopMotion = startMotion(root); }, { once: true, signal: control.signal });
   let done = false;
@@ -123,6 +164,7 @@ export function prepareHero(root: HTMLElement) {
     control.abort();
     window.clearTimeout(timer);
     window.removeEventListener("pageshow", onPageShow);
+    stopHomeSections();
     stopMotion?.();
     history.scrollRestoration = previous;
   };
