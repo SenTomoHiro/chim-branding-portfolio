@@ -22,6 +22,7 @@
     "test:official": "vitest run --config vitest.official.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:pages": "playwright test -c playwright.pages.config.ts",
+    "test:pages:visible-markup": "node scripts/site-next/check-visible-markup.mjs",
     "images:works": "tsx scripts/site-next/build-works.mjs"
   },
   "dependencies": {

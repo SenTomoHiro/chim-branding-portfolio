@@ -1,13 +1,24 @@
-import { Suspense } from "react";
+import { assetPath } from "@/lib/site-path";
 import { works } from "../catalog";
-import { caseFullTitle } from "@/lib/case-title";
-import { CaseId } from "./case-id";
-import "../site-next.css";
+import { workPath } from "./paths";
+import { WorkUnavailable } from "./unavailable";
 
 export const metadata = { title: "案例详情" };
 
-export default function WorkPlaceholder() {
-  return <main className="site-next" style={{ minHeight: "100dvh", padding: "var(--gutter)" }}>
-    <Suspense><CaseId works={works.map(item => ({ id: item.id, title: caseFullTitle(item) }))} /></Suspense>
-  </main>;
+export default function WorkEntry() {
+  // A static host serves the same HTML for every query string. Only public IDs
+  // can resolve to the detail documents generated from the path segment.
+  const destinations = works.filter(item => item.published === true)
+    .map(({ id }) => [id.toLowerCase(), assetPath(workPath(id))]);
+  const lookup = JSON.stringify(destinations).replaceAll("<", "\\u003c");
+  return <>
+    <script dangerouslySetInnerHTML={{ __html: `
+      (() => {
+        const id = new URLSearchParams(location.search).get("id");
+        const destination = id && new Map(${lookup}).get(id.toLowerCase());
+        if (destination) location.replace(destination);
+      })();
+    ` }} />
+    <WorkUnavailable />
+  </>;
 }

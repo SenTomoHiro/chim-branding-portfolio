@@ -200,18 +200,18 @@ test("PDF generation resumes a persisted request after refresh without a second 
     const cache: PdfCacheManifest = complete ? { version: 1, targets: { [target]: { requestId, sourceHash: pdfSourceHash(content, target), filename: "portfolio-design.pdf", generatedAt: "2026-10-06T00:00:00.000Z" } } } : emptyCache;
     await route.fulfill({ json: remote(cache) });
   });
-  await page.clock.install();
   await page.goto(`${base}/admin/pdf/`); await connect(page);
   const action = page.locator(".pdfAdminActions .pdfGenerateAction").nth(0);
   await action.getByRole("button").click();
   await expect.poll(() => dispatchCount).toBe(1);
+  // The status appears before the dispatch response has been persisted.
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("chim.pdf.pending.v1") ?? "{}").design?.requestId)).toBe(requestId);
   await expect(action.getByRole("status")).toHaveText("正在生成…");
   await page.reload(); await connect(page);
   await expect(action.getByRole("status")).toHaveText("正在生成…");
   expect(dispatchCount).toBe(1);
   complete = true;
-  await page.clock.fastForward(7500);
-  await expect(action.getByRole("status")).toHaveText("生成成功");
+  await expect(action.getByRole("status")).toHaveText("生成成功", { timeout: 15_000 });
   await expect(action.getByRole("link", { name: "打开 PDF" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("chim.pdf.pending.v1"))).toBe("{}");
 });

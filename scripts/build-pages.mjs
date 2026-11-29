@@ -20,6 +20,7 @@ try {
   await Promise.all([
     cp(path.join(root, "data/content.json"), path.join(staging, "data/content.json")),
     cp(path.join(root, "data/corridor.json"), path.join(staging, "data/corridor.json")),
+    cp(path.join(root, "data/reels.json"), path.join(staging, "data/reels.json")),
     cp(path.join(root, "app"), path.join(staging, "app"), { recursive: true, filter: (source) => !source.includes(`${path.sep}admin${path.sep}`) && !source.includes(`${path.sep}api${path.sep}`) }),
     cp(path.join(root, "components"), path.join(staging, "components"), { recursive: true }),
     cp(path.join(root, "lib"), path.join(staging, "lib"), { recursive: true }),
@@ -44,6 +45,17 @@ try {
       await mkdir(path.dirname(target), { recursive: true });
       await copyFile(path.join(root, "public", src), target);
     }
+  }
+  const reels = JSON.parse(await readFile(path.join(staging, "data/reels.json"), "utf8"));
+  const reelMedia = new Set(content.cases.filter(item => item.published === true)
+    .flatMap(item => [
+      reels[item.id]?.src, reels[item.id]?.poster,
+      ...item.media.filter(asset => asset.type === "video").map(asset => asset.poster),
+    ]).filter(src => src?.startsWith("/media/")));
+  for (const src of reelMedia) {
+    const target = path.join(staging, "public", src);
+    await mkdir(path.dirname(target), { recursive: true });
+    await copyFile(path.join(root, "public", src), target);
   }
   await writeFile(path.join(staging, "lib/deployed-media.json"), JSON.stringify(mediaUrls));
   await run(path.join(root, "node_modules", ".bin", "next"), ["build", "--webpack"], { cwd: staging, env: { ...process.env, BUILD_TARGET: "pages" } });

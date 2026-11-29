@@ -1,0 +1,65 @@
+import type { CSSProperties } from "react";
+import { assetPath } from "@/lib/site-path";
+
+type Variant = {
+  width: number;
+  avif: string;
+  webp: string;
+  avifBytes: number;
+  webpBytes: number;
+};
+export type WorkImage = {
+  width: number;
+  height: number;
+  variants: Variant[];
+};
+
+export function WorkPicture({ image, alt, role, paired = false }: {
+  image: WorkImage;
+  alt: string;
+  role: "cover" | "body" | "next";
+  paired?: boolean;
+}) {
+  const { width, height, variants } = image;
+  const maxWidth = width / 2;
+  const maxHeight = height / 2;
+  const first = role === "cover";
+  const coverQuery = `(max-width: ${maxWidth}px) and (max-height: ${maxHeight}px)`;
+  const viewportWidth = "calc(100vw - 2 * clamp(28px, 4.7vw, 90px))";
+  const columnWidth = paired ? `calc((${viewportWidth} - clamp(14px, 2.6vw, 40px)) / 2)` : viewportWidth;
+  const sizes = first
+    ? `${coverQuery} max(100vw, ${100 * width / height}dvh), min(100vw, ${maxWidth}px, ${100 * width / height}dvh)`
+    : role === "next" ? `min(38vw, 440px, ${maxWidth}px)`
+    : `(max-width: 767px) min(calc(100vw - 48px), ${maxWidth}px), min(${columnWidth}, ${maxWidth}px, 1480px)`;
+
+  const srcSet = (format: "avif" | "webp") => {
+    // Keep the largest initial request inside the detail page transfer budget,
+    // including browsers that select a high-DPR WebP.
+    const limit = first ? 240_000 : 230_000;
+    const eligible = variants.filter(variant => variant[`${format}Bytes`] <= limit);
+    return (eligible.length ? eligible : variants.slice(0, 1))
+      .map(variant => `${assetPath(variant[format])} ${variant.width}w`).join(", ");
+  };
+
+  const avif = srcSet("avif");
+  const webp = srcSet("webp");
+  const fallback = assetPath(variants[0].webp);
+  const body = role === "body";
+  const picture = (deferred: boolean) => <picture className={body ? "sn-work-image-layer" : undefined}
+    data-deferred={deferred ? "" : undefined}
+    style={body ? undefined : { "--source-cap": `${maxWidth}px` } as CSSProperties}>
+    <source type="image/avif" srcSet={deferred ? undefined : avif} data-srcset={deferred ? avif : undefined} sizes={sizes} />
+    <source type="image/webp" srcSet={deferred ? undefined : webp} data-srcset={deferred ? webp : undefined} sizes={sizes} />
+    <img src={deferred ? undefined : fallback} data-src={deferred ? fallback : undefined} alt={alt} width={width} height={height}
+      loading={first || deferred ? "eager" : "lazy"} fetchPriority={first ? "high" : "low"} decoding="async" />
+  </picture>;
+
+  if (body) return <>
+    {picture(true)}
+    <noscript>{picture(false)}</noscript>
+  </>;
+  return <>
+    {first && <style>{`@media ${coverQuery} { .sn-work-cover img { object-fit: cover; } }`}</style>}
+    {picture(false)}
+  </>;
+}
