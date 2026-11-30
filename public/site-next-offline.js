@@ -1,10 +1,9 @@
-// The scope includes the slashless Next server URL and the Pages directory URL.
-const route = new URL(self.registration.scope).pathname.replace(/\/$/, "");
-const base = route.slice(0, -"/site-next".length);
-const cacheName = "chim-hero-v1:" + route;
+const base = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+const route = base;
+const cacheName = "chim-hero-v2:" + route;
 const isHero = url => url.origin === self.location.origin && url.pathname.replace(/\/$/, "") === route;
 function isAsset(url) {
-  return url.origin === self.location.origin && (url.pathname === base + "/favicon.svg" || ["/_next/static/", "/fonts/site-next/", "/site-next/images/"]
+  return url.origin === self.location.origin && (url.pathname === base + "/favicon.svg" || ["/_next/static/", "/assets/fonts/", "/assets/images/", "/fonts/site-next/", "/site-next/images/"]
     .some(prefix => url.pathname.startsWith(base + prefix)));
 }
 

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import scenes from "@/data/craft.json";
+import { workPath } from "../work/paths";
 import { assetPath } from "@/lib/site-path";
 import type { Plate } from "../corridor";
 import "./craft.css";
@@ -209,7 +210,7 @@ function CraftAssembly({ scene, manifest }: { scene: CraftScene; manifest: Recor
       <p>{scene.title}</p>
       <h3>{copy.title}</h3>
       <p className="sn-craft-explainer">{copy.description}</p>
-      <a href={assetPath(scene.href)} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
+      <a href={assetPath(workPath(scene.caseId))} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
     </div>
   </article>;
 }
@@ -355,7 +356,7 @@ function FamilyScene({ scene, manifest, index }: { scene: CraftScene; manifest: 
     <div className="sn-craft-meta">
       <h3>{scene.title}</h3>
       <p className="sn-craft-explainer">{description}</p>
-      <a href={assetPath(scene.href)} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
+      <a href={assetPath(workPath(scene.caseId))} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
     </div>
   </article>;
 }
@@ -383,7 +384,7 @@ export function Craft({ manifest }: { manifest: Record<string, Plate> }) {
           <div className="sn-craft-meta">
             <p>{scene.material}</p>
             <h3>{scene.title}</h3>
-            <a href={assetPath(scene.href)} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
+            <a href={assetPath(workPath(scene.caseId))} aria-label={`查看案例：${scene.title}`}>查看案例 <span aria-hidden="true">↗</span></a>
           </div>
         </article>;
       })}

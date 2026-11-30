@@ -21,7 +21,7 @@ export function DetailCloseButton({ fallback }: { fallback: "/" | "/photo" }) {
     }
     cancelCoverTransition();
     clearCaseListEntry();
-    router.replace(fallback);
+    router.replace(`/legacy${fallback === "/" ? fallback : fallback + "/"}`);
   }
 
   return <button className="floatingButton detailClose" type="button" onClick={close} aria-label="返回案例列表"><span aria-hidden="true">×</span></button>;

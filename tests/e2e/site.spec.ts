@@ -17,26 +17,26 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 test("business and category routes use real filtering while preserving default order", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const routes = ["/", ...categories.map((category) => `/${category}`), "/photo"];
+  const routes = ["/legacy", ...categories.map((category) => `/legacy/${category}`), "/legacy/photo"];
   for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
-    const category = categories.find((value) => route === `/${value}`);
-    const expected = route === "/photo" ? photographyPublished : brandingPublished.filter((item) => !category || item.categories.includes(category));
-    const order = route === "/photo" ? content.photographyCaseOrder : content.defaultOrder;
+    const category = categories.find((value) => route === `/legacy/${value}`);
+    const expected = route === "/legacy/photo" ? photographyPublished : brandingPublished.filter((item) => !category || item.categories.includes(category));
+    const order = route === "/legacy/photo" ? content.photographyCaseOrder : content.defaultOrder;
     const expectedIds = order.filter((id) => expected.some((item) => item.id === id));
     await expect(page.locator(".casePreview")).toHaveCount(expected.length);
     expect(await page.locator(".casePreview").evaluateAll((cards) => cards.map((card) => card.getAttribute("data-case-id")))).toEqual(expectedIds);
     await expect(page.locator('a[href="/admin"]')).toHaveCount(0);
     await expectNoHorizontalOverflow(page);
   }
-  expect((await page.goto("/premium"))?.status()).toBe(404);
+  expect((await page.goto("/legacy/premium"))?.status()).toBe(404);
   const overlapping = brandingPublished.find((item) => item.categories.includes("food") && item.categories.includes("ip"))!;
-  for (const route of ["/food", "/ip"]) { await page.goto(route); await expect(page.locator(`[data-case-id="${overlapping.id}"]`)).toHaveCount(1); }
+  for (const route of ["/legacy/food", "/legacy/ip"]) { await page.goto(route); await expect(page.locator(`[data-case-id="${overlapping.id}"]`)).toHaveCount(1); }
 });
 
 test("editorial feed preserves covers, titles, metadata and continuous reading", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/legacy");
   const cards = page.locator(".casePreview");
   await expect(cards).toHaveCount(brandingPublished.length);
   for (let i = 0; i < 6; i++) {
@@ -51,7 +51,7 @@ test("editorial feed preserves covers, titles, metadata and continuous reading",
 
 test("all published case routes resolve with taxonomy metadata and reveal media", async ({ page }) => {
   for (const item of published) {
-    const response = await page.goto(casePath(item.id));
+    const response = await page.goto("/legacy" + casePath(item.id));
     expect(response?.status(), item.id).toBe(200);
     await expect(page.getByRole("heading", { name: caseFullTitle(item) })).toBeVisible();
     const taxonomy = item.business === "photography" ? "商业摄影" : item.categories.map((category) => ({ food: "餐饮", drinks: "饮品", ip: "IP", other: "其他" })[category]).join(" / ");
@@ -63,7 +63,7 @@ test("all published case routes resolve with taxonomy metadata and reveal media"
     const ordered = order.map((id) => sameBusiness.find((entry) => entry.id === id)).filter(Boolean);
     const next = ordered[(ordered.findIndex((entry) => entry!.id === item.id) + 1) % ordered.length]!;
     const nextHref = await page.locator(".nextCase").getAttribute("href");
-    expect(new URL(nextHref!, page.url()).pathname).toBe("/work");
+    expect(new URL(nextHref!, page.url()).pathname).toBe("/legacy/work");
     expect(new URL(nextHref!, page.url()).searchParams.get("id")).toBe(next.id);
   }
 });
@@ -72,10 +72,10 @@ test("mobile, tablet and desktop layouts have no overflow and use continuous fee
   const viewports = [{ width: 375, height: 812 }, { width: 390, height: 844 }, { width: 430, height: 932 }, { width: 768, height: 1024 }, { width: 820, height: 1180 }, { width: 1024, height: 1366 }, { width: 1024, height: 768 }, { width: 1440, height: 900 }];
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    for (const route of ["/", "/food", "/drinks", "/ip", "/other", "/photo", casePath(brandingPublished[0].id), casePath(photographyPublished[0].id), "/admin"]) {
+    for (const route of ["/legacy", "/legacy/food", "/legacy/drinks", "/legacy/ip", "/legacy/other", "/legacy/photo", "/legacy" + casePath(brandingPublished[0].id), "/legacy" + casePath(photographyPublished[0].id), "/admin"]) {
       await page.goto(route); await expectNoHorizontalOverflow(page);
     }
-    await page.goto("/");
+    await page.goto("/legacy");
     const cards = page.locator(".casePreview");
     await expect(cards).toHaveCount(brandingPublished.length);
     const columnCount = await cards.evaluateAll((elements) => new Set(elements.slice(0, 8).map((card) => Math.round(card.getBoundingClientRect().left))).size);
@@ -86,7 +86,7 @@ test("mobile, tablet and desktop layouts have no overflow and use continuous fee
 test("list controls return to top without changing category or history", async ({ page }) => {
   for (const viewport of [{width:390,height:844},{width:430,height:932},{width:820,height:1180},{width:1440,height:900}]) {
     await page.setViewportSize(viewport);
-    for (const route of ["/", "/food", "/drinks", "/ip", "/other", "/photo"]) {
+    for (const route of ["/legacy", "/legacy/food", "/legacy/drinks", "/legacy/ip", "/legacy/other", "/legacy/photo"]) {
       await page.goto(route);
       await expect(page.locator(".casePreview").first()).toBeVisible();
       await expect(page.getByRole("button", {name:"返回顶部"})).toBeVisible();
@@ -114,7 +114,7 @@ test("detail titles and floating controls remain usable across viewports", async
   const shortTitle = published.find((item) => caseFullTitle(item).length <= 6)!;
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
     await page.setViewportSize(viewport);
-    await page.goto(casePath(longTitle.id));
+    await page.goto("/legacy" + casePath(longTitle.id));
     const titleMetrics = await page.locator(".detailIntro h1").evaluate((title) => {
       const style = getComputedStyle(title);
       const box = title.getBoundingClientRect();
@@ -151,7 +151,7 @@ test("detail titles and floating controls remain usable across viewports", async
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(casePath(shortTitle.id));
+  await page.goto("/legacy" + casePath(shortTitle.id));
   const singleTitleMetrics = await page.locator(".detailIntro h1").evaluate((title) => {
     const style = getComputedStyle(title); const box = title.getBoundingClientRect();
     return { fontSize: Number.parseFloat(style.fontSize), lineHeight: Number.parseFloat(style.lineHeight), height: box.height };
@@ -166,11 +166,11 @@ test("detail titles and floating controls remain usable across viewports", async
 });
 
 test("direct detail URLs close to their business fallback", async ({ page }) => {
-  for (const [item, route] of [[brandingPublished[0], "/"], [photographyPublished[0], "/photo"]] as const) {
-    await page.goto(casePath(item.id));
+  for (const [item, route] of [[brandingPublished[0], "/legacy"], [photographyPublished[0], "/legacy/photo"]] as const) {
+    await page.goto("/legacy" + casePath(item.id));
     await page.evaluate(() => sessionStorage.removeItem("chim-case-list-entry"));
     await page.getByRole("button", { name: "返回案例列表" }).click();
-    await expect(page).toHaveURL(new RegExp(`${route === "/" ? "\\/$" : "\\/photo$"}`));
+    await expect(page).toHaveURL(url => url.pathname === route);
   }
 });
 
@@ -184,7 +184,7 @@ async function expectCaseReturnPosition(page: Page, route: string, caseId: strin
   await expect(page.getByRole("button", { name: "返回案例列表" })).toHaveCSS("opacity", "1");
   await page.locator(".mediaFlow figure").last().scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "返回案例列表" }).click();
-  await expect(page).toHaveURL(new RegExp(`${route === "/" ? "\\/$" : `${route.replace("/", "\\/")}$`}`));
+  await expect(page).toHaveURL(url => url.pathname === route);
   await expect(card).toBeInViewport();
   const after = await card.evaluate((element) => element.getBoundingClientRect().top);
   expect(Math.abs(after - before)).toBeLessThanOrEqual(48);
@@ -193,24 +193,24 @@ async function expectCaseReturnPosition(page: Page, route: string, caseId: strin
 
 test("desktop close restores the origin case position after a long Chapter detail", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expectCaseReturnPosition(page, "/", "SL001");
+  await expectCaseReturnPosition(page, "/legacy", "SL001");
 });
 
 test("category filter and case position survive detail close", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const filtered = brandingPublished.find((item) => item.categories.includes("drinks") && content.defaultOrder.indexOf(item.id) > 3)!;
-  await expectCaseReturnPosition(page, "/drinks", filtered.id);
+  await expectCaseReturnPosition(page, "/legacy/drinks", filtered.id);
   await expect(page.locator(".categoryPill")).toContainText("饮品");
 });
 
 test("mobile close restores the origin card without overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await expectCaseReturnPosition(page, "/", "SL005");
+  await expectCaseReturnPosition(page, "/legacy", "SL005");
 });
 
 test("browser Back restores the source list and origin card", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/food");
+  await page.goto("/legacy/food");
   const target = page.locator(".casePreview").nth(7);
   const caseId = await target.getAttribute("data-case-id");
   await target.scrollIntoViewIfNeeded();
@@ -218,7 +218,7 @@ test("browser Back restores the source list and origin card", async ({ page }) =
   await target.locator(".previewCover img").click();
   await expect(page.getByRole("button", { name: "返回案例列表" })).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL(/\/food$/);
+  await expect(page).toHaveURL(/\/legacy\/food$/);
   const restored = page.locator(`[data-case-id="${caseId}"]`);
   await expect(restored).toBeInViewport();
   const after = await restored.evaluate((element) => element.getBoundingClientRect().top);
@@ -227,21 +227,22 @@ test("browser Back restores the source list and origin card", async ({ page }) =
 
 test("home keeps its wordmark; details keep category controls and stable id URLs", async ({ page }) => {
   const named = published.find((item) => /[\u3400-\u9fff]/u.test(caseFullTitle(item)) && caseFullTitle(item).includes(" "))!;
-  for (const route of ["/", casePath(named.id)]) {
+  for (const route of ["/legacy", "/legacy" + casePath(named.id)]) {
     expect((await page.goto(route))?.status()).toBe(200);
-    await expect(page.locator(".brandMark")).toHaveCount(route === "/" ? 1 : 0);
+    await expect(page.locator(".brandMark")).toHaveCount(route === "/legacy" ? 1 : 0);
     await expect(page.locator(".categoryPill")).toBeVisible();
     await expectNoHorizontalOverflow(page);
   }
   await expect(page.getByRole("heading", { name: caseFullTitle(named) })).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe("/work");
+  expect(new URL(page.url()).pathname).toBe("/legacy/work");
   expect(new URL(page.url()).searchParams.get("id")).toBe(named.id);
 });
 
-test("sitemap publishes fixed runtime list routes without build-time case URLs", async ({ request }) => {
+test("sitemap publishes legacy lists and new static case URLs", async ({ request }) => {
   const response = await request.get("/sitemap.xml"); const xml = await response.text();
   expect(response.ok()).toBe(true);
-  expect(xml).toContain("/food");
-  expect(xml).toContain("/photo");
-  expect(xml).not.toContain("/work/");
+  expect(xml).toContain("/legacy/food");
+  expect(xml).toContain("/legacy/photo");
+  expect(xml).toContain("/work/N003/");
+  expect(xml).not.toContain("/legacy/work/");
 });

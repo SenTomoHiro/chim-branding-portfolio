@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.setTimeout(120000);
 async function openA(page: Page) {
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator('[data-case-id="N024"]');
   await card.scrollIntoViewIfNeeded();
   await card.locator("img").evaluate((image: HTMLImageElement) => image.decode());
@@ -21,7 +21,7 @@ async function nextTwice(page: Page) {
   await page.locator(".detailHero img").evaluate((image: HTMLImageElement) => image.decode());
 }
 async function restored(page: Page, top: number) {
-  await page.waitForURL(/\/drinks$/);
+  await page.waitForURL(/\/legacy\/drinks$/);
   await expect.poll(() => page.locator('[data-case-id="N024"]').evaluate((element, expected) => Math.abs(element.getBoundingClientRect().top - expected), top)).toBeLessThan(3);
   await expect(page.locator(".coverTransition,.coverTransitionViewport,.coverTransitionCopy")).toHaveCount(0);
   await expect(page.locator('[data-case-id="N024"] .previewCover')).toBeVisible();
@@ -75,7 +75,7 @@ for (const width of [390, 430, 820, 1440]) {
 }
 
 test("repeated Close during entry or return performs one formal return", async ({ page }) => {
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator('[data-case-id="N024"]'); await card.scrollIntoViewIfNeeded();
   await card.locator("img").evaluate((image: HTMLImageElement) => image.decode());
   const top = await card.evaluate(element => element.getBoundingClientRect().top);
@@ -83,7 +83,7 @@ test("repeated Close during entry or return performs one formal return", async (
   await page.waitForFunction(() => document.querySelector('.coverTransition[data-direction="enter"]')?.getAnimations().length);
   await page.getByRole("button", { name: "返回案例列表" }).evaluate((button: HTMLButtonElement) => { button.click(); button.click(); button.click(); });
   await restored(page, top);
-  await expect(page).toHaveURL(/\/drinks$/);
+  await expect(page).toHaveURL(/\/legacy\/drinks$/);
 });
 
 test("Back during reverse morph cancels presentation without stale navigation", async ({ page }) => {
@@ -111,8 +111,8 @@ test("reduced motion and external direct detail keep their existing safe Close",
   const { top } = await openA(page); await nextTwice(page);
   await page.getByRole("button", { name: "返回案例列表" }).click(); await restored(page, top);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/work?id=N026");
-  await page.getByRole("button", { name: "返回案例列表" }).click(); await page.waitForURL(/\/$/);
+  await page.goto("/legacy/work?id=N026");
+  await page.getByRole("button", { name: "返回案例列表" }).click(); await page.waitForURL(/\/legacy$/);
   await expect(page.locator(".coverTransition,.coverTransitionViewport")).toHaveCount(0);
 });
 

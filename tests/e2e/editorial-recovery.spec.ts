@@ -10,7 +10,7 @@ for (const width of [390, 430, 820, 1440]) {
   test(`first entry survives Next x2, detail top, close and Forward at ${width}`, async ({ page }) => {
     await page.setViewportSize({width,height:900});
     await page.emulateMedia({reducedMotion:"reduce"});
-    await page.goto("/drinks");
+    await page.goto("/legacy/drinks");
     const card = page.locator('[data-case-id="N024"]');
     await card.scrollIntoViewIfNeeded();
     const top = await card.evaluate(e=>e.getBoundingClientRect().top);
@@ -24,16 +24,16 @@ for (const width of [390, 430, 820, 1440]) {
     await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
     expect(await page.evaluate(()=>sessionStorage.getItem("chim-case-list-entry"))).toBe(entry);
     await page.getByRole("button",{name:"返回案例列表"}).click();
-    await page.waitForURL(/\/drinks$/);
+    await page.waitForURL(/\/legacy\/drinks$/);
     await expect.poll(()=>card.evaluate((e,t)=>Math.abs(e.getBoundingClientRect().top-t),top)).toBeLessThan(3);
     await expect(page.locator(".categoryPill")).toContainText("饮品");
     await page.goForward(); await page.waitForURL(/id=N024/);
     await page.goForward(); await page.waitForURL(/id=N025/);
-    await page.getByRole("button",{name:"返回案例列表"}).click(); await page.waitForURL(/\/drinks$/);
+    await page.getByRole("button",{name:"返回案例列表"}).click(); await page.waitForURL(/\/legacy\/drinks$/);
     await expect.poll(()=>card.evaluate((e,t)=>Math.abs(e.getBoundingClientRect().top-t),top)).toBeLessThan(3);
     // A full document navigation must not reuse a previous visit's entry.
-    await page.goto("/work?id=N024");
-    await page.getByRole("button",{name:"返回案例列表"}).click(); await page.waitForURL(/\/$/);
+    await page.goto("/legacy/work?id=N024");
+    await page.getByRole("button",{name:"返回案例列表"}).click(); await page.waitForURL(/\/legacy$/);
   });
 }
 
@@ -44,7 +44,7 @@ test("real mixed media preserves sequence, chapter boundaries and Half pairs", a
   for(const width of [390,430,820,1440]) {
     await page.setViewportSize({width,height:900});
     for(const item of candidates.slice(0,3)) {
-      await page.goto(`/work?id=${item.id}`);
+      await page.goto(`/legacy/work?id=${item.id}`);
       const body = getCaseBodyMedia(item), paired = pairedHalfIds(body);
       const figures = page.locator(".mediaFlow figure"); await expect(figures).toHaveCount(body.length);
       expect(await figures.locator("img,video").evaluateAll(es=>es.map(e=>e.getAttribute("src")))).toEqual(body.map(m=>contentMediaUrl(m.src)));
@@ -70,7 +70,7 @@ test("real mixed media preserves sequence, chapter boundaries and Half pairs", a
 
 
 test("isolated video media remains playable without modifying official content", async ({page})=>{
-  await page.goto("/");
+  await page.goto("/legacy");
   const source = await page.evaluate(async()=>{
     const canvas=document.createElement("canvas");canvas.width=160;canvas.height=90;
     const ctx=canvas.getContext("2d")!;ctx.fillStyle="orange";ctx.fillRect(0,0,160,90);
@@ -84,7 +84,7 @@ test("isolated video media remains playable without modifying official content",
   const fixture=structuredClone(content), item=fixture.cases.find(c=>c.id==="N024")!;
   item.media.push({id:"isolated-video",type:"video",src:source,layout:"full",portfolioPdfSelected:false});
   await page.route("**/data/content.json*",r=>r.fulfill({json:fixture}));
-  await page.goto("/work?id=N024");
+  await page.goto("/legacy/work?id=N024");
   const video=page.locator(".mediaFlow video");await video.scrollIntoViewIfNeeded();
   await video.evaluate((v:HTMLVideoElement)=>{v.muted=true;return v.play();});
   await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
@@ -93,7 +93,7 @@ test("isolated video media remains playable without modifying official content",
 
 test("a new list entry replaces the old one, including photography and middle-list anchors", async ({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
-  for(const route of ["/", "/food", "/photo"]) {
+  for(const route of ["/legacy", "/legacy/food", "/legacy/photo"]) {
     await page.goto(route);
     const cards=page.locator(".casePreview");await cards.first().waitFor();
     const card=cards.nth(Math.floor(await cards.count()/2));
@@ -101,7 +101,7 @@ test("a new list entry replaces the old one, including photography and middle-li
     const id=await card.getAttribute("data-case-id");await card.locator(".previewCover img").click();
     await page.locator(".detailIntro").waitFor();
     const entry=await page.evaluate(()=>JSON.parse(sessionStorage.getItem("chim-case-list-entry")!));
-    expect(entry.source).toBe(route);expect(entry.caseId).toBe(id);
+    expect(entry.source).toBe(route.slice("/legacy".length) || "/");expect(entry.caseId).toBe(id);
     await page.getByRole("button",{name:"返回案例列表"}).click();
     await page.waitForURL(url=>url.pathname===route);
     await expect.poll(()=>card.evaluate((e,t)=>Math.abs(e.getBoundingClientRect().top-t),top)).toBeLessThan(3);

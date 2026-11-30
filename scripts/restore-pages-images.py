@@ -49,9 +49,10 @@ def store(directory, relative, data, size):
 def restore_tar(archive, directory):
     with tarfile.open(archive) as tar:
         members = {m.name.removeprefix("./"): m for m in tar if m.isfile()}
-        manifest = json.load(tar.extractfile(members[PREFIX + "manifest.json"]))
+        published_prefix = "assets/images/" if "assets/images/manifest.json" in members else PREFIX
+        manifest = json.load(tar.extractfile(members[published_prefix + "manifest.json"]))
         for path, size in expected_files(manifest).items():
-            store(directory, path, tar.extractfile(members[PREFIX + path]).read(), size)
+            store(directory, path, tar.extractfile(members[published_prefix + path]).read(), size)
     return manifest
 
 
@@ -76,10 +77,16 @@ def from_artifacts(directory, temp):
 
 
 def from_pages(directory):
+    published_prefix = "assets/images/"
+
     def fetch(path):
-        with urlopen(SITE + PREFIX + quote(path), timeout=60) as response:
+        with urlopen(SITE + published_prefix + quote(path), timeout=60) as response:
             return response.read()
-    manifest = json.loads(fetch("manifest.json"))
+    try:
+        manifest = json.loads(fetch("manifest.json"))
+    except OSError:
+        published_prefix = PREFIX
+        manifest = json.loads(fetch("manifest.json"))
     def download(entry):
         path, size = entry
         try:

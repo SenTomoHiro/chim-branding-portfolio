@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import images from "@/public/site-next/images/manifest.json";
-import { assetPath } from "@/lib/site-path";
+import { assetPath, canonicalUrl } from "@/lib/site-path";
 import { ContactSection, SiteFooter } from "../closing/closing";
 import { questions } from "../closing/copy";
 import { Craft } from "../craft/craft";
@@ -16,8 +16,9 @@ const pageDescription = `${description}${craftTitle}。${craftDescription}`;
 
 export const metadata: Metadata = {
   title: pageTitle,
+  alternates: { canonical: canonicalUrl("/about/") },
   description: pageDescription,
-  openGraph: { title: `CHIM 晴和｜${pageTitle}`, description: pageDescription, type: "website" },
+  openGraph: { title: `CHIM 晴和｜${pageTitle}`, description: pageDescription, url: canonicalUrl("/about/"), type: "website" },
 };
 
 export default function AboutPage() {

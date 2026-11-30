@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { assetPath } from "@/lib/site-path";
+import { assetPath, canonicalUrl } from "@/lib/site-path";
 import catalog from "@/data/corridor.json";
 import thumbnails from "@/public/site-next/works/thumbs.json";
 import images from "@/public/site-next/images/manifest.json";
@@ -9,7 +9,11 @@ import { works } from "../catalog";
 import { WorkIndex } from "./work-index";
 import "./works.css";
 
-export const metadata: Metadata = { title: "作品索引" };
+export const metadata: Metadata = {
+  title: "作品索引",
+  alternates: { canonical: canonicalUrl("/works/") },
+  openGraph: { title: "CHIM 晴和｜作品索引", url: canonicalUrl("/works/"), type: "website" },
+};
 
 export default function WorksPage() {
   const years = Object.fromEntries(catalog.years.flatMap(row => row.groups.flatMap(group => group.cases.map(item => [item.id, row.year]))));

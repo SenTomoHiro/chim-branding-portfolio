@@ -11,8 +11,8 @@ import { CaseTitle } from "./case-title";
 type CaseTarget = { id: string; brandName: string; projectName: string; business: Business; categories: CaseCategory[] };
 
 export function NextCaseLink({ current, next }: { current: CaseTarget; next: CaseTarget }) {
-  const currentPath = casePath(current.id);
-  const nextPath = casePath(next.id);
+  const currentPath = "/legacy" + casePath(current.id);
+  const nextPath = "/legacy" + casePath(next.id);
   useLayoutEffect(() => syncCaseListEntry(current.id, currentPath, current.business, current.categories), [current]);
   return <Link className="nextCase" href={nextPath} onNavigate={() => { cancelCoverTransition(); advanceCaseListEntry(next.id, nextPath, next.business, next.categories); }}><span>Next case</span><CaseTitle item={next} as="strong" /><p>{next.business === "photography" ? "Photography" : next.categories.map(c => c.toUpperCase()).join(" / ")}</p><span>→</span></Link>;
 }

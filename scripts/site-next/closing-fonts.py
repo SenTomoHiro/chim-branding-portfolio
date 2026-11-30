@@ -7,7 +7,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-target = Path(__file__).resolve().parents[2] / "app/site-next/closing"
+target = Path(__file__).resolve().parents[2] / "app/(portfolio)/closing"
 copy = (target / "copy.ts").read_text()
 layout = (target / "closing.tsx").read_text()
 titles = "".join(re.findall(r'\["([^"]+)", \[', copy) + re.findall(r"<h[23][^>]*>([^<]+)</h[23]>", layout))

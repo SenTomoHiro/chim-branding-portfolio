@@ -49,11 +49,11 @@ export function CategoryPill({ business, category }: CategoryPillProps) {
     setIsOpen(false);
 
     if (newCategory) {
-      router.push(`/${newCategory}`);
+      router.push(`/legacy/${newCategory}/`);
     } else if (newBusiness === "photography") {
-      router.push("/photo");
+      router.push("/legacy/photo/");
     } else {
-      router.push("/");
+      router.push("/legacy/");
     }
   };
 

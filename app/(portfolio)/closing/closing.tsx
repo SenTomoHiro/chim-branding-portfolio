@@ -31,7 +31,7 @@ export function SiteFooter() {
   return <footer className="ending-footer" id="colophon">
     <div className="colophon-columns">
       <div className="colophon-brand"><strong>CHIM 晴和</strong><span lang="en">Branding Works</span></div>
-      <nav aria-label="页脚导航"><h3>分栏导航</h3><a href={assetPath("/site-next/works/")}>作品</a><a href={assetPath("/site-next/about/")}>关于</a><a href="#contact">联系</a></nav>
+      <nav aria-label="页脚导航"><h3>分栏导航</h3><a href={assetPath("/works/")}>作品</a><a href={assetPath("/about/")}>关于</a><a href="#contact">联系</a></nav>
       <div id="site-info"><h3>本站信息</h3><p>思源宋体 / 思源黑体<br />Instrument Serif / Space Grotesk</p><p>图片　Sharp · AVIF / WebP</p><p>动效　GSAP / Lenis / Three.js</p></div>
       <address><h3>联系方式</h3><p>微信　{wechat}</p><p>城市　昆明</p><a href={"mailto:" + email}>{email}</a></address>
     </div>

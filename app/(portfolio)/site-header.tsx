@@ -6,7 +6,7 @@ import { assetPath } from "@/lib/site-path";
 import { craftTitle } from "./craft/copy";
 import { scrollToHomeAnchor } from "./home-anchor";
 
-const home = assetPath("/site-next/");
+const home = assetPath("/");
 const sections = [
   ["作品", "works"], ["服务", "services"], ["历年", "corridor"], ["关于", "about"], [craftTitle, "craft"], ["联系", "contact"],
 ];
@@ -74,8 +74,8 @@ export function SiteHeader() {
   }
 
   const link = (id: string) => {
-    if (id === "about") return assetPath("/site-next/about/");
-    if (id === "craft") return onAbout ? "#craft" : assetPath("/site-next/about/#craft");
+    if (id === "about") return assetPath("/about/");
+    if (id === "craft") return onAbout ? "#craft" : assetPath("/about/#craft");
     const local = onHome || (onAbout && (id === "contact" || id === "wechat"));
     return `${local ? "" : home}#${id}`;
   };

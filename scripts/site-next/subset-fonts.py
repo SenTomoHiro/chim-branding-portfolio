@@ -9,7 +9,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 root = Path(__file__).resolve().parents[2]
 target = root / "public/fonts/site-next"
-copy = (root / "app/site-next/content.ts").read_text()
+copy = (root / "app/(portfolio)/content.ts").read_text()
 title = "".join(re.findall(r'"([^"]+)"', re.search(r"title: \[([^\]]+)\]", copy)[1]))
 body = "".join(re.findall(r"[\u3000-\u9fff\uff00-\uffef]", copy.split("intro:", 1)[1]))
 latin = "".join(chr(n) for n in range(32, 127))

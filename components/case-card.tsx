@@ -26,7 +26,7 @@ export function CaseCard({ item, index, style }: { item: PortfolioCase; index: n
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [visible]);
-  const href = casePath(item.id);
+  const href = "/legacy" + casePath(item.id);
   return <article ref={ref} className={`caseCard ${visible ? "isVisible" : ""}`} data-case-id={item.id} style={{ ...style, "--reveal-delay": `${(index % 3) * 70}ms` } as CSSProperties}>
     <Link href={href} onNavigate={() => saveCaseListEntry(item.id, href, ref.current)} onPointerEnter={(event) => { if (event.pointerType !== "mouse") return; setSecondaryLoaded(true); setHovered(true); }} onPointerLeave={() => setHovered(false)}>
       <span className="caseNumber">{caseNumber}</span>

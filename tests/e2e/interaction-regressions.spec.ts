@@ -13,11 +13,11 @@ const first = byId("N024");
 const second = byId("N025");
 const third = byId("N026");
 test.setTimeout(180_000);
-const waitForCase = (page: Page, id: string) => page.waitForURL((url) => url.pathname === "/work" && url.searchParams.get("id") === id);
+const waitForCase = (page: Page, id: string) => page.waitForURL((url) => url.pathname === "/legacy/work" && url.searchParams.get("id") === id);
 
 async function titleMetrics(page: Page, item: PortfolioCase, viewport: { width: number; height: number }) {
   await page.setViewportSize(viewport);
-  await page.goto(casePath(item.id));
+  await page.goto("/legacy" + casePath(item.id));
   const metrics = await page.locator(".detailIntro h1").evaluate((element) => {
     const style = getComputedStyle(element);
     const fontSize = Number.parseFloat(style.fontSize);
@@ -60,7 +60,7 @@ test("detail titles keep readable line boxes at 390, 430 and desktop widths", as
 });
 
 async function openFromDrinks(page: Page, item: PortfolioCase) {
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator(`[data-case-id="${item.id}"]`);
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy({top:-Math.min(120, innerHeight / 6),behavior:"instant"}));
@@ -95,12 +95,12 @@ test("Next Case preserves the first entry for A to B and A to B to C", async ({ 
   await page.setViewportSize({ width: 1440, height: 900 });
   let anchorTop = await openFromDrinks(page, first);
   await followNext(page, second);
-  await closeToCase(page, "/drinks", first, anchorTop);
+  await closeToCase(page, "/legacy/drinks", first, anchorTop);
 
   anchorTop = await openFromDrinks(page, first);
   await followNext(page, second);
   await followNext(page, third);
-  await closeToCase(page, "/drinks", first, anchorTop);
+  await closeToCase(page, "/legacy/drinks", first, anchorTop);
   await expect(page.locator(`[data-case-id="${first.id}"]`)).toHaveCount(1);
 });
 
@@ -111,7 +111,7 @@ test("browser Back traverses Next Case history once and then restores the list",
   await page.goBack();
   await waitForCase(page, first.id);
   await page.goBack();
-  await page.waitForURL(/\/drinks$/);
+  await page.waitForURL(/\/legacy\/drinks$/);
   const card = page.locator(`[data-case-id="${first.id}"]`);
   await expect(card).toBeInViewport();
   expect(Math.abs(await card.evaluate((element) => element.getBoundingClientRect().top) - anchorTop)).toBeLessThanOrEqual(48);
@@ -124,7 +124,7 @@ async function mobilePage(browser: Browser) {
 
 test("mobile quick tap enters once, follows Next and closes to the first entry", async ({ browser }) => {
   const { context, page } = await mobilePage(browser);
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator(`[data-case-id="${first.id}"]`);
   await card.scrollIntoViewIfNeeded();
   const anchorTop = await card.evaluate((element) => element.getBoundingClientRect().top);
@@ -132,14 +132,14 @@ test("mobile quick tap enters once, follows Next and closes to the first entry",
   await waitForCase(page, first.id);
   await expect(page.locator(`[data-case-id="${first.id}"]`)).toHaveCount(0);
   await followNext(page, second);
-  await closeToCase(page, "/drinks", first, anchorTop);
+  await closeToCase(page, "/legacy/drinks", first, anchorTop);
   await context.close();
 });
 
 test("mobile longer tap enters while a drag gesture stays on the list", async ({ browser }) => {
   const { context, page } = await mobilePage(browser);
   const session = await context.newCDPSession(page);
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const link = page.locator(`[data-case-id="${first.id}"] a`);
   await link.scrollIntoViewIfNeeded();
   let box = (await link.boundingBox())!;
@@ -149,20 +149,20 @@ test("mobile longer tap enters while a drag gesture stays on the list", async ({
   await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await waitForCase(page, first.id);
 
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   await link.scrollIntoViewIfNeeded();
   box = (await link.boundingBox())!; x = box.x + box.width / 2; y = box.y + Math.min(box.height / 2, 220);
   await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
   await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - 130 }] });
   await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await page.waitForTimeout(500);
-  await expect(page).toHaveURL(/\/drinks$/);
+  await expect(page).toHaveURL(/\/legacy\/drinks$/);
   await context.close();
 });
 
 test("desktop feed cover and title remain clickable", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator(`[data-case-id="${first.id}"]`);
   await card.scrollIntoViewIfNeeded();
   await card.hover();

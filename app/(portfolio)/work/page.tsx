@@ -1,9 +1,13 @@
-import { assetPath } from "@/lib/site-path";
+import { assetPath, canonicalUrl } from "@/lib/site-path";
 import { works } from "../catalog";
 import { workPath } from "./paths";
 import { WorkUnavailable } from "./unavailable";
 
-export const metadata = { title: "案例详情" };
+export const metadata = {
+  title: "案例详情",
+  alternates: { canonical: canonicalUrl("/works/") },
+  robots: { index: false },
+};
 
 export default function WorkEntry() {
   // A static host serves the same HTML for every query string. Only public IDs
@@ -11,10 +15,17 @@ export default function WorkEntry() {
   const destinations = works.filter(item => item.published === true)
     .map(({ id }) => [id.toLowerCase(), assetPath(workPath(id))]);
   const lookup = JSON.stringify(destinations).replaceAll("<", "\\u003c");
+  const oldEntry = JSON.stringify(assetPath("/site-next/work/"));
   return <>
     <script dangerouslySetInnerHTML={{ __html: `
       (() => {
-        const id = new URLSearchParams(location.search).get("id");
+        let id = new URLSearchParams(location.search).get("id");
+        if (!id && document.referrer) {
+          const source = new URL(document.referrer);
+          if (source.origin === location.origin && source.pathname === ${oldEntry}) {
+            id = source.searchParams.get("id");
+          }
+        }
         const destination = id && new Map(${lookup}).get(id.toLowerCase());
         if (destination) location.replace(destination);
       })();

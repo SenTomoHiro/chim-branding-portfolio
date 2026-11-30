@@ -12,7 +12,7 @@ test("new and existing cases share automatic two-digit Chapter numbering", async
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
     await page.setViewportSize(viewport);
     for (const item of cases) {
-      await page.goto(casePath(item.id), { waitUntil: "networkidle" });
+      await page.goto("/legacy" + casePath(item.id), { waitUntil: "networkidle" });
       await expect(page.locator(".mediaSectionHeading p")).toHaveText(
         Array.from({ length: item.chapters }, (_, index) => `CHAPTER ${String(index + 1).padStart(2, "0")}`),
       );

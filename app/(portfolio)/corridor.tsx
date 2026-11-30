@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { workPath } from "./work/paths";
 import { assetPath } from "@/lib/site-path";
 
 export type Plate = {
@@ -24,7 +25,7 @@ function Print({ plate, main, size, fallback }: { plate: Plate; main: boolean; s
 const GalleryBay = memo(function GalleryBay({ bay, mounted, lazy }: { bay: Bay; mounted: boolean; lazy: boolean }) {
   return <article className={"bay bay--" + bay.layout} data-year={bay.year}
     data-members={bay.memberIds.join(" ")} data-width={bay.hero.width} data-id={bay.id} style={{ "--limit": bay.hero.width / 2 + "px" } as CSSProperties}>
-    <a className="bay__link" href={assetPath("/site-next/work/?id=" + encodeURIComponent(bay.id))}>
+    <a className="bay__link" href={assetPath(workPath(bay.id))}>
       <div className="bay__inner">
         <div className={"bay__art" + (bay.layout === "cluster" && bay.thumbs.length > 3 ? " bay__art--many" : "")}>
           {[bay.hero, ...bay.thumbs].map((plate, k) => {

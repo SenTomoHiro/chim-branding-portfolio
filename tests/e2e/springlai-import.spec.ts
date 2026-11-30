@@ -44,7 +44,7 @@ test("Springlai detail pages load all media without request, console, or layout 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const item of springlai) {
-      const response = await page.goto(casePath(item.id), { waitUntil: "networkidle" });
+      const response = await page.goto("/legacy" + casePath(item.id), { waitUntil: "networkidle" });
       expect(response?.status(), caseFullTitle(item)).toBe(200);
       await expect(page.getByRole("heading", { name: caseFullTitle(item), exact: true })).toBeVisible();
       await expect(page.locator(".mediaFlow figure")).toHaveCount(getCaseBodyMedia(item).length);
@@ -80,7 +80,7 @@ test("Brand Evolution and peach chapters follow the current editorial sequence",
   for (const item of [brand, peach]) {
     const sections = getCaseBodyMedia({ ...item, media: renumberChapters(item.media) }).flatMap((asset) => asset.section ? [asset.section] : []);
     expect(sections.length).toBeGreaterThan(0);
-    await page.goto(casePath(item.id));
+    await page.goto("/legacy" + casePath(item.id));
     await expect(page.locator(".mediaSectionHeading h2")).toHaveText(sections.map((section) => section.title));
     await expect(page.locator(".mediaSectionHeading p")).toHaveText(sections.map((section) => section.eyebrow));
   }

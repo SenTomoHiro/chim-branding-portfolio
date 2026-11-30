@@ -22,7 +22,7 @@ test("all six completed cases render their selected media and Chapters on deskto
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const item of additions) {
-      expect((await page.goto(casePath(item.id), { waitUntil: "networkidle" }))?.status(), caseFullTitle(item)).toBe(200);
+      expect((await page.goto("/legacy" + casePath(item.id), { waitUntil: "networkidle" }))?.status(), caseFullTitle(item)).toBe(200);
       await expect(page.getByRole("heading", { name: caseFullTitle(item), exact: true })).toBeVisible();
       await expect(page.locator(".mediaFlow figure")).toHaveCount(item.media.length - 2);
       await expect(page.locator(".mediaSectionHeading h2")).toHaveText(item.media.filter((asset) => asset.section).map((asset) => asset.section!.title));
@@ -36,7 +36,7 @@ test("all six completed cases render their selected media and Chapters on deskto
 
 async function expectReturn(page: Page, viewport: { width: number; height: number }, caseId: string) {
   await page.setViewportSize(viewport);
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card = page.locator(`[data-case-id="${caseId}"]`);
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy({top:-Math.min(120, innerHeight / 6),behavior:"instant"}));
@@ -45,7 +45,7 @@ async function expectReturn(page: Page, viewport: { width: number; height: numbe
   await expect(page.getByRole("button", { name: "返回案例列表" })).toHaveCSS("opacity", "1");
   await page.locator(".mediaFlow figure").last().scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "返回案例列表" }).click();
-  await expect(page).toHaveURL(/\/drinks$/);
+  await expect(page).toHaveURL(/\/legacy\/drinks$/);
   await expect(page.locator(".categoryPill")).toContainText("饮品");
   await expect(card).toBeInViewport();
   const after = await card.evaluate((element) => element.getBoundingClientRect().top);

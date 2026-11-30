@@ -6,7 +6,7 @@ import path from "node:path";
 const root=path.resolve("out");
 const base=(process.env.NEXT_PUBLIC_BASE_PATH || "/chim-branding-portfolio").replace(/\/$/,"");
 const port=Number(process.env.PORT || 3300);
-const types={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".woff2":"font/woff2",".xml":"application/xml",".txt":"text/plain"};
+const types={".js":"text/javascript",".css":"text/css",".html":"text/html; charset=utf-8",".json":"application/json",".svg":"image/svg+xml",".woff2":"font/woff2",".xml":"application/xml",".txt":"text/plain",".avif":"image/avif",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".mp4":"video/mp4",".webm":"video/webm"};
 createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,"http://localhost");

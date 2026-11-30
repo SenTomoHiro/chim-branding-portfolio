@@ -40,7 +40,7 @@ test.beforeEach(async ({ page }) => {
 
 test("print route loads the bundled CJK font and renders N013 source text", async ({ page }) => {
   const item = content.cases.find((entry) => entry.id === "N013")!;
-  await page.goto("/print/case/?id=N013", { waitUntil: "networkidle" });
+  await page.goto("/legacy/print/case/?id=N013", { waitUntil: "networkidle" });
   await expect(page.locator("[data-pdf-ready='true']")).toBeVisible();
   expect(await page.evaluate(async () => {
     await document.fonts.ready;
@@ -58,7 +58,7 @@ test("print route loads the bundled CJK font and renders N013 source text", asyn
 test("single-case PDF keeps the hero clean and moves case copy into a separate section", async ({ page }) => {
   for (const id of caseIds) {
     const item = content.cases.find((entry) => entry.id === id)!;
-    await page.goto(`/print/case/?id=${id}`);
+    await page.goto(`/legacy/print/case/?id=${id}`);
 
     const hero = page.locator(".pdfLongHero");
     const heroImage = hero.locator(":scope > .pdfPicture");
@@ -96,7 +96,7 @@ test("single-case PDF keeps the hero clean and moves case copy into a separate s
 async function verifyWaterfallGeometry(page: import("@playwright/test").Page, id: string) {
   const item = content.cases.find((entry) => entry.id === id)!;
   const expectedGroups = groupBodyAssets(getCaseBodyMedia(item)).map((group) => group.assets.filter((asset) => asset.type === "image").map((asset) => asset.id));
-  await page.goto(`/print/case/?id=${id}`, { waitUntil: "networkidle" });
+  await page.goto(`/legacy/print/case/?id=${id}`, { waitUntil: "networkidle" });
   await expect(page.locator("[data-pdf-ready='true']")).toBeVisible();
   expect(await page.locator(".pdfLongChapter").evaluateAll(groups => groups.map(group => [...group.querySelectorAll<HTMLElement>("figure[data-media-id]")].map(e => e.dataset.mediaId)))).toEqual(expectedGroups);
   await expect.poll(() => page.locator(".pdfLongWaterfall img").evaluateAll((images: HTMLImageElement[]) => images.every((image) => image.complete && image.naturalWidth > 0))).toBe(true);
@@ -157,7 +157,7 @@ test("height guards preserve N025 and N027 chapter order, ratios, and non-overla
 });
 
 test("portfolio PDF preserves selection and bounds in adaptive compositions", async ({ page }) => {
-  await page.goto("/print/portfolio/?kind=design-food", { waitUntil: "domcontentloaded" });
+  await page.goto("/legacy/print/portfolio/?kind=design-food", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-pdf-ready='true']")).toBeVisible();
   const waterfalls = page.locator(".pdfPortfolioLongBody [data-pdf-waterfall='true']");
   await expect(waterfalls.first()).toBeVisible();
@@ -180,7 +180,7 @@ test("portfolio PDF preserves selection and bounds in adaptive compositions", as
 
 test("L019 closes its short tail while retaining all three source images in order", async ({ page }) => {
   const item = content.cases.find(entry => entry.id === "L019")!;
-  await page.goto("/print/case/?id=L019");
+  await page.goto("/legacy/print/case/?id=L019");
   await expect(page.locator("[data-pdf-ready='true']")).toBeVisible();
   const composition = page.locator(".pdfLongChapter [data-pdf-composition]");
   expect(await composition.evaluateAll(blocks => blocks.map(block => block.getAttribute("data-pdf-composition")))).toEqual(["full", "pair"]);
@@ -190,7 +190,7 @@ test("L019 closes its short tail while retaining all three source images in orde
 });
 
 test("complete Design Portfolio preserves every official selection and all composition bounds", async ({ page }) => {
-  await page.goto("/print/portfolio/?kind=design");
+  await page.goto("/legacy/print/portfolio/?kind=design");
   await expect(page.locator("[data-pdf-ready='true']")).toBeVisible();
   const expected = getPortfolioPdfCases(content, "branding").map(item => ({ id: item.id, sources: resolvePortfolioPdfImages(item).map(image => image.src) }));
   const actual = await page.locator("[data-portfolio-case-page]").evaluateAll(cases => cases.map(element => ({

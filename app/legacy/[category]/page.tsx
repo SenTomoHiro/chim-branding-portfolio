@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/site-path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RuntimeCaseIndex } from "@/components/runtime-case-index";
@@ -19,7 +20,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const category = getCategory((await params).category);
-  return category ? { title: pageContent[category].subtitle, description: pageContent[category].description } : {};
+  if (!category) return {};
+  const canonical = canonicalUrl(`/legacy/${category}/`);
+  return { title: pageContent[category].subtitle, description: pageContent[category].description,
+    alternates: { canonical }, openGraph: { url: canonical } };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

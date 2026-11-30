@@ -8,7 +8,7 @@ import { cacheFirstScreen } from "./offline";
 import { heroWords } from "./title-motion";
 
 type Variant = { width: number; avif: string; webp: string };
-const destinations = ["/site-next/works/", "/food/", "/drinks/", "/photo/"];
+const destinations = ["/works/", "/legacy/food/", "/legacy/drinks/", "/legacy/photo/"];
 
 export function Hero({ variants, children }: { variants: Variant[]; children: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);

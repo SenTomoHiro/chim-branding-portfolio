@@ -153,7 +153,7 @@ async function render(route, filename) {
     const markerIndex = requestUrl.pathname.indexOf(marker);
     if (markerIndex < 0 || !/\.(?:jpe?g|png|webp|avif|tiff?)$/i.test(requestUrl.pathname)) return browserRoute.continue();
     let source = decodeURIComponent(requestUrl.pathname.slice(markerIndex));
-    if (requestUrl.pathname.includes("/site-next/images/media/")) source = source.slice(0, source.lastIndexOf("/"));
+    if (/\/(?:assets|site-next)\/images\/media\//.test(requestUrl.pathname)) source = source.slice(0, source.lastIndexOf("/"));
     const relative = "public" + source;
     const filename = path.resolve(process.cwd(), relative);
     const publicRoot = path.resolve(process.cwd(), "public");
@@ -171,7 +171,7 @@ async function render(route, filename) {
   const browserErrors = [];
   page.on("pageerror", (error) => browserErrors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") browserErrors.push(message.text()); });
-  const response = await page.goto(`${origin}${route}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+  const response = await page.goto(`${origin}/legacy${route}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
   if (!response?.ok()) throw new Error(`PDF 页面加载失败 ${route}：HTTP ${response?.status() || "unknown"}`);
   await page.emulateMedia({ media: "print" });
   try {

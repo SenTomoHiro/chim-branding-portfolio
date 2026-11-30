@@ -4,7 +4,7 @@ export function cacheFirstScreen(root: HTMLElement) {
   if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
   const controller = new AbortController();
   async function warm() {
-    const scope = assetPath("/site-next");
+    const scope = assetPath("/");
     const registration = await navigator.serviceWorker.register(assetPath("/site-next-offline.js"), { scope });
     await document.fonts.ready;
     if (controller.signal.aborted) return;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { assetPath } from "@/lib/site-path";
+import { assetPath, canonicalUrl } from "@/lib/site-path";
 import images from "@/public/site-next/images/manifest.json";
 import { ContactEnding } from "./closing/closing";
 import { craftTitle } from "./craft/copy";
@@ -10,7 +10,11 @@ import { SiteTimeline } from "./site-timeline";
 import { Numbers, Services } from "./home-sections";
 
 
-export const metadata: Metadata = { title: "品牌设计作品选集" };
+export const metadata: Metadata = {
+  title: "品牌设计作品选集",
+  alternates: { canonical: canonicalUrl("/") },
+  openGraph: { title: "CHIM 晴和｜品牌设计作品选集", url: canonicalUrl("/"), type: "website" },
+};
 
 export default function SiteNextPage() {
   const photo = images["media/zhenxin-tea/body-06.jpg"];
@@ -26,7 +30,7 @@ export default function SiteNextPage() {
           <div>
             <h2 id="craft-entry-title">{craftTitle}</h2>
             <p>从门店海报、外带包装到线上店铺，同一套设计用在不同地方。</p>
-            <a href={assetPath("/site-next/about/#craft")}>看整套设计如何落地 <span aria-hidden="true">→</span></a>
+            <a href={assetPath("/about/#craft")}>看整套设计如何落地 <span aria-hidden="true">→</span></a>
           </div>
         </section>
         <ContactEnding />

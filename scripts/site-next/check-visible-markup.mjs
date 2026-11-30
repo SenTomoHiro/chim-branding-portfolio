@@ -8,13 +8,15 @@ const markup = /<picture|<source|<img|srcset=|fetchPriority|decoding=/gi;
 
 async function checkVisibleMarkup(baseURL) {
   const exportDirectory = path.resolve("out");
-  const pages = (await readdir(path.join(exportDirectory, "site-next"), { recursive: true, withFileTypes: true }))
+  const pages = (await readdir(exportDirectory, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile() && entry.name.endsWith(".html"))
     .map(entry => path.relative(exportDirectory, path.join(entry.parentPath, entry.name)))
     .map(file => file.split(path.sep).map(encodeURIComponent).join("/").replace(/(^|\/)index\.html$/, "$1"))
+    .filter(route => !["404.html", "404/", "_not-found/"].includes(route))
     .sort();
-  if (!pages.includes("site-next/") || !pages.some(page => /^site-next\/work\/.+\/$/.test(page))) {
-    throw new Error("Pages export is missing the site-next homepage or case detail pages.");
+  if (!["", "legacy/", "admin/", "site-next/"].every(route => pages.includes(route))
+    || !pages.some(route => /^work\/.+\/$/.test(route))) {
+    throw new Error("Pages export is missing a site, the admin, compatibility pages, or case details.");
   }
 
   const browser = await chromium.launch({ channel: "chrome" });
@@ -22,8 +24,15 @@ async function checkVisibleMarkup(baseURL) {
   try {
     for (const javaScriptEnabled of [true, false]) {
       const label = javaScriptEnabled ? "JS on" : "JS off";
-      const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 1440, height: 900 } });
+      const context = await browser.newContext({ javaScriptEnabled, serviceWorkers: "block", viewport: { width: 1440, height: 900 } });
       const page = await context.newPage();
+      // Hold compatibility documents in place long enough to read their own text.
+      await page.route(url => url.pathname.startsWith(new URL("site-next/", baseURL).pathname), async route => {
+        if (!route.request().isNavigationRequest()) return route.continue();
+        const response = await route.fetch();
+        const body = (await response.text()).replace(/<meta\s+http-equiv="refresh"[^>]*>/gi, "");
+        await route.fulfill({ response, body });
+      });
       let count = 0;
       let affected = 0;
       for (const route of pages) {
@@ -50,7 +59,7 @@ async function checkVisibleMarkup(baseURL) {
         count += pageCount;
         if (pageCount) affected++;
       }
-      console.log(`${label}: ${count} hits on ${affected}/${pages.length} pages`);
+      console.log(`${label}: ${count} hits on ${affected}/${pages.length} public and admin pages`);
       total += count;
       await context.close();
     }

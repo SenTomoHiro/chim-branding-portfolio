@@ -26,7 +26,7 @@ function CasePreview({ item, index }: { item: PortfolioCase; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const cover = getCaseCover(item)!;
   const caseNumber = String(index + 1).padStart(2, "0");
-  const href = casePath(item.id);
+  const href = "/legacy" + casePath(item.id);
 
   // 判断图片比例
   const width = cover.width || cover.provenance?.width || 1400;

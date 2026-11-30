@@ -24,6 +24,8 @@ export function normalizePortfolioPath(pathname: string) {
   const [rawPath, rawQuery = ""] = pathname.split("?", 2);
   let value = rawPath.split("#", 1)[0] || "/";
   if (basePath && (value === basePath || value.startsWith(`${basePath}/`))) value = value.slice(basePath.length) || "/";
+  // Stored history entries keep their logical legacy path across deployments.
+  if (value === "/legacy" || value.startsWith("/legacy/")) value = value.slice("/legacy".length) || "/";
   if (value.length > 1) value = value.replace(/\/+$/, "");
   if (value === "/work" && rawQuery) {
     const id = new URLSearchParams(rawQuery).get("id");

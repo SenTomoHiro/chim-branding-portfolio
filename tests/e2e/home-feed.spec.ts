@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Home Feed', () => {
   test('should display editorial feed layout', async ({ page }, testInfo) => {
-    await page.goto('/');
+    await page.goto('/legacy');
 
     // 等待内容加载
     await page.waitForSelector('.homeFeed', { timeout: 10000 });
@@ -28,14 +28,14 @@ test.describe('Home Feed', () => {
   });
 
   test('should show brand mark', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/legacy');
     const brandMark = await page.locator('.brandMark');
     await expect(brandMark).toBeVisible();
     await expect(brandMark).toHaveText(/CHIM/);
   });
 
   test('should show category pill', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/legacy');
     const pill = await page.locator('.categoryPill');
     await expect(pill).toBeVisible();
   });

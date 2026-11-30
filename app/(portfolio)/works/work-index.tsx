@@ -6,6 +6,7 @@ import type { CaseMedia } from "@/lib/types";
 import { businessLabel, categoryLabel } from "@/lib/taxonomy";
 import type { CaseCategory, PortfolioCase } from "@/lib/types";
 import { startSiteScroll } from "../scroll";
+import { workPath } from "../work/paths";
 import { useLens } from "./use-lens";
 
 export type WorkSummary = Pick<PortfolioCase, "id" | "brandName" | "projectName" | "categories" | "business"> & {fallback?: string; cover?: Pick<CaseMedia, "src" | "width" | "height">};
@@ -33,7 +34,7 @@ function WorkCard({ item, thumbnail, year }: { item: WorkSummary; thumbnail?: Th
   const category = (c: CaseCategory) => c === "drinks" ? "茶饮" : categoryLabel(c);
   const sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 89vw";
   return <article className={small ? "work-card work-card--small" : "work-card"} data-id={item.id}>
-    <a href={assetPath("/site-next/work/?id=" + encodeURIComponent(item.id))}>
+    <a href={assetPath(workPath(item.id))}>
       <div className="work-photo" style={{ maxWidth: width ? width / 2 / (small ? 1 : 1.03) : 1,
         aspectRatio: thumb?.portrait ? thumb.width + " / " + thumb.height : thumb ? "3 / 2" : height && width ? width + " / " + height : "auto" }}>
         <picture>
@@ -81,7 +82,7 @@ export function WorkIndex({thumbnails, years, ordered}: {ordered: WorkSummary[];
   }, [hasMore,filter,limit]);
   return <main className="site-next works" lang="zh-CN">
     <header className="works-head">
-      <a className="works-back" href={assetPath("/site-next/")}>← 作品选集</a>
+      <a className="works-back" href={assetPath("/")}>← 作品选集</a>
       <h1>作品索引</h1><p>按品类浏览品牌设计与商业摄影。</p>
       <div className="works-toolbar"><nav aria-label="按品类筛选">{filters.map(([key,name]) =>
         <button type="button" key={key} aria-pressed={filter===key} onClick={() => {setFilter(key);setLimit(batch);}}>{name}</button>)}</nav>

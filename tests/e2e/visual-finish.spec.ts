@@ -5,7 +5,7 @@ test.setTimeout(120000);
 test("cover transition keeps editorial text styles after cloning outside the feed", async ({ page }) => {
   for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/legacy");
     await page.locator(".previewCover img").first().evaluate((image: HTMLImageElement) => image.decode());
     const metrics = await page.locator(".previewInfo").first().evaluate((original) => {
       const rect = original.getBoundingClientRect();
@@ -32,7 +32,7 @@ test("cover transition keeps editorial text styles after cloning outside the fee
 for (const width of [390, 430, 820, 1440]) {
   test(`floating slots and compact category menu at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height:900 });
-    await page.goto("/drinks");
+    await page.goto("/legacy/drinks");
     const pill = page.getByRole("button", { name:"选择分类" });
     const topButton = page.getByRole("button", { name:"返回顶部", includeHidden:true });
     await expect(pill).toBeVisible();
@@ -75,7 +75,7 @@ for (const width of [390, 430, 820, 1440]) {
     await page.setViewportSize({ width, height:900 });
     await pill.click();
     await menu.getByRole("button", { name:"全部作品", exact:true }).click();
-    await page.waitForURL(/\/photo$/);
+    await page.waitForURL(/\/legacy\/photo$/);
     await expect(pill).toContainText("商业摄影");
     await page.locator(".previewCover img").first().click();
     await page.locator(".detailIntro").waitFor(); await pill.click();
@@ -83,13 +83,13 @@ for (const width of [390, 430, 820, 1440]) {
     for (const control of [pill,topButton,close]) {
       expect(await control.evaluate(e => { const box=e.getBoundingClientRect(); return e.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)); })).toBe(true);
     }
-    await close.click(); await page.waitForURL(/\/photo$/);
+    await close.click(); await page.waitForURL(/\/legacy\/photo$/);
     await expect(menu).toHaveCount(0);
   });
 
   test(`cover morph uses real source geometry, single history entry and quick close at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height:900 });
-    await page.goto("/drinks");
+    await page.goto("/legacy/drinks");
     const card = page.locator('[data-case-id="N024"]');
     await card.scrollIntoViewIfNeeded();
     await card.locator("img").evaluate((image:HTMLImageElement) => image.decode());
@@ -118,7 +118,7 @@ for (const width of [390, 430, 820, 1440]) {
     await expect(page.locator(".detailHero img")).toHaveCount(1);
     await expect(page.locator(".previewCover")).toHaveCount(0);
     await page.getByRole("button", { name:"返回案例列表" }).click();
-    await page.waitForURL(/\/drinks$/);
+    await page.waitForURL(/\/legacy\/drinks$/);
     await expect.poll(() => card.evaluate((e,t) => Math.abs(e.getBoundingClientRect().top-t), anchor)).toBeLessThan(3);
     await expect(page.locator(".coverTransition")).toHaveCount(0);
   });
@@ -128,12 +128,12 @@ test("reduced motion and unsupported browsers use the same normal entry and clos
   for (const fallback of ["reduce", "unsupported"]) {
     await page.emulateMedia({ reducedMotion:fallback === "reduce" ? "reduce" : "no-preference" });
     if (fallback === "unsupported") await page.addInitScript(() => { Object.defineProperty(HTMLElement.prototype, "animate", { value:undefined }); });
-    await page.goto("/food");
+    await page.goto("/legacy/food");
     const card = page.locator(".casePreview").nth(2); await card.scrollIntoViewIfNeeded();
     const anchor = await card.evaluate(e => e.getBoundingClientRect().top);
     await card.locator("img").click(); await page.locator(".detailIntro").waitFor();
     await expect(page.locator(".detailHero img")).toHaveCount(1);
-    await page.getByRole("button", { name:"返回案例列表" }).click(); await page.waitForURL(/\/food$/);
+    await page.getByRole("button", { name:"返回案例列表" }).click(); await page.waitForURL(/\/legacy\/food$/);
     await expect.poll(() => card.evaluate((e,t) => Math.abs(e.getBoundingClientRect().top-t),anchor)).toBeLessThan(3);
   }
 });
@@ -144,15 +144,15 @@ test("Back during a pending cover entry removes the overlay and cannot push late
     if (++reads === 2) await new Promise(resolve => setTimeout(resolve,750));
     await route.continue();
   });
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card=page.locator('[data-case-id="N024"]'); await card.scrollIntoViewIfNeeded();
   await card.locator("img").evaluate((i:HTMLImageElement) => i.decode());
   const anchor=await card.evaluate(e => e.getBoundingClientRect().top);
   await card.locator("img").click(); await page.waitForURL(/id=N024/);
-  await page.goBack(); await page.waitForURL(/\/drinks$/);
+  await page.goBack(); await page.waitForURL(/\/legacy\/drinks$/);
   await expect(page.locator(".coverTransition")).toHaveCount(0);
   await page.waitForTimeout(900);
-  await expect(page).toHaveURL(/\/drinks$/);
+  await expect(page).toHaveURL(/\/legacy\/drinks$/);
   await expect.poll(() => card.evaluate((e,t) => Math.abs(e.getBoundingClientRect().top-t),anchor)).toBeLessThan(3);
   expect(await page.evaluate(() => sessionStorage.getItem("chim-case-detail-pending"))).toBeNull();
 });
@@ -163,12 +163,12 @@ test("slow runtime content skips only the effect and preserves the entry contrac
     if (++reads === 2) await new Promise(resolve => setTimeout(resolve,2200));
     await route.continue();
   });
-  await page.goto("/drinks");
+  await page.goto("/legacy/drinks");
   const card=page.locator('[data-case-id="N024"]'); await card.scrollIntoViewIfNeeded();
   await card.locator("img").evaluate((i:HTMLImageElement) => i.decode());
   const anchor=await card.evaluate(e => e.getBoundingClientRect().top), length=await page.evaluate(() => history.length);
   await card.locator("img").click(); await page.locator(".detailIntro").waitFor();
   expect(await page.evaluate(() => history.length)).toBe(length+1);
-  await page.getByRole("button",{ name:"返回案例列表" }).click(); await page.waitForURL(/\/drinks$/);
+  await page.getByRole("button",{ name:"返回案例列表" }).click(); await page.waitForURL(/\/legacy\/drinks$/);
   await expect.poll(() => card.evaluate((e,t) => Math.abs(e.getBoundingClientRect().top-t),anchor)).toBeLessThan(3);
 });
