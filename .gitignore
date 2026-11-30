@@ -6,6 +6,9 @@ coverage/
 test-results/
 playwright-report/
 output/
+/.audit-shots/
+/需要整理的设计案例/
+/public/media/springlai/inner-mongolia/03.jpg
 *.pdf
 .env*
 !.env.example
