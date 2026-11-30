@@ -7,7 +7,18 @@
     "drawingDieline": "site-next/sources/craft/n004-dieline.jpg",
     "photo": "site-next/sources/craft/n004-photo.jpg",
     "fold": { "axis": "x", "lines": [0.3883, 0.5125, 0.8592] },
-    "href": "/site-next/work/N004/"
+    "href": "/site-next/work/N004/",
+    "familyLayout": "wide",
+    "collage": {"tapeOrder": 1, "dimension": "032"},
+    "items": [
+      {"role": "primary", "kind": "box", "label": "手提礼盒", "mobile": true, "order": 0, "source": "photo", "drawing": "site-next/sources/craft/n004-drawing.jpg", "photo": "site-next/sources/craft/n004-photo.jpg", "fold": "scene", "collage": {"x": 50, "y": 35, "w": 36, "rot": 0, "z": 9, "mobileX": 49, "mobileY": 24, "mobileW": 85, "mobileRot": 0, "photo": "site-next/sources/craft/n004-collage-box.webp"}},
+      {"role": "feature", "kind": "bag", "label": "手提纸袋", "mobile": true, "order": 1, "cardStyle": "inset", "cutouts": ["site-next/sources/craft/n004-family-bag-cutout.webp", "site-next/sources/craft/n004-family-bag-alt-cutout.webp"], "source": "mockup", "photo": "site-next/sources/craft/n004-family-bag.webp", "variants": [{"photo": "site-next/sources/craft/n004-family-bag-alt.webp"}], "fold": {"axis": "x", "lines": [0.5]}, "time": [0.04, 0.2], "collage": {"x": 16.5, "y": 35, "w": 28.8, "rot": -4, "z": 1, "mobileX": 27, "mobileY": 75, "mobileW": 44, "mobileRot": -4}},
+      {"role": "aux", "kind": "sleeve", "label": "外卖餐盒腰封", "mobile": true, "order": 2, "cardStyle": "inset", "source": "mockup", "photo": "site-next/sources/craft/n004-family-meal.webp", "drawing": "site-next/sources/craft/n004-family-meal-art.webp", "time": [0.14, 0.3], "collage": {"x": 72.5, "y": 73, "w": 28.8, "rot": 3, "z": 5, "mobileX": 72, "mobileY": 81, "mobileW": 47, "mobileRot": 3, "role": "feature"}},
+      {"role": "aux", "kind": "cup", "label": "纸杯", "mobile": true, "order": 3, "cardStyle": "bleed", "source": "mockup", "photo": "site-next/sources/craft/n004-family-cup.webp", "drawing": "site-next/sources/craft/n004-family-cup-art.webp", "time": [0.24, 0.4], "collage": {"x": 84, "y": 33, "w": 16.2, "rot": 6, "z": 2, "mobileX": 81, "mobileY": 53, "mobileW": 25, "mobileRot": 5, "photo": "site-next/sources/craft/n004-collage-cup.webp"}},
+      {"role": "aux", "kind": "poster", "label": "挂装菜品海报", "mobile": true, "order": 4, "cardStyle": "bleed", "source": "mockup", "photo": "site-next/sources/craft/n004-family-poster.webp", "time": [0.34, 0.5], "collage": {"x": 20, "y": 73, "w": 22.32, "rot": 5, "z": 3, "photo": "site-next/sources/craft/n004-collage-posters.webp"}},
+      {"role": "aux", "kind": "card", "label": "筷套", "mobile": false, "order": 5, "cardStyle": "inset", "source": "mockup", "photo": "site-next/sources/craft/n004-family-chopsticks.webp", "time": [0.44, 0.6], "collage": {"x": 57.5, "y": 81, "w": 15.12, "rot": -7, "z": 4}},
+      {"role": "aux", "kind": "card", "label": "纸巾", "mobile": false, "order": 6, "cardStyle": "inset", "source": "mockup", "photo": "site-next/sources/craft/n004-family-napkin.webp", "time": [0.54, 0.7], "collage": {"x": 35.3, "y": 79, "w": 19.08, "rot": -5, "z": 6}}
+    ]
   },
   {
     "caseId": "L012",
@@ -16,7 +27,96 @@
     "drawing": "site-next/sources/craft/l012-drawing.jpg",
     "photo": "site-next/sources/craft/l012-photo.jpg",
     "fold": { "axis": "x", "lines": [0.4936] },
-    "href": "/site-next/work/L012/"
+    "href": "/site-next/work/L012/",
+    "familyLayout": "portrait",
+    "items": [
+      {
+        "role": "primary",
+        "kind": "frame",
+        "label": "木框台面菜单",
+        "mobile": true,
+        "order": 0,
+        "source": "mockup",
+        "photo": "site-next/sources/craft/l012-family-menu.webp",
+        "mobileSlot": 0
+      },
+      {
+        "role": "aux",
+        "kind": "cup",
+        "label": "热饮纸杯",
+        "mobile": true,
+        "order": 1,
+        "source": "mockup",
+        "photo": "site-next/sources/craft/l012-family-cup.webp",
+        "desktopSlot": 0,
+        "mobileSlot": 1,
+        "cardStyle": "bleed",
+        "drawing": "site-next/sources/craft/l012-family-cup-art.webp"
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "美团店铺",
+        "mobile": false,
+        "order": 2,
+        "source": "screen",
+        "photo": "site-next/sources/craft/l012-family-meituan.webp",
+        "desktopSlot": 4
+      },
+      {
+        "role": "aux",
+        "kind": "poster",
+        "label": "开业产品海报",
+        "mobile": true,
+        "order": 3,
+        "source": "flat",
+        "photo": "site-next/sources/craft/l012-family-poster.webp",
+        "desktopSlot": 3,
+        "mobileSlot": 2,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "bag",
+        "label": "封签纸袋",
+        "mobile": true,
+        "order": 4,
+        "source": "mockup",
+        "photo": "site-next/sources/craft/l012-family-bag.webp",
+        "cutouts": ["site-next/sources/craft/l012-family-bag-cutout.webp"],
+        "desktopSlot": 1,
+        "mobileSlot": 3,
+        "cardStyle": "bleed",
+        "drawing": "site-next/sources/craft/l012-family-seal.webp",
+        "fold": {
+          "axis": "x",
+          "lines": [
+            0.4936
+          ]
+        }
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "大众点评详情",
+        "mobile": false,
+        "order": 5,
+        "source": "screen",
+        "photo": "site-next/sources/craft/l012-family-dianping.webp",
+        "desktopSlot": 2
+      },
+      {
+        "role": "aux",
+        "kind": "sticker",
+        "label": "杯贴",
+        "mobile": false,
+        "order": 6,
+        "source": "flat",
+        "photo": "site-next/sources/craft/l012-family-sticker.webp",
+        "desktopSlot": 5,
+        "cardStyle": "inset"
+      }
+    ]
   },
   {
     "caseId": "N023",
@@ -25,7 +125,90 @@
     "drawing": "site-next/sources/craft/n023-drawing.jpg",
     "photo": "site-next/sources/craft/n023-photo.jpg",
     "fold": { "axis": "x", "lines": [0.3377, 0.6744] },
-    "href": "/site-next/work/N023/"
+    "href": "/site-next/work/N023/",
+    "familyLayout": "phone",
+    "items": [
+      {
+        "role": "primary",
+        "kind": "menu",
+        "label": "菜单三折页",
+        "mobile": true,
+        "order": 0,
+        "source": "mockup",
+        "photo": "site-next/sources/craft/n023-family-trifold-mockup.webp",
+        "mobilePhoto": "site-next/sources/craft/n023-family-trifold-mobile.webp",
+        "mobileSlot": 0,
+        "drawing": "site-next/sources/craft/n023-family-trifold-srgb.jpg",
+        "fold": "scene"
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "美团店铺",
+        "mobile": true,
+        "order": 1,
+        "source": "screen",
+        "photo": "site-next/sources/craft/n023-family-meituan.webp",
+        "desktopSlot": 0,
+        "mobileSlot": 1
+      },
+      {
+        "role": "aux",
+        "kind": "poster",
+        "label": "品牌海报",
+        "mobile": true,
+        "order": 2,
+        "source": "flat",
+        "photo": "site-next/sources/craft/n023-family-poster.webp",
+        "desktopSlot": 2,
+        "mobileSlot": 2,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "card",
+        "label": "餐垫",
+        "mobile": true,
+        "order": 3,
+        "source": "flat",
+        "photo": "site-next/sources/craft/n023-family-placemat.webp",
+        "desktopSlot": 3,
+        "mobileSlot": 3,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "大众点评详情",
+        "mobile": false,
+        "order": 4,
+        "source": "screen",
+        "photo": "site-next/sources/craft/n023-family-dianping.webp",
+        "desktopSlot": 1
+      },
+      {
+        "role": "aux",
+        "kind": "card",
+        "label": "意见反馈卡",
+        "mobile": false,
+        "order": 5,
+        "source": "flat",
+        "photo": "site-next/sources/craft/n023-family-feedback.webp",
+        "desktopSlot": 4,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "card",
+        "label": "A5 邀请卡",
+        "mobile": false,
+        "order": 6,
+        "source": "flat",
+        "photo": "site-next/sources/craft/n023-family-invitation.webp",
+        "desktopSlot": 5,
+        "cardStyle": "inset"
+      }
+    ]
   },
   {
     "caseId": "N025",
@@ -33,8 +216,55 @@
     "material": "圣诞 470 mm 手提袋",
     "drawing": "site-next/sources/craft/n025-drawing.jpg",
     "photo": "site-next/sources/craft/n025-photo.jpg",
-    "fold": { "axis": "x", "lines": [0.0904, 0.1819, 0.2731, 0.5017, 0.5931, 0.6847], "bottom": 0.7896 },
-    "href": "/site-next/work/N025/"
+    "fold": { "axis": "x", "lines": [0.0904, 0.1819, 0.2731, 0.5017, 0.5931, 0.6847], "bottom": 0.7896, "printBounds": [0.054, 0.131, 0.913, 0.931] },
+    "href": "/site-next/work/N025/",
+    "items": [
+      {
+        "role": "primary",
+        "label": "圣诞手提袋",
+        "drawing": "site-next/sources/craft/n025-drawing.jpg",
+        "photo": "site-next/sources/craft/n025-photo.jpg",
+        "fold": "scene",
+        "scale": 1,
+        "time": [0, 0.55],
+        "source": "mockup"
+      },
+      {
+        "role": "aux",
+        "label": "新年手提袋",
+        "drawing": "site-next/sources/craft/n025-newyear-drawing.jpg",
+        "photo": "site-next/sources/craft/n025-newyear-bags.jpg",
+        "fold": "scene",
+        "scale": 0.62,
+        "time": [0.45, 0.75],
+        "source": "mockup"
+      },
+      {
+        "role": "aux",
+        "label": "两季杯贴",
+        "drawing": "site-next/sources/craft/n025-christmas-sticker.jpg",
+        "photo": "site-next/sources/craft/n025-christmas-cup.jpg",
+        "wrap": {
+          "bounds": [0.0795, 0.0717, 0.795, 0.841],
+          "corners": "chamfered",
+          "target": [0.50, 0.65, 0.42]
+        },
+        "variants": [
+          {
+            "drawing": "site-next/sources/craft/n025-newyear-sticker.jpg",
+            "photo": "site-next/sources/craft/n025-newyear-cup.jpg",
+            "wrap": {
+              "bounds": [0.07, 0.067, 0.809, 0.866],
+              "corners": "rounded",
+              "target": [0.42, 0.77, 0.39]
+            }
+          }
+        ],
+        "scale": 0.48,
+        "time": [0.65, 0.90],
+        "source": "photo"
+      }
+    ]
   },
   {
     "caseId": "SL005",
@@ -43,6 +273,89 @@
     "drawing": "site-next/sources/craft/sl005-drawing.jpg",
     "photo": "site-next/sources/craft/sl005-photo.jpg",
     "fold": { "axis": "wrap", "lines": [], "wrapBounds": [0.1169, 0.4414, 0.8848, 0.9426] },
-    "href": "/site-next/work/SL005/"
+    "href": "/site-next/work/SL005/",
+    "familyLayout": "phone",
+    "items": [
+      {
+        "role": "primary",
+        "kind": "sleeve",
+        "label": "桃花杯套",
+        "mobile": true,
+        "order": 0,
+        "source": "mockup",
+        "photo": "site-next/sources/craft/sl005-photo.jpg",
+        "mobilePhoto": "site-next/sources/craft/sl005-family-cup-mobile.webp",
+        "mobileSlot": 0,
+        "fold": "scene"
+      },
+      {
+        "role": "feature",
+        "kind": "phone",
+        "label": "桂花大众点评",
+        "mobile": true,
+        "order": 1,
+        "source": "screen",
+        "photo": "site-next/sources/craft/sl005-family-dianping.webp",
+        "scale": 0.8,
+        "desktopSlot": 1,
+        "mobileSlot": 1
+      },
+      {
+        "role": "feature",
+        "kind": "card",
+        "label": "桂花明信片",
+        "mobile": true,
+        "order": 2,
+        "source": "flat",
+        "photo": "site-next/sources/craft/sl005-family-postcard.webp",
+        "scale": 0.8,
+        "desktopSlot": 0,
+        "mobileSlot": 2,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "standee",
+        "label": "桃花人物立牌",
+        "mobile": true,
+        "order": 3,
+        "source": "flat",
+        "photo": "site-next/sources/craft/sl005-family-standee.webp",
+        "desktopSlot": 4,
+        "mobileSlot": 3,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "小程序首页",
+        "mobile": false,
+        "order": 4,
+        "source": "screen",
+        "photo": "site-next/sources/craft/sl005-family-miniprogram.webp",
+        "desktopSlot": 2
+      },
+      {
+        "role": "aux",
+        "kind": "poster",
+        "label": "桂花艺人海报",
+        "mobile": false,
+        "order": 5,
+        "source": "flat",
+        "photo": "site-next/sources/craft/sl005-family-poster.webp",
+        "desktopSlot": 5,
+        "cardStyle": "inset"
+      },
+      {
+        "role": "aux",
+        "kind": "phone",
+        "label": "桃花美团",
+        "mobile": false,
+        "order": 6,
+        "source": "screen",
+        "photo": "site-next/sources/craft/sl005-family-meituan.webp",
+        "desktopSlot": 3
+      }
+    ]
   }
 ]
