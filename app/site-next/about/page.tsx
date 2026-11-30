@@ -4,14 +4,21 @@ import { assetPath } from "@/lib/site-path";
 import { ContactSection, SiteFooter } from "../closing/closing";
 import { questions } from "../closing/copy";
 import { Craft } from "../craft/craft";
+import { craftDescription, craftTitle } from "../craft/copy";
 import { SiteTimeline } from "../site-timeline";
 import { AboutMotion } from "./about-motion";
 import "./about.css";
 
-export const metadata: Metadata = { title: "关于" };
-
 const titleLines = ["2018 至今，", "只做品牌这一件事"];
 const description = "茶饮与餐饮品牌的设计与落地，从标志到包装，从开业到长期维护。";
+const pageTitle = `关于 · ${craftTitle}`;
+const pageDescription = `${description}${craftTitle}。${craftDescription}`;
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  openGraph: { title: `CHIM 晴和｜${pageTitle}`, description: pageDescription, type: "website" },
+};
 
 export default function AboutPage() {
   return <>

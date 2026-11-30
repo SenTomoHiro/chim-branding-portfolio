@@ -129,8 +129,9 @@ html:has(.site-next) { scroll-behavior: auto; }
 .site-next .sn-craft-entry h2 {
   margin: 0;
   font: 900 var(--title-zh)/1.2 var(--serif);
+  text-wrap: balance;
 }
-.site-next .sn-craft-entry p { margin: 16px 0 24px; color: var(--ink-soft); }
+.site-next .sn-craft-entry p { margin: 16px 0 24px; color: var(--ink-soft); text-wrap: balance; }
 .site-next .sn-craft-entry a {
   display: inline-flex;
   align-items: center;

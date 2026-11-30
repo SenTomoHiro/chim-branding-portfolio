@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { assetPath } from "@/lib/site-path";
 import images from "@/public/site-next/images/manifest.json";
 import { ContactEnding } from "./closing/closing";
-import { craftTitle, craftDescription } from "./craft/copy";
+import { craftTitle } from "./craft/copy";
 import { Hero } from "./hero";
 import { works } from "./catalog";
 import catalog from "@/data/corridor.json";
@@ -25,8 +25,8 @@ export default function SiteNextPage() {
         <section className="sn-craft-entry" aria-labelledby="craft-entry-title" lang="zh-CN">
           <div>
             <h2 id="craft-entry-title">{craftTitle}</h2>
-            <p>{craftDescription}</p>
-            <a href={assetPath("/site-next/about/#craft")}>看完整工艺 <span aria-hidden="true">→</span></a>
+            <p>从门店海报、外带包装到线上店铺，同一套设计用在不同地方。</p>
+            <a href={assetPath("/site-next/about/#craft")}>看整套设计如何落地 <span aria-hidden="true">→</span></a>
           </div>
         </section>
         <ContactEnding />

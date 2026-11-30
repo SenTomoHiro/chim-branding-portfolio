@@ -3,11 +3,12 @@
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { assetPath } from "@/lib/site-path";
+import { craftTitle } from "./craft/copy";
 import { scrollToHomeAnchor } from "./home-anchor";
 
 const home = assetPath("/site-next/");
 const sections = [
-  ["作品", "works"], ["服务", "services"], ["历年", "corridor"], ["关于", "about"], ["联系", "contact"],
+  ["作品", "works"], ["服务", "services"], ["历年", "corridor"], ["关于", "about"], [craftTitle, "craft"], ["联系", "contact"],
 ];
 
 export function SiteHeader() {
@@ -72,8 +73,12 @@ export function SiteHeader() {
     }
   }
 
-  const link = (id: string) => id === "about" ? assetPath("/site-next/about/") :
-    `${onHome || (onAbout && (id === "contact" || id === "wechat")) ? "" : home}#${id}`;
+  const link = (id: string) => {
+    if (id === "about") return assetPath("/site-next/about/");
+    if (id === "craft") return onAbout ? "#craft" : assetPath("/site-next/about/#craft");
+    const local = onHome || (onAbout && (id === "contact" || id === "wechat"));
+    return `${local ? "" : home}#${id}`;
+  };
   const links = sections.map(([label, id]) => <a key={id} href={link(id)} aria-current={id === "about" && onAbout ? "page" : undefined} onClick={follow}>{label}</a>);
 
   return <header className="sn-site-header" lang="zh-CN" ref={header}>
@@ -94,7 +99,7 @@ export function SiteHeader() {
     <noscript><style>{`
       @media (max-width: 767px) {
         .sn-site-header .sn-site-menu-toggle { display: none; }
-        .sn-site-header .sn-site-links { display: flex; order: 1; flex-basis: 100%; justify-content: space-between; }
+        .sn-site-header .sn-site-links { display: flex; order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
         .sn-site-header .sn-site-bar { flex-wrap: wrap; row-gap: 0; }
         .site-next .sn-nav, .site-next .sn-title, .site-next .sn-work-back { margin-top: 44px; }
       }
