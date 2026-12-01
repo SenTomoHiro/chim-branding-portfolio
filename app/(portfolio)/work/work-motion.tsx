@@ -29,7 +29,7 @@ export function WorkMotion() {
       pictureObserver = loadPictures({ rootMargin: "650px 0px" });
     };
     window.addEventListener("scroll", prefetchNearViewport, { once: true, passive: true });
-    const videos = [...root.querySelectorAll("video")];
+    const videos = [...root.querySelectorAll<HTMLVideoElement>(".sn-work-figure video")];
     const visible = new Set<HTMLVideoElement>();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const syncVideo = (video: HTMLVideoElement) => {

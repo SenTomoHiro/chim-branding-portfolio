@@ -12,6 +12,8 @@ import { assetPath } from "@/lib/site-path";
 import { businessLabel, categoryLabels, formatCaseMetadata } from "@/lib/taxonomy";
 import type { CaseMedia } from "@/lib/types";
 import { works } from "../../catalog";
+import { SlotVideo } from "../../slot-video";
+import { videoFor } from "../../video-slots";
 import { workCanonical, workPath, worksIndexPath } from "../paths";
 import { WorkPicture, type WorkImage } from "../picture";
 import { WorkMotion } from "../work-motion";
@@ -21,6 +23,7 @@ const years = new Map(corridor.years.flatMap(row =>
   row.groups.flatMap(group => group.cases.map(item => [item.id, row.year] as const))));
 const manifest: Record<string, WorkImage> = images;
 const videoSlots: Record<string, { src: string; poster: string; aspect: string }> = reels;
+const transitionFilm = videoFor("work-transition");
 type Route = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
@@ -118,6 +121,17 @@ export default async function WorkDetail({ params }: Route) {
         <a className="sn-work-back" href={worksIndexPath}><span aria-hidden="true">←</span> 作品索引</a>
       </div>
       <div className="sn-work-content">
+        {!transitionFilm.pending && "avif640" in transitionFilm.poster && <div className="sn-work-transition" aria-hidden="true">
+          <picture>
+            <source type="image/avif" media="(max-width: 767.98px)" srcSet={assetPath(transitionFilm.poster.avif640)} />
+            <source type="image/avif" srcSet={assetPath(transitionFilm.poster.avif1280)} />
+            <img src={assetPath(transitionFilm.poster.webp1280)}
+              srcSet={`${assetPath(transitionFilm.poster.webp640)} 640w, ${assetPath(transitionFilm.poster.webp1280)} 1280w`}
+              sizes="(max-width: 767.98px) 640px, 1280px"
+              width="1280" height="720" loading="lazy" decoding="async" alt="" />
+          </picture>
+          <SlotVideo slot={transitionFilm} />
+        </div>}
         <header className="sn-work-intro">
           <h1>{item.brandName}{item.projectName && <span>{item.projectName}</span>}</h1>
           <div>
