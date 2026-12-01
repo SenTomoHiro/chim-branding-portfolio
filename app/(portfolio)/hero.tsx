@@ -5,28 +5,24 @@ import { assetPath } from "@/lib/site-path";
 import { chinese, english } from "./content";
 import { prepareHero } from "./motion";
 import { cacheFirstScreen } from "./offline";
+import { SlotVideo } from "./slot-video";
 import { heroWords } from "./title-motion";
+import { videoFor } from "./video-slots";
 
 type Variant = { width: number; avif: string; webp: string };
 const destinations = ["/works/", "/legacy/food/", "/legacy/drinks/", "/legacy/photo/"];
+const heroFilm = videoFor("home-hero");
+const backupFilm = videoFor("home-hero-fallback");
 
 export function Hero({ variants, children }: { variants: Variant[]; children: React.ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const [isEnglish, setEnglish] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const copy = isEnglish ? english : chinese;
   const poster = assetPath(variants[0].webp);
   const srcset = (format: "avif" | "webp") => variants.map(v => assetPath(v[format]) + " " + v.width + "w").join(", ");
 
   useLayoutEffect(() => prepareHero(root.current!), []);
   useEffect(() => cacheFirstScreen(root.current!), []);
-
-  async function toggleFilm() {
-    const film = video.current!;
-    if (!film.paused) { film.pause(); return; }
-    try { await film.play(); } catch { setPlaying(false); }
-  }
 
   return (
     <main className="site-next" id="top" lang={isEnglish ? "en" : "zh-CN"} ref={root}>
@@ -45,10 +41,7 @@ export function Hero({ variants, children }: { variants: Variant[]; children: Re
           <button type="button" className="sn-language" onClick={() => setEnglish(!isEnglish)}
             aria-label={isEnglish ? "切换为中文" : "Switch to English"}>{isEnglish ? "ZH" : "EN"}</button>
         </nav>
-        <div className="sn-card" data-playing={playing}>
-          <video ref={video} poster={poster} src={assetPath("/site-next/menu-study.mp4")}
-            playsInline muted preload="none" onPlaying={() => setPlaying(true)}
-            onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+        <div className="sn-card">
           <picture>
             <source type="image/avif" srcSet={srcset("avif")} sizes="100vw" />
             <source type="image/webp" srcSet={srcset("webp")} sizes="100vw" />
@@ -57,10 +50,7 @@ export function Hero({ variants, children }: { variants: Variant[]; children: Re
             <img src={poster} width="2800" height="2100" fetchPriority="high"
               alt={isEnglish ? "A framed tea menu resting on a cane chair in sunlight" : "一张木椅托着真心茶事的菜单，墙上落着树影"} />
           </picture>
-          <button className="sn-play" type="button" onClick={toggleFilm} aria-pressed={playing}
-            aria-label={isEnglish ? (playing ? "Pause film" : "Play film") : (playing ? "暂停短片" : "播放短片")}>
-            <i aria-hidden="true" />
-          </button>
+          <SlotVideo slot={heroFilm} fallback={backupFilm} poster={poster} language={isEnglish ? "en" : "zh"} />
         </div>
         <div className="sn-note">
           <p>{copy.intro}</p>

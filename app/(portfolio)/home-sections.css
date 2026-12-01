@@ -154,6 +154,17 @@
   object-fit: cover;
 }
 
+.site-next .sn-service__film { position: relative; }
+.site-next .sn-service__film :is(video, picture) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.site-next .sn-service__film picture { z-index: 1; }
+.site-next .sn-service__film[data-video-frame] picture { visibility: hidden; }
+
 .site-next .sn-service__view { display: none; }
 .site-next .sn-service__arrow { color: var(--amber-deep); }
 
@@ -233,6 +244,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-next .sn-service__film video { visibility: hidden; }
+  .site-next .sn-service__film picture { visibility: visible !important; }
   .site-next .sn-number__value { transform: none !important; }
   .site-next .sn-number__strip,
   .site-next .sn-service,

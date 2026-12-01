@@ -1,0 +1,110 @@
+[
+  {
+    "slot": "hero",
+    "uses": ["home-hero"],
+    "mp4": "/assets/video/hero.mp4",
+    "webm": "/assets/video/hero.webm",
+    "poster": {
+      "avif1280": "/assets/video/hero-1280.avif",
+      "avif640": "/assets/video/hero-640.avif",
+      "webp1280": "/assets/video/hero-1280.webp",
+      "webp640": "/assets/video/hero-640.webp"
+    },
+    "mobileMp4": "/assets/video/hero-mobile.mp4",
+    "mobileWebm": "/assets/video/hero-mobile.webm",
+    "loop": true,
+    "holdLastFrame": false,
+    "fallbackOnly": false,
+    "pending": false
+  },
+  {
+    "slot": "hero-backup",
+    "uses": ["home-hero-fallback", "home-service-03"],
+    "mp4": "/assets/video/hero-backup.mp4",
+    "webm": "/assets/video/hero-backup.webm",
+    "poster": {
+      "avif1280": "/assets/video/hero-backup-1280.avif",
+      "avif640": "/assets/video/hero-backup-640.avif",
+      "webp1280": "/assets/video/hero-backup-1280.webp",
+      "webp640": "/assets/video/hero-backup-640.webp"
+    },
+    "mobileMp4": "/assets/video/hero-backup-mobile.mp4",
+    "mobileWebm": "/assets/video/hero-backup-mobile.webm",
+    "loop": false,
+    "holdLastFrame": true,
+    "fallbackOnly": true,
+    "pending": false
+  },
+  {
+    "slot": "service-brand",
+    "uses": ["home-service-01"],
+    "mp4": "/assets/video/service-brand.mp4",
+    "webm": "/assets/video/service-brand.webm",
+    "poster": {
+      "avif1280": "/assets/video/service-brand-1280.avif",
+      "avif640": "/assets/video/service-brand-640.avif",
+      "webp1280": "/assets/video/service-brand-1280.webp",
+      "webp640": "/assets/video/service-brand-640.webp"
+    },
+    "mobileMp4": "/assets/video/service-brand-mobile.mp4",
+    "mobileWebm": "/assets/video/service-brand-mobile.webm",
+    "loop": true,
+    "holdLastFrame": false,
+    "fallbackOnly": false,
+    "pending": false
+  },
+  {
+    "slot": "service-packaging",
+    "uses": ["home-service-02"],
+    "mp4": "/assets/video/service-packaging.mp4",
+    "webm": "/assets/video/service-packaging.webm",
+    "poster": {
+      "avif1280": "/assets/video/service-packaging-1280.avif",
+      "avif640": "/assets/video/service-packaging-640.avif",
+      "webp1280": "/assets/video/service-packaging-1280.webp",
+      "webp640": "/assets/video/service-packaging-640.webp"
+    },
+    "mobileMp4": "/assets/video/service-packaging-mobile.mp4",
+    "mobileWebm": "/assets/video/service-packaging-mobile.webm",
+    "loop": true,
+    "holdLastFrame": false,
+    "fallbackOnly": false,
+    "pending": false
+  },
+  {
+    "slot": "service-third",
+    "uses": ["home-service-04"],
+    "mp4": "/assets/video/service-third.mp4",
+    "webm": "/assets/video/service-third.webm",
+    "poster": {
+      "avif1280": "/assets/video/service-third-1280.avif",
+      "avif640": "/assets/video/service-third-640.avif",
+      "webp1280": "/assets/video/service-third-1280.webp",
+      "webp640": "/assets/video/service-third-640.webp"
+    },
+    "mobileMp4": "/assets/video/service-third-mobile.mp4",
+    "mobileWebm": "/assets/video/service-third-mobile.webm",
+    "loop": true,
+    "holdLastFrame": false,
+    "fallbackOnly": false,
+    "pending": false
+  },
+  {
+    "slot": "work-clip",
+    "uses": ["work-transition"],
+    "mp4": "/assets/video/work-clip.mp4",
+    "webm": "/assets/video/work-clip.webm",
+    "poster": {
+      "avif1280": "/assets/video/work-clip-1280.avif",
+      "avif640": "/assets/video/work-clip-640.avif",
+      "webp1280": "/assets/video/work-clip-1280.webp",
+      "webp640": "/assets/video/work-clip-640.webp"
+    },
+    "mobileMp4": "/assets/video/work-clip-mobile.mp4",
+    "mobileWebm": "/assets/video/work-clip-mobile.webm",
+    "loop": true,
+    "holdLastFrame": false,
+    "fallbackOnly": false,
+    "pending": false
+  }
+]

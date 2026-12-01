@@ -5,6 +5,8 @@ import type { TimelineYear } from "@/lib/timeline";
 import type { PortfolioCase } from "@/lib/types";
 import type { Plate } from "./corridor";
 import { homeServices } from "./home-services";
+import { SlotVideo } from "./slot-video";
+import { videoFor } from "./video-slots";
 import "./home-sections.css";
 
 type Manifest = Record<string, Plate>;
@@ -86,13 +88,20 @@ export function Services({ manifest }: { manifest: Manifest }) {
     {homeServices.map(({ number, title, description, image, href }) => {
       const plate = manifest[image];
       const thumb = plate?.variants.find(variant => variant.width >= 640) ?? plate?.variants.at(-1);
+      const slot = videoFor(`home-service-${number}`);
       return <a className="sn-service" href={assetPath(href)} key={number}>
         <span className="sn-service__number" aria-hidden="true">{number}</span>
         <div className="sn-service__copy">
           <h2>{title}</h2>
           <p>{description}</p>
         </div>
-        {thumb && <picture className="sn-service__photo">
+        {!slot.pending && "avif640" in slot.poster ? <div className="sn-service__photo sn-service__film" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcSet={assetPath(slot.poster.avif640)} />
+            <img src={assetPath(slot.poster.webp640)} width="640" height="360" loading="lazy" decoding="async" alt="" />
+          </picture>
+          <SlotVideo slot={slot} serviceRow />
+        </div> : thumb && <picture className="sn-service__photo">
           <source type="image/avif" srcSet={assetPath(thumb.avif)} />
           <img src={assetPath(thumb.webp)} width={plate.width} height={plate.height} loading="lazy" decoding="async" alt="" />
         </picture>}

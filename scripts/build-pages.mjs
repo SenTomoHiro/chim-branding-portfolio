@@ -52,6 +52,7 @@ try {
     cp(path.join(root, "data/corridor.json"), path.join(staging, "data/corridor.json")),
     cp(path.join(root, "data/reels.json"), path.join(staging, "data/reels.json")),
     cp(path.join(root, "data/craft.json"), path.join(staging, "data/craft.json")),
+    cp(path.join(root, "data/video.json"), path.join(staging, "data/video.json")),
     cp(path.join(root, "app"), path.join(staging, "app"), { recursive: true, filter: (source) => !source.includes(`${path.sep}admin${path.sep}`) && !source.includes(`${path.sep}api${path.sep}`) }),
     cp(path.join(root, "components"), path.join(staging, "components"), { recursive: true }),
     cp(path.join(root, "lib"), path.join(staging, "lib"), { recursive: true }),
@@ -95,8 +96,14 @@ try {
   });
   // Keep the source tree and the image-cache recipes stable. The exported
   // namespace reserves /site-next exclusively for compatibility documents.
+  const assets = path.join(output, "assets");
+  await mkdir(assets, { recursive: true });
+  const legacyAssets = path.join(output, "site-next");
+  for (const name of await readdir(legacyAssets)) {
+    await rename(path.join(legacyAssets, name), path.join(assets, name));
+  }
+  await rm(legacyAssets, { recursive: true });
   for (const [from, to] of [
-    ["site-next", "assets"],
     ["fonts/site-next", "assets/fonts"],
     ["qr", "assets/qr"],
   ]) {
