@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const isPagesBuild = process.env.BUILD_TARGET === "pages";
+const basePath = process.env.BUILD_TARGET === "server" ? "" : (process.env.NEXT_PUBLIC_BASE_PATH || "");
+const isStaticExport = process.env.BUILD_TARGET === "pages" || process.env.BUILD_TARGET === "server";
 
 const nextConfig: NextConfig = {
-  ...(isPagesBuild ? { output: "export" as const, basePath, trailingSlash: true } : {}),
+  ...(isStaticExport ? { output: "export" as const, basePath, trailingSlash: true } : {}),
   images: {
-    unoptimized: isPagesBuild,
+    unoptimized: isStaticExport,
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
     qualities: [70, 80, 90],
     localPatterns: [{ pathname: "/media/**" }],

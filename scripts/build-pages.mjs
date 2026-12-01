@@ -6,8 +6,10 @@ import { spawn } from "node:child_process";
 const root = process.cwd();
 const staging = await mkdtemp(path.join(tmpdir(), "chim-pages-"));
 const output = path.join(staging, "out");
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/chim-branding-portfolio";
-const siteURL = (process.env.SITE_URL || `https://sentomohiro.github.io${basePath}`).replace(/\/$/, "");
+const buildTarget = process.argv[2] === "--server" ? "server" : "pages";
+const basePath = buildTarget === "server" ? "" : (process.env.NEXT_PUBLIC_BASE_PATH ?? "/chim-branding-portfolio");
+const defaultSiteURL = buildTarget === "server" ? "https://example.invalid" : `https://sentomohiro.github.io${basePath}`;
+const siteURL = (process.env.SITE_URL || defaultSiteURL).replace(/\/$/, "");
 
 function run(command, args, options) {
   return new Promise((resolve, reject) => {
@@ -92,7 +94,7 @@ try {
   await writeFile(path.join(staging, "lib/deployed-media.json"), JSON.stringify(mediaUrls));
   await run(path.join(root, "node_modules", ".bin", "next"), ["build", "--webpack"], {
     cwd: staging,
-    env: { ...process.env, NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_PAGES_ASSETS: "1", SITE_URL: siteURL, BUILD_TARGET: "pages" },
+    env: { ...process.env, NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_PAGES_ASSETS: "1", SITE_URL: siteURL, BUILD_TARGET: buildTarget },
   });
   // Keep the source tree and the image-cache recipes stable. The exported
   // namespace reserves /site-next exclusively for compatibility documents.
