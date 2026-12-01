@@ -43,6 +43,8 @@ jobs:
       - name: Export the server build
         run: npm run build:server
         env:
+          # Stage B: set ECS_SITE_URL to the production HTTPS URL and restore public crawling in app/robots.ts.
+          # Remove the temporary X-Robots-Tag from the production Nginx server block at cutover.
           SITE_URL: ${{ vars.ECS_SITE_URL || 'https://example.invalid' }}
           NEXT_PUBLIC_PDF_ORIGIN: https://github.com/SenTomoHiro/chim-branding-portfolio/releases/download/pdf-cache
       - name: Checksum the export

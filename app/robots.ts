@@ -4,7 +4,9 @@ import { assetPath, canonicalUrl } from "@/lib/site-path";
 export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: assetPath("/"), disallow: assetPath("/admin/") },
+    rules: process.env.BUILD_TARGET === "server"
+      ? { userAgent: "*", disallow: "/" }
+      : { userAgent: "*", allow: assetPath("/"), disallow: assetPath("/admin/") },
     sitemap: canonicalUrl("/sitemap.xml"),
   };
 }
