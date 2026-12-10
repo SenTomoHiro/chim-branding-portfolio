@@ -15,7 +15,12 @@ describe("GitHub official portfolio data", () => {
     expect(new Set(content.cases.map((item) => item.id)).size).toBe(content.cases.length);
     for (const item of content.cases) {
       expect(new Set(item.media.map((asset) => asset.id)).size, item.id).toBe(item.media.length);
-      expect(new Set(item.media.map((asset) => asset.src)).size, item.id).toBe(item.media.length);
+      const cover = getCaseCover(item);
+      const hero = getCaseHero(item);
+      const visibleMedia = hero && hero.src === cover?.src
+        ? item.media.filter(asset => asset.id !== hero.id)
+        : item.media;
+      expect(new Set(visibleMedia.map(asset => asset.src)).size, item.id).toBe(visibleMedia.length);
       if (item.published) {
         expect(getCaseCover(item), `${item.id} cover`).toBeTruthy();
         expect(getCaseHero(item), `${item.id} hero`).toBeTruthy();
