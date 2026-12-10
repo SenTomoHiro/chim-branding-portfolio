@@ -21,7 +21,7 @@ function run(command, args, options) {
 
 async function addCompatibilityPages() {
   const details = await readdir(path.join(output, "work"), { withFileTypes: true });
-  const routes = ["", "about/", "contact/", "works/", "work/",
+  const routes = ["", "about/", "contact/", "services/", "works/", "work/",
     ...details.filter(entry => entry.isDirectory()).map(entry => `work/${entry.name}/`)];
   for (const route of routes) {
     const html = await readFile(path.join(output, route, "index.html"), "utf8");

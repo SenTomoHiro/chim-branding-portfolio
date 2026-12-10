@@ -7,7 +7,7 @@ import { workCanonical } from "./(portfolio)/work/paths";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/about/", "/works/", "/contact/"].map(route => ({ url: canonicalUrl(route), changeFrequency: "weekly" as const })),
+    ...["/", "/about/", "/works/", "/services/", "/contact/"].map(route => ({ url: canonicalUrl(route), changeFrequency: "weekly" as const })),
     ...["", "photo/", ...CATEGORY_ROUTES.map(category => category + "/")]
       .map(route => ({ url: canonicalUrl("/legacy/" + route), changeFrequency: "weekly" as const })),
     ...works.filter(item => item.published === true).map(item => ({ url: workCanonical(item.id) })),
