@@ -14,7 +14,7 @@ import type { CaseMedia } from "@/lib/types";
 import { works } from "../../catalog";
 import { SlotVideo } from "../../slot-video";
 import { videoFor } from "../../video-slots";
-import { workCanonical, workPath, worksIndexPath } from "../paths";
+import { workCanonical, workPath, workRedirects, worksIndexPath } from "../paths";
 import { WorkPicture, type WorkImage } from "../picture";
 import { WorkMotion } from "../work-motion";
 
@@ -29,11 +29,14 @@ type Route = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return publishedWorks.map(({ id }) => ({ id }));
+  return [...new Set([...publishedWorks.map(({ id }) => id), ...Object.keys(workRedirects)])]
+    .map(id => ({ id }));
 }
 
 export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const { id } = await params;
+  if (workRedirects[id]) return { title: "案例已合并", robots: { index: false },
+    alternates: { canonical: workCanonical(workRedirects[id]) } };
   const item = publishedWorks.find(work => work.id === id);
   if (!item) notFound();
   const title = `${caseFullTitle(item)}｜CHIM 晴和`;
@@ -63,8 +66,13 @@ function MediaFigure({ asset, paired, name, poster }: {
 }) {
   const image = asset.type === "image" ? getImage(asset.src) : undefined;
   const label = asset.section?.title ? `${name} · ${asset.section.title}` : name;
-  return <figure className={`sn-work-figure${paired ? " sn-work-half" : ""}`}
+  const packetId = /^SL002-(CL-(?:129|13[0-6]))$/.exec(asset.id)?.[1];
+  const anchorStyle: CSSProperties = { position: "absolute", top: 0, left: 0 };
+  return <figure id={asset.id} className={`sn-work-figure${paired ? " sn-work-half" : ""}`}
+    style={packetId ? { position: "relative" } : undefined}
     data-media-id={asset.id} data-layout={asset.layout}>
+    {packetId && <span id={packetId} style={anchorStyle} aria-hidden="true" />}
+    {packetId === "CL-129" && <span id="new-year-packets" style={anchorStyle} aria-hidden="true" />}
     {image ? <div className="sn-work-art" style={{
       "--source-cap": `${image.width / 2}px`,
       "--art-aspect": `${image.width} / ${image.height}`,
@@ -81,6 +89,14 @@ function MediaFigure({ asset, paired, name, poster }: {
 
 export default async function WorkDetail({ params }: Route) {
   const { id } = await params;
+  if (workRedirects[id]) {
+    const href = assetPath(workPath(workRedirects[id]));
+    const target = JSON.stringify(href).replaceAll("<", "\\u003c");
+    return <>
+      <script dangerouslySetInnerHTML={{ __html: `location.replace(${target} + location.search + location.hash);` }} />
+      <main><a href={href}>前往合并后的案例</a></main>
+    </>;
+  }
   const index = publishedWorks.findIndex(work => work.id === id);
   const item = publishedWorks[index];
   if (!item) notFound();

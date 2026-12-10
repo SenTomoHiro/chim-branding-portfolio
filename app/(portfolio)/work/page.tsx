@@ -1,6 +1,6 @@
 import { assetPath, canonicalUrl } from "@/lib/site-path";
 import { works } from "../catalog";
-import { workPath } from "./paths";
+import { workPath, workRedirects } from "./paths";
 import { WorkUnavailable } from "./unavailable";
 
 export const metadata = {
@@ -14,6 +14,8 @@ export default function WorkEntry() {
   // can resolve to the detail documents generated from the path segment.
   const destinations = works.filter(item => item.published === true)
     .map(({ id }) => [id.toLowerCase(), assetPath(workPath(id))]);
+  destinations.push(...Object.entries(workRedirects)
+    .map(([id, target]) => [id.toLowerCase(), assetPath(workPath(target))]));
   const lookup = JSON.stringify(destinations).replaceAll("<", "\\u003c");
   const oldEntry = JSON.stringify(assetPath("/site-next/work/"));
   return <>
@@ -27,7 +29,14 @@ export default function WorkEntry() {
           }
         }
         const destination = id && new Map(${lookup}).get(id.toLowerCase());
-        if (destination) location.replace(destination);
+        if (destination) {
+          const target = new URL(destination, location.href);
+          const search = new URLSearchParams(location.search);
+          search.delete("id");
+          target.search = search.toString();
+          target.hash = location.hash;
+          location.replace(target.href);
+        }
       })();
     ` }} />
     <WorkUnavailable />

@@ -31,6 +31,9 @@ const previousRecipe = "0cce4c095f1f1763f0ad20b4544691e3a6761c696dc8f125ab0307e3
 // Validation was added after this recipe. Its encoded bytes are still reusable.
 const unchangedEncoderRecipe = "8c6920e8ec9e7ce9a82fb4dab1d4ccf476bdcb8b65577198799cacdefcfe54fe:" +
   "b8b18bee3df6bc2cf5a9b5f8ee1673c4e5ad9097f0f93e27a90611d701b0960f:8.18.7";
+// The poster encoders are identical to the recipe before animated WebP playback.
+const stillPosterRecipe = "2914af21de8766511e09bb049640c63532b8aa37fcee989a124040fbb0c0bb79:" +
+  "b8b18bee3df6bc2cf5a9b5f8ee1673c4e5ad9097f0f93e27a90611d701b0960f:8.18.7";
 // Preserve the audited, published RGB sources exactly. A replacement must pass validation.
 const legacyCraftRGB = new Map([
   ["l012-drawing.jpg", "f289f559e7e4669193d5446c3fec9e63da3f4ef57c63f8aa94067ab26c81eee3"],
@@ -92,12 +95,15 @@ async function processFile(file) {
   const input = await readFile(file);
   const hash = digest(input);
   const old = previous[key];
-  if (old?.hash === hash && (old.recipe === recipe || old.recipe === unchangedEncoderRecipe)) {
+  const metadata = await sharp(input).metadata();
+  const playback = key.startsWith("media/") && metadata.format === "webp" && metadata.pages > 1
+    ? { animatedSrc: "/" + key } : {};
+  if (old?.hash === hash && [recipe, unchangedEncoderRecipe, stillPosterRecipe].includes(old.recipe)) {
     const valid = await Promise.all(old.variants.flatMap(v => ["avif","webp"].map(async format =>
       (await stat(path.join(root, v[format])).catch(() => null))?.size === v[format + "Bytes"])));
-    if (valid.every(Boolean)) { manifest[key] = { ...old, recipe }; return; }
+    if (valid.every(Boolean)) { manifest[key] = { ...old, ...playback, recipe }; return; }
   }
-  const { autoOrient: { width, height } } = await sharp(input).metadata();
+  const { autoOrient: { width, height } } = metadata;
   const widths = steps.filter(w => w <= width);
   if (!widths.length) widths.push(width);
   const dir = path.join(output, key);
@@ -130,7 +136,7 @@ async function processFile(file) {
     }
     variants.push(variant);
   }
-  manifest[key] = { width, height, bytes: input.length, hash, recipe, variants };
+  manifest[key] = { width, height, bytes: input.length, hash, recipe, variants, ...playback };
   changed++;
   if (changed % 50 === 0) console.log(changed + " source images processed");
 }

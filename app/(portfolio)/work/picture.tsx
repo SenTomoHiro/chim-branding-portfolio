@@ -12,6 +12,7 @@ export type WorkImage = {
   width: number;
   height: number;
   variants: Variant[];
+  animatedSrc?: string;
 };
 
 export function WorkPicture({ image, alt, role, paired = false }: {
@@ -44,13 +45,14 @@ export function WorkPicture({ image, alt, role, paired = false }: {
 
   const avif = srcSet("avif");
   const webp = srcSet("webp");
-  const fallback = assetPath(variants[0].webp);
+  const fallback = assetPath(image.animatedSrc ?? variants[0].webp);
+  const posterMedia = image.animatedSrc ? "(prefers-reduced-motion: reduce)" : undefined;
   const body = role === "body";
   const picture = (deferred: boolean) => <picture
     data-deferred={deferred ? "" : undefined}
     style={body ? undefined : { "--source-cap": `${maxWidth}px` } as CSSProperties}>
-    <source type="image/avif" srcSet={deferred ? undefined : avif} data-srcset={deferred ? avif : undefined} sizes={sizes} />
-    <source type="image/webp" srcSet={deferred ? undefined : webp} data-srcset={deferred ? webp : undefined} sizes={sizes} />
+    <source type="image/avif" media={posterMedia} srcSet={deferred ? undefined : avif} data-srcset={deferred ? avif : undefined} sizes={sizes} />
+    <source type="image/webp" media={posterMedia} srcSet={deferred ? undefined : webp} data-srcset={deferred ? webp : undefined} sizes={sizes} />
     <img src={deferred ? undefined : fallback} data-src={deferred ? fallback : undefined} alt={alt} width={width} height={height}
       loading={first || deferred ? "eager" : "lazy"} fetchPriority={first ? "high" : "low"} decoding="async" />
   </picture>;

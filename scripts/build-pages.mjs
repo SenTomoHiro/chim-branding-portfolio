@@ -36,6 +36,7 @@ async function addCompatibilityPages() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
+<script>location.replace(${JSON.stringify(target).replaceAll("<", "\\u003c")} + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0;url=${target}">
 <link rel="canonical" href="${canonical}">
 <title>页面地址已更新</title>
@@ -71,10 +72,10 @@ try {
   const used = new Set(content.cases.flatMap(item => item.media.map(asset => asset.src)).filter(src => src.startsWith("/media/")));
   for (const src of used) {
     const entry = manifest[src.slice(1)];
-    if (entry?.variants.length) {
+    if (entry?.variants.length && !entry.animatedSrc) {
       mediaUrls[src] = entry.variants.at(-1).webp;
     } else {
-      // Videos and non-raster media have no responsive variants.
+      // Copy animated originals for playback as well as media without responsive variants.
       const target = path.join(staging, "public", src);
       await mkdir(path.dirname(target), { recursive: true });
       await copyFile(path.join(root, "public", src), target);
