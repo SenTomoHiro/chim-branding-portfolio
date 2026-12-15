@@ -19,6 +19,38 @@ function run(command, args, options) {
   });
 }
 
+async function stagePublic() {
+  const source = path.join(root, "public");
+  const destination = path.join(staging, "public");
+  const skip = new Set([path.join(source, "media")]);
+  const file = "site-next/images/manifest.json";
+  const manifest = JSON.parse(await readFile(path.join(source, file), "utf8"));
+  if (buildTarget === "pages") {
+    // Include drafts, archives, posters and timeline-only selections, not just public cases.
+    const referenced = new Set();
+    for (const name of await readdir(path.join(staging, "data"))) {
+      JSON.parse(await readFile(path.join(staging, "data", name), "utf8"), (_, value) => {
+        if (typeof value === "string" && /^\/?media\//.test(value)) referenced.add(value.replace(/^\//, ""));
+        return value;
+      });
+    }
+    for (const [key, image] of Object.entries(manifest)) {
+      if (!key.startsWith("media/") || referenced.has(key) || image.variants.length <= 1) continue;
+      // The timeline picker uses the smallest preview. A later selection will get
+      // every size, even when restoring the image cache from this Pages export.
+      for (const variant of image.variants.splice(1)) {
+        skip.add(path.join(source, variant.webp));
+        skip.add(path.join(source, variant.avif));
+      }
+      image.recipe = "preview-only:" + image.recipe;
+    }
+    console.log(`Omitted ${skip.size - 1} unused image variants from Pages`);
+  }
+  await cp(source, destination, { recursive: true, filter: entry => !skip.has(entry) });
+  if (buildTarget === "pages") await writeFile(path.join(destination, file), JSON.stringify(manifest) + "\n");
+  return manifest;
+}
+
 async function addCompatibilityPages() {
   const retired = new Map(Object.entries(JSON.parse(await readFile(path.join(root, "data/retired-works.json"), "utf8"))));
   const details = await readdir(path.join(output, "work"), { withFileTypes: true });
@@ -63,7 +95,6 @@ try {
     cp(path.join(root, "app"), path.join(staging, "app"), { recursive: true, filter: (source) => !source.includes(`${path.sep}admin${path.sep}`) && !source.includes(`${path.sep}api${path.sep}`) }),
     cp(path.join(root, "components"), path.join(staging, "components"), { recursive: true }),
     cp(path.join(root, "lib"), path.join(staging, "lib"), { recursive: true }),
-    cp(path.join(root, "public"), path.join(staging, "public"), { recursive: true, filter: source => source !== path.join(root, "public", "media") }),
     cp(path.join(root, "next.config.ts"), path.join(staging, "next.config.ts")),
     cp(path.join(root, "tsconfig.json"), path.join(staging, "tsconfig.json")),
     symlink(path.join(root, "node_modules"), path.join(staging, "node_modules")),
@@ -71,7 +102,7 @@ try {
   await cp(path.join(root, "pages-static", "admin"), path.join(staging, "app", "admin"), { recursive: true });
   // Legacy routes and the PDF renderer keep their runtime contract on the same static origin.
   const content = JSON.parse(await readFile(path.join(staging, "data/content.json"), "utf8"));
-  const manifest = JSON.parse(await readFile(path.join(staging, "public/site-next/images/manifest.json"), "utf8"));
+  const manifest = await stagePublic();
   const mediaUrls = {};
   // The editor also needs previews of archived originals and ordinary drafts.
   const used = new Set(content.cases.flatMap(item => item.media.map(asset => asset.src)).filter(src => src.startsWith("/media/")));
