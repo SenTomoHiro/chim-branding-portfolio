@@ -211,13 +211,13 @@
     ]
   },
   {
-    "caseId": "N025",
+    "caseId": "N024",
     "title": "大胡子可可 × TATAN",
     "material": "圣诞 470 mm 手提袋",
     "drawing": "site-next/sources/craft/n025-drawing.jpg",
     "photo": "site-next/sources/craft/n025-photo.jpg",
     "fold": { "axis": "x", "lines": [0.0904, 0.1819, 0.2731, 0.5017, 0.5931, 0.6847], "bottom": 0.7896, "printBounds": [0.054, 0.131, 0.913, 0.931] },
-    "href": "/site-next/work/N025/",
+    "href": "/site-next/work/N024/",
     "items": [
       {
         "role": "primary",
@@ -267,13 +267,13 @@
     ]
   },
   {
-    "caseId": "SL005",
+    "caseId": "SL004",
     "title": "春莱 · 桃花桂花艺人系列",
     "material": "桃花杯套",
     "drawing": "site-next/sources/craft/sl005-drawing.jpg",
     "photo": "site-next/sources/craft/sl005-photo.jpg",
     "fold": { "axis": "wrap", "lines": [], "wrapBounds": [0.1169, 0.4414, 0.8848, 0.9426] },
-    "href": "/site-next/work/SL005/",
+    "href": "/site-next/work/SL004/",
     "familyLayout": "phone",
     "items": [
       {

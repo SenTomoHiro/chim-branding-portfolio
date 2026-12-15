@@ -1,3 +1,4 @@
+import { retiredWorkPath } from "./retired-works";
 import { getPortfolioPdfCases, resolvePortfolioPdfImages } from "./pdf-portfolio";
 import { groupBodyAssets } from "./chapters";
 import type { ContentData, PortfolioCase } from "./types";
@@ -95,6 +96,7 @@ export function pdfSourceValue(content: ContentData, target: PdfTarget, timeline
     const book = timeline && brandBooks(timeline).find(group => group.id === target.slice(12));
     if (!book) throw new Error("找不到品牌组：" + target);
     const cases = book.members.map(({ id }) => {
+      if (retiredWorkPath(id)) throw new Error(`案例已归档：${id}`);
       const item = content.cases.find(entry => entry.id === id);
       if (!item) throw new Error("品牌组案例不存在：" + id);
       return caseSource(item);
@@ -103,6 +105,7 @@ export function pdfSourceValue(content: ContentData, target: PdfTarget, timeline
   }
   if (target.startsWith("case:")) {
     const id = target.slice(5).toLowerCase();
+    if (retiredWorkPath(id)) throw new Error(`案例已归档：${id}`);
     const item = content.cases.find((entry) => entry.id.toLowerCase() === id);
     if (!item) throw new Error(`找不到案例：${target.slice(5)}`);
     return { renderVersion: PDF_RENDER_VERSION, target, item: caseSource(item) };

@@ -4831,17 +4831,17 @@
         {
           "id": "L012-WEN-001",
           "type": "image",
-          "src": "/media/cases/L012/final-20261210-ffd965fc93acbb.webp",
+          "src": "/media/cases/L012/final-20261215-b9a7657e9c36d6.webp",
           "layout": "half",
-          "width": 3200,
-          "height": 2263,
+          "width": 2580,
+          "height": 2322,
           "portfolioPdfSelected": true,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "ffd965fc93acbbd06c13e654e9cf3f1b783282481c7bcbb2303e0df15190d3d8",
-            "width": 3200,
-            "height": 2263
+            "uploadedAt": "2026-12-15T10:58:46.373Z",
+            "sha256": "b9a7657e9c36d6a320f0c7863106d1c00bf0956a8e8c588352f200cbd2ba59cf",
+            "width": 2580,
+            "height": 2322
           }
         },
         {
@@ -10336,8 +10336,8 @@
     {
       "id": "SL001",
       "brandName": "春莱",
-      "projectName": "发展期",
-      "intro": "2022–2025，围绕春莱门店、包装与线上触点持续更新品牌视觉。从早期季节物料到 2023 秋冬 IP，再到 2025 品牌应用更新，呈现一套随经营场景逐步生长的视觉系统。",
+      "projectName": "发展期 · IP 雏形",
+      "intro": "2023 年，春莱在更新品牌视觉时引入了早期角色形象。角色出现在装修围挡、门店灯箱和点单页面上。",
       "business": "branding",
       "categories": [
         "drinks",
@@ -10432,13 +10432,13 @@
     {
       "id": "SL002",
       "brandName": "春莱",
-      "projectName": "新品KV",
-      "intro": "2023，以旧报纸、印章与东南亚街头记忆构成古早咖啡系列。视觉从预告、上市海报延展到平台头图与产品菜单，保留朴素而鲜明的手作气质。",
+      "projectName": "新品 KV",
+      "intro": "古早咖啡 · 铁观音 · 椰子冰淇淋 · 清斋茶新年版 · 春节红包 · 薄荷 · 泰式咸奶酪 · 新年系列",
       "business": "branding",
       "categories": [
         "drinks"
       ],
-      "primaryIndustry": "咖啡",
+      "primaryIndustry": "茶饮",
       "media": [
         {
           "id": "SL002-CL-078",
@@ -10482,7 +10482,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 01",
-            "title": "02-古早咖啡"
+            "title": "古早咖啡"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -10490,6 +10490,21 @@
             "sha256": "1eb6e9d6acab0c0aa0fab3e2bc631de0d3f8e84edac047ba7dccf38c698ce83b",
             "width": 2400,
             "height": 1600
+          }
+        },
+        {
+          "id": "SL002-补制-0812",
+          "type": "image",
+          "src": "/media/cases/SL002/final-20261215-af31f035a2a9ee.webp",
+          "layout": "full",
+          "width": 2580,
+          "height": 2322,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-15T11:29:52.474Z",
+            "sha256": "af31f035a2a9eee76218af4cbf1f4a478e4c5096a8f3f32f603026f54e3a657b",
+            "width": 2580,
+            "height": 2322
           }
         },
         {
@@ -10597,7 +10612,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 02",
-            "title": "03-铁观音"
+            "title": "铁观音"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -10605,6 +10620,21 @@
             "sha256": "51b4f93a4d93045a5778d5074c10e01cb8ed6e98fd5dfaa06ffaecca8daafe64",
             "width": 2400,
             "height": 1800
+          }
+        },
+        {
+          "id": "SL002-补制-0840",
+          "type": "image",
+          "src": "/media/cases/SL002/final-20261215-e4b0cd58efe9b3.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-15T11:29:52.474Z",
+            "sha256": "e4b0cd58efe9b3a13ef256d71d4fb83417adda307fca49eaea33a365fdbe0ffa",
+            "width": 2400,
+            "height": 1600
           }
         },
         {
@@ -10692,7 +10722,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 03",
-            "title": "230703-椰子冰淇淋"
+            "title": "椰子冰淇淋"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -10727,7 +10757,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 04",
-            "title": "240114-清斋茶新年版"
+            "title": "清斋茶新年版"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -10746,7 +10776,7 @@
           "height": 2400,
           "section": {
             "eyebrow": "CHAPTER 05",
-            "title": "240127-春节物料多个"
+            "title": "春节海报与红包"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -10945,7 +10975,7 @@
           "height": 1695,
           "section": {
             "eyebrow": "CHAPTER 06",
-            "title": "240514-薄荷新品"
+            "title": "薄荷新品"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11004,16 +11034,16 @@
         {
           "id": "SL002-补制-0918",
           "type": "image",
-          "src": "/media/cases/SL002/final-20261210-f7cc287f6a31a4.webp",
+          "src": "/media/cases/SL002/final-20261215-2687d06af324e5.webp",
           "layout": "full",
-          "width": 1440,
-          "height": 1030,
+          "width": 1800,
+          "height": 2400,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "f7cc287f6a31a4593899c0e4bb02ad16b401bb137f8d6618105600241080cfb3",
-            "width": 1440,
-            "height": 1030
+            "uploadedAt": "2026-12-15T10:47:06.871Z",
+            "sha256": "2687d06af324e53c1c2cb98ec2f0a0bf19ac8187d587306107278d610599b9d9",
+            "width": 1800,
+            "height": 2400
           }
         },
         {
@@ -11055,7 +11085,7 @@
           "height": 1710,
           "section": {
             "eyebrow": "CHAPTER 07",
-            "title": "241015-春莱泰式咸奶酪新品物料"
+            "title": "泰式咸奶酪"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11105,7 +11135,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 08",
-            "title": "241231-春莱-纸杯改色-印前转曲"
+            "title": "纸杯改色"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11125,7 +11155,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 09",
-            "title": "250122-春莱-700ml经典款-新年"
+            "title": "700ml 经典款 · 新年"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11327,20 +11357,20 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": true
     },
     {
       "id": "SL004",
       "brandName": "春莱",
       "projectName": "重要联名",
-      "intro": "2023，围绕小蓝鸭角色与白玉龙眼产品建立轻松直接的联名视觉。角色、杯身插画、活动机制与平台传播共同组成完整的联名发布节奏。",
+      "intro": "小蓝鸭与龙眼 · 桂花系列 · TATAN 与椰子",
       "business": "branding",
       "categories": [
         "drinks",
         "ip"
       ],
-      "primaryIndustry": "茶饮联名",
+      "primaryIndustry": "茶饮",
       "media": [
         {
           "id": "SL004-CL-110",
@@ -11384,7 +11414,7 @@
           "portfolioPdfSelected": true,
           "section": {
             "eyebrow": "CHAPTER 01",
-            "title": "2312-龙眼小蓝鸭联名"
+            "title": "龙眼 · 小蓝鸭联名"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11392,6 +11422,21 @@
             "sha256": "0fa5949d1ab48d50626d8dcdff2fdd2be67874c2f853c53761a3bcde0dff79eb",
             "width": 1935,
             "height": 2250
+          }
+        },
+        {
+          "id": "SL004-补制-0976",
+          "type": "image",
+          "src": "/media/cases/SL004/final-20261215-5ce3825c0f6455.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-15T11:29:52.474Z",
+            "sha256": "5ce3825c0f6455d04e5ae4770d04e04cc769f2d8045760e6029e1892e314e5ac",
+            "width": 2400,
+            "height": 1600
           }
         },
         {
@@ -11434,7 +11479,7 @@
           "height": 1800,
           "section": {
             "eyebrow": "CHAPTER 02",
-            "title": "240120-桂花艺人&普通物料"
+            "title": "桂花 · 艺人与常规系列"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11648,7 +11693,7 @@
           "height": 2250,
           "section": {
             "eyebrow": "CHAPTER 03",
-            "title": "240526-TATAN椰子"
+            "title": "椰子 · TATAN 联名"
           },
           "provenance": {
             "sourceType": "admin-upload",
@@ -11686,6 +11731,21 @@
             "sha256": "ebebf6712e4c08aa21422d181110bd5f902d6e7baafab3c10118fca7ba7c9ed9",
             "width": 1935,
             "height": 2250
+          }
+        },
+        {
+          "id": "SL004-补制-1058",
+          "type": "image",
+          "src": "/media/cases/SL004/final-20261215-6765f02f56a3d4.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-15T11:29:52.474Z",
+            "sha256": "6765f02f56a3d426cda740cbd06a4a1499c70711f6dab597d9ec6e81ed8f8f03",
+            "width": 2400,
+            "height": 1600
           }
         },
         {
@@ -12136,13 +12196,13 @@
           "portfolioPdfSelected": true
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": true
     },
     {
       "id": "SL006",
       "intro": "2024，为内蒙古区域限定热饮建立简洁的地域视觉。草原地貌、暖黄色与两款产品共同构成一组短而完整的门店传播单元。 蓝黄配色杯贴沿用「咸、香、厚、浓」的文字编排和草原线描。",
-      "published": true,
+      "published": false,
       "business": "branding",
       "categories": [
         "drinks"
@@ -12196,7 +12256,7 @@
     {
       "id": "SL007",
       "intro": "2024，以宝宝角色、椰子产品与蓝绿放射图形建立联名系列。完成态海报、平台门店系统与三款产品共同呈现轻快、清晰的商业应用。",
-      "published": true,
+      "published": false,
       "business": "branding",
       "categories": [
         "drinks",
@@ -12891,14 +12951,14 @@
     {
       "id": "N024",
       "brandName": "大胡子可可",
-      "projectName": "冬季热饮新品系列",
-      "intro": "以大胡子人物肖像和高饱和色彩连续发布冬季热饮，并在茶香、香蕉与棉花糖风味中扩展产品叙事。",
+      "projectName": "季节新品与联名包装",
+      "intro": "从冬季热饮到圣诞、新年限定，大胡子可可把不同主题的图案印在纸杯和手提袋上。与 TATAN 合作的系列还包括门店立牌、贴纸与随杯小物。",
       "business": "branding",
       "categories": [
         "drinks",
         "ip"
       ],
-      "primaryIndustry": "冬季热饮",
+      "primaryIndustry": "饮品",
       "media": [
         {
           "id": "N024-COCOA-008",
@@ -13947,7 +14007,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": true
     },
     {
@@ -14622,14 +14682,14 @@
         {
           "id": "N029-BKK-003",
           "type": "image",
-          "src": "/media/cases/N029/final-20261210-7dacb5133e7fcf.webp",
+          "src": "/media/cases/N029/final-20261215-640fe213a13f1f.webp",
           "layout": "full",
           "width": 1800,
           "height": 2400,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "7dacb5133e7fcf4c89fa009f79afb95a8f2a8d9996a302e872e919882e3b865c",
+            "uploadedAt": "2026-12-15T11:40:09.215Z",
+            "sha256": "640fe213a13f1fff0ad9e9c28e1917b40cfdf67a9ae2621eee7be950a41cd9a2",
             "width": 1800,
             "height": 2400
           }
@@ -15565,7 +15625,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -15834,7 +15894,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -15983,14 +16043,14 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
       "id": "N043",
       "brandName": "春莱",
-      "projectName": "成熟期",
-      "intro": "蓝底黄字的海报把三杯杨梅饮品聚在一起，另一张放大了带青柠的冰沙。大众点评的五张粉底头图以杨梅造型的角色开场，再逐杯展示四款饮品。",
+      "projectName": "成熟期 · 千店规模",
+      "intro": "2025 年的品牌升级中，春莱把角色形象用在门店围挡、菜单和杯套上。山茶花、芭乐、杨梅的新品海报与节气系列，呈现了这套视觉在不同季节的变化。",
       "business": "branding",
       "categories": [
         "drinks"
@@ -16764,7 +16824,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -16853,7 +16913,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -16932,7 +16992,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -16987,7 +17047,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17062,7 +17122,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17117,7 +17177,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17172,7 +17232,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17185,7 +17245,7 @@
         "drinks"
       ],
       "primaryIndustry": "茶饮",
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false,
       "media": [
         {
@@ -17539,7 +17599,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17654,7 +17714,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17742,7 +17802,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -17893,7 +17953,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18019,7 +18079,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18075,7 +18135,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18128,7 +18188,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18181,7 +18241,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18234,7 +18294,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18294,7 +18354,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18451,7 +18511,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18580,7 +18640,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18657,7 +18717,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18762,7 +18822,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18846,7 +18906,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -18901,7 +18961,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19008,7 +19068,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19079,7 +19139,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19134,7 +19194,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19221,7 +19281,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19281,7 +19341,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -19295,7 +19355,7 @@
       "primaryIndustry": "茶饮",
       "business": "branding",
       "includeInPortfolioPdf": false,
-      "published": true,
+      "published": false,
       "media": [
         {
           "id": "N074-OS22-1",
@@ -19403,14 +19463,14 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
       "id": "N065",
       "brandName": "春莱",
-      "projectName": "初创期（水彩风格）",
-      "intro": "收录春莱油柑季预告与印刷包材、臻清联名柠茶海报，以及夏日香茶预告与 520 门店活动。",
+      "projectName": "初创期 · 水彩风格",
+      "intro": "2022 年，春莱用水彩描绘茶叶与鲜果。夏季和冬季的两次视觉更新，从门店菜单、灯箱延伸到点单页面，也为芭乐、油柑等新品画出各自的季节。",
       "business": "branding",
       "categories": [
         "drinks"
@@ -19448,6 +19508,85 @@
           }
         },
         {
+          "id": "N065-CL-007",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-116a67d5bf915e.webp",
+          "layout": "full",
+          "width": 2450,
+          "height": 2021,
+          "section": {
+            "eyebrow": "CHAPTER 01",
+            "title": "22年夏季VI更新"
+          },
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "116a67d5bf915e919e71df1415d69a62a995a28e673252a43f1921cf8cd1543e",
+            "width": 2450,
+            "height": 2021
+          }
+        },
+        {
+          "id": "N065-CL-008",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-02f6381fe2841a.webp",
+          "layout": "full",
+          "width": 2490,
+          "height": 1800,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "02f6381fe2841ac9bb2010615032fd4ba6b4bc8015fe78875dec5754a5445f1d",
+            "width": 2490,
+            "height": 1800
+          }
+        },
+        {
+          "id": "N065-CL-009",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-75e1c2542a4096.webp",
+          "layout": "full",
+          "width": 3200,
+          "height": 1327,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "75e1c2542a4096484a20da266b0c39a9b8417a55c3b8eabfd0e99b0b9fef560a",
+            "width": 3200,
+            "height": 1327
+          }
+        },
+        {
+          "id": "N065-CL-014",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-929041dd7a2fd8.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "929041dd7a2fd877ba04ed1a13eb8e6752868b346a9056c83e30dca3a7bc4da1",
+            "width": 2400,
+            "height": 1600
+          }
+        },
+        {
+          "id": "N065-CL-173",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-3647fe4d96daf6.webp",
+          "layout": "full",
+          "width": 1350,
+          "height": 2045,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "3647fe4d96daf66c9b2182b407ee9f3a9e6ad7226cc81f7bf5555226ddd2a846",
+            "width": 1350,
+            "height": 2045
+          }
+        },
+        {
           "id": "N065-CL-001",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-3ca307a39a9cd9.webp",
@@ -19455,7 +19594,7 @@
           "width": 2400,
           "height": 1697,
           "section": {
-            "eyebrow": "CHAPTER 01",
+            "eyebrow": "CHAPTER 02",
             "title": "22年冬季VI更新"
           },
           "provenance": {
@@ -19599,85 +19738,6 @@
             "sha256": "b1980079eb9fd06af8eb531d477df9ca106f57c027002ec7f40b30be57356339",
             "width": 2880,
             "height": 2036
-          }
-        },
-        {
-          "id": "N065-CL-007",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-116a67d5bf915e.webp",
-          "layout": "full",
-          "width": 2450,
-          "height": 2021,
-          "section": {
-            "eyebrow": "CHAPTER 02",
-            "title": "22年夏季VI更新"
-          },
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "116a67d5bf915e919e71df1415d69a62a995a28e673252a43f1921cf8cd1543e",
-            "width": 2450,
-            "height": 2021
-          }
-        },
-        {
-          "id": "N065-CL-008",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-02f6381fe2841a.webp",
-          "layout": "full",
-          "width": 2490,
-          "height": 1800,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "02f6381fe2841ac9bb2010615032fd4ba6b4bc8015fe78875dec5754a5445f1d",
-            "width": 2490,
-            "height": 1800
-          }
-        },
-        {
-          "id": "N065-CL-009",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-75e1c2542a4096.webp",
-          "layout": "full",
-          "width": 3200,
-          "height": 1327,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "75e1c2542a4096484a20da266b0c39a9b8417a55c3b8eabfd0e99b0b9fef560a",
-            "width": 3200,
-            "height": 1327
-          }
-        },
-        {
-          "id": "N065-CL-014",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-929041dd7a2fd8.webp",
-          "layout": "full",
-          "width": 2400,
-          "height": 1600,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "929041dd7a2fd877ba04ed1a13eb8e6752868b346a9056c83e30dca3a7bc4da1",
-            "width": 2400,
-            "height": 1600
-          }
-        },
-        {
-          "id": "N065-CL-173",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-3647fe4d96daf6.webp",
-          "layout": "full",
-          "width": 1350,
-          "height": 2045,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "3647fe4d96daf66c9b2182b407ee9f3a9e6ad7226cc81f7bf5555226ddd2a846",
-            "width": 1350,
-            "height": 2045
           }
         },
         {
@@ -20351,7 +20411,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20405,7 +20465,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20485,7 +20545,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20540,7 +20600,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20595,7 +20655,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20683,7 +20743,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -20879,7 +20939,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -21093,7 +21153,7 @@
           }
         }
       ],
-      "published": true,
+      "published": false,
       "includeInPortfolioPdf": false
     },
     {
@@ -21189,8 +21249,8 @@
     {
       "id": "F-ITONJUICE",
       "brandName": "ITONJUICE",
-      "projectName": "",
-      "intro": "",
+      "projectName": "果汁品牌视觉与包装",
+      "intro": "开业海报与围挡以蓝天和水果插画为主画面。纸袋延续了这组插画，纸杯与瓶贴则用简化的图形呈现水果和植物。",
       "business": "branding",
       "categories": [
         "drinks"
@@ -21245,14 +21305,14 @@
         {
           "id": "F-ITONJUICE-ITON-006",
           "type": "image",
-          "src": "/media/cases/F-ITONJUICE/final-20261210-d8bd62a6e1e342.webp",
+          "src": "/media/cases/F-ITONJUICE/final-20261215-3c8955b5cf6b74.webp",
           "layout": "half",
           "width": 1800,
           "height": 2400,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "d8bd62a6e1e3422e53246a73da263e524d09ce98fa3348d128d069d7667a7a64",
+            "uploadedAt": "2026-12-15T11:37:27.398Z",
+            "sha256": "3c8955b5cf6b74a7cc53fadcb694c4d2ac07160476529515f1b42183655c38f2",
             "width": 1800,
             "height": 2400
           }
@@ -21260,14 +21320,14 @@
         {
           "id": "F-ITONJUICE-ITON-007",
           "type": "image",
-          "src": "/media/cases/F-ITONJUICE/final-20261210-623afb68de0815.webp",
+          "src": "/media/cases/F-ITONJUICE/final-20261215-07d12c040d916f.webp",
           "layout": "half",
           "width": 1800,
           "height": 2400,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "623afb68de081549582b8be909f6b1cefbccc04f737281eeec9e8916ba440c29",
+            "uploadedAt": "2026-12-15T11:05:45.484Z",
+            "sha256": "07d12c040d916f427095037c5c8dbc5a8be0eb5b5a9f0787848849ffc9db4176",
             "width": 1800,
             "height": 2400
           }
@@ -21335,14 +21395,14 @@
         {
           "id": "F-ITONJUICE-补制-0004",
           "type": "image",
-          "src": "/media/cases/F-ITONJUICE/final-20261210-43a15cd2571f2b.webp",
+          "src": "/media/cases/F-ITONJUICE/final-20261215-09f93c9f6d3528.webp",
           "layout": "full",
           "width": 1800,
           "height": 2400,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "43a15cd2571f2b9d7af219b00de56c9a5f05c43cbf30ee5b4c2b6c003ceaa37a",
+            "uploadedAt": "2026-12-15T11:13:15.931Z",
+            "sha256": "09f93c9f6d3528f4193dc8db1274eb5a4608a9eb3f8d6e5ad41844f641920d3c",
             "width": 1800,
             "height": 2400
           }
@@ -21374,10 +21434,12 @@
     "N007",
     "N020",
     "L012",
+    "N065",
     "SL001",
+    "N043",
     "SL002",
-    "SL003",
     "SL004",
+    "SL003",
     "SL005",
     "SL006",
     "SL007",
@@ -21408,7 +21470,6 @@
     "N046",
     "N041",
     "N045",
-    "N043",
     "N047",
     "N048",
     "N085",
@@ -21429,7 +21490,6 @@
     "N056",
     "N063",
     "N072",
-    "N065",
     "N064",
     "N071",
     "N076",

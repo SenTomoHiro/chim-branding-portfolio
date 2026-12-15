@@ -106,7 +106,7 @@
   inset: 0;
   backface-visibility: hidden;
 }
-.site-next .sn-craft-scene[data-case="SL005"] .sn-craft-wrap-panel .sn-craft-panel {
+.site-next .sn-craft-scene[data-case="SL004"] .sn-craft-wrap-panel .sn-craft-panel {
   /* Exclude the flat proof's white margin around the die-cut portrait. */
   clip-path: polygon(0 65.2%, 40.2% 65.2%, 41.4% 62.1%, 42.9% 59%,
     45.7% 55.6%, 48.4% 53.5%, 48.7% 49.8%, 49.2% 46.4%, 50.8% 44.1%,

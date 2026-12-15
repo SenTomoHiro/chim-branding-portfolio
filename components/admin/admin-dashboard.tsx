@@ -1,5 +1,6 @@
 "use client";
 
+import { retiredWorkPath } from "@/lib/retired-works";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { caseFullTitle } from "@/lib/case-title";
@@ -27,7 +28,7 @@ function OrderSection({ title, description, type, cases, order, query, onOrder, 
   return <section className="adminSection" data-order-type={type}>
     <div className="sectionHeading"><div><h2>{title}</h2><p>{description}</p></div><div><button className="primaryButton" disabled={searching || pending || !dirty} onClick={saveOrder}>{pending ? "保存中…" : "保存排序"}</button>{dirty && <span className="saveMessage" role="status">排序有未保存修改</span>}{message && <span className="saveMessage" role="status">{message}</span>}</div></div>
     <div className="adminCaseList">{visible.map((item, index) => <article key={item.id} data-case-id={item.id} {...(!searching && sortable.rowProps(item.id))}>
-      <button type="button" className="dragHandle" aria-label={`拖动${caseFullTitle(item)}`} disabled={searching} {...(!searching && sortable.handleProps(item.id))}>⠿</button><div className="adminThumb"><img src={contentMediaUrl(getCaseCover(item)!.src)} alt="" draggable={false} /></div><div className="adminCaseName"><strong>{caseFullTitle(item)}</strong><span>{formatCaseMetadata(item, true)}</span></div><button className={`status ${item.published ? "published" : ""}`} onClick={() => onToggle(item)}>{item.published ? "已发布" : "草稿"}</button><div className="mobileReorder"><button disabled={searching || index === 0} onClick={() => onOrder(moveIdByOffset(ordered, item.id, -1).map((entry) => entry.id))}>↑</button><button disabled={searching || index === ordered.length - 1} onClick={() => onOrder(moveIdByOffset(ordered, item.id, 1).map((entry) => entry.id))}>↓</button></div><Link href={`/admin/cases/?id=${encodeURIComponent(item.id)}`} onClick={navigateAdmin}>编辑</Link><button className="dangerText" onClick={() => onRemove(item)}>删除</button>
+      <button type="button" className="dragHandle" aria-label={`拖动${caseFullTitle(item)}`} disabled={searching} {...(!searching && sortable.handleProps(item.id))}>⠿</button><div className="adminThumb"><img src={contentMediaUrl(getCaseCover(item)!.src)} alt="" draggable={false} /></div><div className="adminCaseName"><strong>{caseFullTitle(item)}</strong><span>{formatCaseMetadata(item, true)}</span></div><button className={`status ${item.published ? "published" : ""}`} disabled={!!retiredWorkPath(item.id)} title={retiredWorkPath(item.id)} onClick={() => onToggle(item)}>{retiredWorkPath(item.id) ? "已归档" : item.published ? "已发布" : "草稿"}</button><div className="mobileReorder"><button disabled={searching || index === 0} onClick={() => onOrder(moveIdByOffset(ordered, item.id, -1).map((entry) => entry.id))}>↑</button><button disabled={searching || index === ordered.length - 1} onClick={() => onOrder(moveIdByOffset(ordered, item.id, 1).map((entry) => entry.id))}>↓</button></div><Link href={`/admin/cases/?id=${encodeURIComponent(item.id)}`} onClick={navigateAdmin}>编辑</Link><button className="dangerText" onClick={() => onRemove(item)}>删除</button>
     </article>)}</div>
   </section>;
 }

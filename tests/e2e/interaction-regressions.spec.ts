@@ -10,8 +10,8 @@ const longTitle = byId("SL001");
 const shortTitle = byId("N003");
 const mixedTitle = byId("N005");
 const first = byId("N024");
-const second = byId("N025");
-const third = byId("N026");
+const second = byId("N026");
+const third = byId("N027");
 test.setTimeout(180_000);
 const waitForCase = (page: Page, id: string) => page.waitForURL((url) => url.pathname === "/legacy/work" && url.searchParams.get("id") === id);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { retiredWorkPath } from "@/lib/retired-works";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -90,7 +91,7 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
   const transformBody = (transform: (body: CaseMedia[]) => CaseMedia[]) => setItem((current) => ({ ...current, media: replaceCaseBodyMedia(current, transform(getCaseBodyMedia(current))) }));
   const setBusiness = (business: Business) => setItem((current) => ({ ...current, business, categories: business === "photography" ? [] : current.categories }));
   const toggleCategory = (category: CaseCategory) => setItem((current) => ({ ...current, categories: current.categories.includes(category) ? current.categories.filter((entry) => entry !== category) : [...current.categories, category] }));
-  const pdfChoice = (selected: boolean, onChange: (selected: boolean) => void, label: string) => <div className="pdfInlineChoice"><label className="checkLabel"><input type="checkbox" checked={selected} onChange={(event) => onChange(event.target.checked)} /> {label}</label></div>;
+  const pdfChoice = (selected: boolean, onChange: (selected: boolean) => void, label: string) => <div className="pdfInlineChoice"><label className="checkLabel"><input type="checkbox" checked={selected} disabled={!!retiredWorkPath(item.id)} onChange={(event) => onChange(event.target.checked)} /> {label}</label></div>;
 
   async function addMedia(files?: FileList | File[], groupId = hasChapters ? UNSECTIONED_GROUP : groups[0]?.id || UNSECTIONED_GROUP) {
     const queued = Array.from(files || []);
@@ -177,11 +178,11 @@ export function CaseForm({ initial, persistence, generatePdf, pdfCacheEntry }: {
       <fieldset className="taxonomyField"><legend>所属业务</legend><div className="optionRow">{BUSINESSES.map((business) => <label key={business.value}><input type="radio" name="business" value={business.value} checked={item.business === business.value} onChange={() => setBusiness(business.value)} />{business.zh}</label>)}</div></fieldset>
       <fieldset className="taxonomyField" disabled={item.business === "photography"}><legend>所属分类</legend><div className="optionRow">{CASE_CATEGORIES.map((category) => <label key={category.value}><input type="checkbox" checked={item.categories.includes(category.value)} onChange={() => toggleCategory(category.value)} />{category.zh}</label>)}</div>{item.business === "photography" && <p className="fieldHint">商业摄影无需选择所属分类</p>}</fieldset>
       <label className="fullField">细分品类<input value={item.primaryIndustry} onChange={(event) => set("primaryIndustry", event.target.value)} placeholder="例如：汉堡、水饺、咖啡、奶茶" /></label>
-      <label className="checkLabel fullField"><input type="checkbox" checked={item.published} onChange={(event) => set("published", event.target.checked)} /> 发布到前台</label>
+      <label className="checkLabel fullField"><input type="checkbox" checked={item.published} disabled={!!retiredWorkPath(item.id)} onChange={(event) => set("published", event.target.checked)} /> {retiredWorkPath(item.id) ? `已归档 · 旧址转至 ${retiredWorkPath(item.id)}` : "发布到前台"}</label>
     </div></section>
     <section className="formSection chapterEditor"><div className="sectionHeading"><div><h2>案例媒体</h2><p>统一顺序同步网站与所有 PDF；前两张图片自动担任封面与详情页首图，视频不占用这两个角色。</p></div><div className="bodyMediaActions">
-      <label className="checkLabel pdfMembership"><input type="checkbox" checked={item.includeInPortfolioPdf} onChange={(event) => set("includeInPortfolioPdf", event.target.checked)} /> 加入合集 PDF</label>
-      {generatePdf && isPersisted && <PdfGenerateAction generatePdf={generatePdf} target={`case:${item.id}`} label="生成案例 PDF" sourceHash={pdfSourceHash({ cases: [item], defaultOrder: [item.id], photographyCaseOrder: [item.id] }, `case:${item.id}`)} cacheEntry={pdfCacheEntry} disabled={dirty || pending} hint={dirty ? "请先保存" : undefined} />}
+      <label className="checkLabel pdfMembership"><input type="checkbox" checked={item.includeInPortfolioPdf} disabled={!!retiredWorkPath(item.id)} onChange={(event) => set("includeInPortfolioPdf", event.target.checked)} /> 加入合集 PDF</label>
+      {generatePdf && isPersisted && !retiredWorkPath(item.id) && <PdfGenerateAction generatePdf={generatePdf} target={`case:${item.id}`} label="生成案例 PDF" sourceHash={pdfSourceHash({ cases: [item], defaultOrder: [item.id], photographyCaseOrder: [item.id] }, `case:${item.id}`)} cacheEntry={pdfCacheEntry} disabled={dirty || pending} hint={dirty ? "请先保存" : undefined} />}
       <button type="button" className="secondaryButton" disabled={!chapterCandidates.length} onClick={() => openChapterDraft()}>＋ 添加章节</button>
       <label className="primaryButton">{uploading ? uploadProgress : hasChapters ? "上传未分章节媒体" : "批量上传媒体"}<input type="file" multiple disabled={uploading} accept="image/*,video/mp4,video/webm" onChange={(event) => void addMedia(event.target.files || undefined)} /></label>
     </div></div>

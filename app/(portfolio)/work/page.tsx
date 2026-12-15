@@ -14,8 +14,8 @@ export default function WorkEntry() {
   // can resolve to the detail documents generated from the path segment.
   const destinations = works.filter(item => item.published === true)
     .map(({ id }) => [id.toLowerCase(), assetPath(workPath(id))]);
-  destinations.push(...Object.entries(workRedirects)
-    .map(([id, target]) => [id.toLowerCase(), assetPath(workPath(target))]));
+  destinations.push(...Array.from(workRedirects)
+    .map(([id, target]) => [id.toLowerCase(), assetPath(target)]));
   const lookup = JSON.stringify(destinations).replaceAll("<", "\\u003c");
   const oldEntry = JSON.stringify(assetPath("/site-next/work/"));
   return <>

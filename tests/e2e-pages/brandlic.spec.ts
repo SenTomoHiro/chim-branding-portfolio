@@ -70,3 +70,20 @@ test("mobile menu and image viewer restore focus and old N084 anchors resolve", 
   await page.getByRole("button", { name: "复制微信号" }).click();
   await expect(page.getByRole("status").filter({ hasText: "已复制微信号" })).toBeVisible();
 });
+
+test("retired cards are absent from the static feed; old links keep their query and fragment", async ({ page, request }) => {
+  const feed = await (await request.get(`${base}/data/content.json`)).json();
+  expect(feed.cases.every((item: { published: boolean }) => item.published)).toBe(true);
+  const order = [...feed.defaultOrder, ...feed.photographyCaseOrder];
+  expect(order).not.toContain("SL005");
+  expect(order.slice(order.indexOf("N065"), order.indexOf("N065") + 5)).toEqual(["N065", "SL001", "N043", "SL002", "SL004"]);
+  for (const [source, target] of [
+    ["/work/SL005/", "/work/SL004/"], ["/site-next/work/N069/", "/work/N065/"],
+    ["/work/?id=sl006", "/works/"], ["/legacy/work/?id=N025", "/work/N024/"],
+  ]) {
+    await page.goto(`${base}${source}${source.includes("?") ? "&" : "?"}from=works#detail`, { waitUntil: "commit" });
+    await expect(page).toHaveURL(`${base}${target}?from=works#detail`);
+  }
+  await page.goto(`${base}/legacy/print/case/?id=SL005`);
+  await expect(page.getByText("找不到 PDF 案例。")).toBeVisible();
+});

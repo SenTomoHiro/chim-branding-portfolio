@@ -30,6 +30,10 @@ async function loadContent() {
 }
 
 const content = await loadContent();
+const retired = JSON.parse(await readFile(new URL("../data/retired-works.json", import.meta.url), "utf8"));
+function assertActive(id) {
+  if (Object.hasOwn(retired, id.toUpperCase())) throw new Error(`案例已归档：${id}`);
+}
 const brandId = target.startsWith("brand-group:") ? target.slice(12) : undefined;
 if (brandId !== undefined && !/^[a-zA-Z0-9_-]+$/.test(brandId)) throw new Error("无效的品牌组 ID");
 const timeline = brandId ? JSON.parse(await readFile(argument("timeline", "data/corridor.json"), "utf8")) : null;
@@ -40,6 +44,7 @@ function targetCases(data, requestedTarget) {
     const ids = timeline.years.flatMap(row => row.groups.filter(g => g.id === brandId).flatMap(g => g.cases.map(c => c.id)));
     if (!ids.length) throw new Error("找不到品牌组：" + brandId);
     return ids.map(id => {
+      assertActive(id);
       const item = data.cases.find(c => c.id === id);
       if (!item) throw new Error("找不到案例：" + id);
       return { item, media: item.media.filter(asset => asset.type === "image") };
@@ -48,6 +53,7 @@ function targetCases(data, requestedTarget) {
   if (requestedTarget === "all") return data.cases.filter((item) => item.published).map((item) => ({ item, media: item.media.filter((asset) => asset.type === "image") }));
   if (requestedTarget.startsWith("case:")) {
     const id = requestedTarget.slice(5).toLowerCase();
+    assertActive(id);
     const item = data.cases.find((candidate) => candidate.id.toLowerCase() === id);
     if (!item) throw new Error(`找不到案例：${id}`);
     return [{ item, media: item.media.filter((asset) => asset.type === "image") }];

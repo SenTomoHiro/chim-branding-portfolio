@@ -16,8 +16,8 @@ for (const width of [390, 430, 820, 1440]) {
     const top = await card.evaluate(e=>e.getBoundingClientRect().top);
     await card.locator(".previewCover img").click();
     await page.waitForURL(/id=N024/);
-    await page.locator(".nextCase").click(); await page.waitForURL(/id=N025/);
     await page.locator(".nextCase").click(); await page.waitForURL(/id=N026/);
+    await page.locator(".nextCase").click(); await page.waitForURL(/id=N027/);
     await page.locator(".mediaFlow figure").last().scrollIntoViewIfNeeded();
     const entry = await page.evaluate(()=>sessionStorage.getItem("chim-case-list-entry"));
     await page.getByRole("button",{name:"返回顶部"}).click();
@@ -28,7 +28,7 @@ for (const width of [390, 430, 820, 1440]) {
     await expect.poll(()=>card.evaluate((e,t)=>Math.abs(e.getBoundingClientRect().top-t),top)).toBeLessThan(3);
     await expect(page.locator(".categoryPill")).toContainText("饮品");
     await page.goForward(); await page.waitForURL(/id=N024/);
-    await page.goForward(); await page.waitForURL(/id=N025/);
+    await page.goForward(); await page.waitForURL(/id=N026/);
     await page.getByRole("button",{name:"返回案例列表"}).click(); await page.waitForURL(/\/legacy\/drinks$/);
     await expect.poll(()=>card.evaluate((e,t)=>Math.abs(e.getBoundingClientRect().top-t),top)).toBeLessThan(3);
     // A full document navigation must not reuse a previous visit's entry.

@@ -1,5 +1,6 @@
 "use client";
 
+import { retiredWorkPath } from "@/lib/retired-works";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { brandBooks, type Timeline } from "@/lib/timeline";
@@ -78,7 +79,7 @@ export function RuntimeCasePrintPage() {
   const { data, error, retry } = useRuntimeContent();
   if (error) return <RuntimeError message={error} retry={retry} />;
   if (!data) return <RuntimeLoading label="正在准备 PDF 案例…" />;
-  const item = data.cases.find((entry) => entry.id.toLowerCase() === id.toLowerCase());
+  const item = !retiredWorkPath(id) && data.cases.find((entry) => entry.id.toLowerCase() === id.toLowerCase());
   return item ? <RuntimeCaseDocument item={item} /> : <RuntimeError message="找不到 PDF 案例。" retry={retry} />;
 }
 
@@ -117,7 +118,7 @@ export function RuntimeBrandPrintPage() {
   if (!timeline || !data) return <RuntimeLoading label="正在准备品牌组…" />;
   const book = brandBooks(timeline).find(b => b.id === id);
   if (!book) return <RuntimeError message="找不到品牌组。" retry={() => location.reload()} />;
-  const members = book.members.map(({ id }) => data.cases.find(c => c.id === id));
+  const members = book.members.map(({ id }) => data.cases.find(c => c.id === id && !retiredWorkPath(c.id)));
   if (!members.every((m): m is PortfolioCase => !!m)) return <RuntimeError message="品牌组引用的案例不存在。" retry={() => location.reload()} />;
   return <BrandPages book={book} cases={members} />;
 }

@@ -1,3 +1,4 @@
+import { retiredWorkPath } from "./retired-works";
 import type { AdminUploadProvenance, AssetProvenance, Business, CaseCategory, ContentData, PortfolioCase } from "./types";
 import { renumberChapters } from "./chapters";
 import { BUSINESSES, CASE_CATEGORIES } from "./taxonomy";
@@ -81,6 +82,7 @@ export function parseCase(value: unknown, existing?: PortfolioCase): PortfolioCa
     media, published: Boolean(input.published),
     includeInPortfolioPdf: Boolean(input.includeInPortfolioPdf),
   };
+  if (result.published && retiredWorkPath(result.id)) throw new Error("该旧址已跳转，请编辑对应主案。");
   const roles = getRoleImages(result.media);
   if (result.published && (!roles.cover || !roles.hero)) throw new Error("已发布案例至少需要 2 张图片（封面与详情页首图）");
   if (result.includeInPortfolioPdf && result.published && !resolvePortfolioPdfImages(result).length) throw new Error("加入总作品集 PDF 的已发布案例至少需要选择一张精选图片");

@@ -20,14 +20,17 @@ function run(command, args, options) {
 }
 
 async function addCompatibilityPages() {
+  const retired = new Map(Object.entries(JSON.parse(await readFile(path.join(root, "data/retired-works.json"), "utf8"))));
   const details = await readdir(path.join(output, "work"), { withFileTypes: true });
   const routes = ["", "about/", "contact/", "services/", "works/", "work/",
     ...details.filter(entry => entry.isDirectory()).map(entry => `work/${entry.name}/`)];
   for (const route of routes) {
     const html = await readFile(path.join(output, route, "index.html"), "utf8");
     if (!html.includes("<html")) throw new Error(`Missing exported page: /${route}`);
-    const target = `${basePath}/${route}`;
-    const canonical = `${siteURL}/${route}`;
+    const id = /^work\/([^/]+)\/$/.exec(route)?.[1];
+    const destination = retired.get(id) ?? `/${route}`;
+    const target = `${basePath}${destination}`;
+    const canonical = `${siteURL}${destination}`;
     const directory = path.join(output, "site-next", route);
     await mkdir(directory, { recursive: true });
     await writeFile(path.join(directory, "index.html"), `<!doctype html>
@@ -52,6 +55,7 @@ try {
   await mkdir(path.join(staging, "data"));
   await Promise.all([
     cp(path.join(root, "data/content.json"), path.join(staging, "data/content.json")),
+    cp(path.join(root, "data/retired-works.json"), path.join(staging, "data/retired-works.json")),
     cp(path.join(root, "data/corridor.json"), path.join(staging, "data/corridor.json")),
     cp(path.join(root, "data/reels.json"), path.join(staging, "data/reels.json")),
     cp(path.join(root, "data/craft.json"), path.join(staging, "data/craft.json")),
@@ -69,6 +73,7 @@ try {
   const content = JSON.parse(await readFile(path.join(staging, "data/content.json"), "utf8"));
   const manifest = JSON.parse(await readFile(path.join(staging, "public/site-next/images/manifest.json"), "utf8"));
   const mediaUrls = {};
+  // The editor also needs previews of archived originals and ordinary drafts.
   const used = new Set(content.cases.flatMap(item => item.media.map(asset => asset.src)).filter(src => src.startsWith("/media/")));
   for (const src of used) {
     const entry = manifest[src.slice(1)];

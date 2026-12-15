@@ -6,7 +6,7 @@ import { getCaseBodyMedia, getCaseCover, getCaseHero } from "@/lib/case-media";
 import { caseFullTitle } from "@/lib/case-title";
 import { groupBodyAssets } from "@/lib/chapters";
 import { pairedHalfIds } from "@/lib/media-layout";
-import { assetPath } from "@/lib/site-path";
+import { assetPath, canonicalUrl } from "@/lib/site-path";
 import { formatCaseMetadata } from "@/lib/taxonomy";
 import type { CaseMedia } from "@/lib/types";
 import { works } from "../../catalog";
@@ -23,14 +23,15 @@ type Route = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [...new Set([...works.map(({ id }) => id), ...Object.keys(workRedirects)])]
+  return [...new Set([...works.map(({ id }) => id), ...workRedirects.keys()])]
     .map(id => ({ id }));
 }
 
 export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const { id } = await params;
-  if (workRedirects[id]) return { title: "案例已合并", robots: { index: false },
-    alternates: { canonical: workCanonical(workRedirects[id]) } };
+  const redirect = workRedirects.get(id);
+  if (redirect) return { title: redirect === "/works/" ? "案例已下线" : "案例已合并", robots: { index: false },
+    alternates: { canonical: canonicalUrl(redirect) } };
   const item = works.find(work => work.id === id);
   if (!item) notFound();
   const title = `${caseFullTitle(item)}｜CHIM 晴和`;
@@ -79,12 +80,13 @@ function MediaFigure({ asset, paired = false, name, poster, hero = false }: {
 
 export default async function WorkDetail({ params }: Route) {
   const { id } = await params;
-  if (workRedirects[id]) {
-    const href = assetPath(workPath(workRedirects[id]));
+  const redirect = workRedirects.get(id);
+  if (redirect) {
+    const href = assetPath(redirect);
     const target = JSON.stringify(href).replaceAll("<", "\\u003c");
     return <>
       <script dangerouslySetInnerHTML={{ __html: `location.replace(${target} + location.search + location.hash);` }} />
-      <main id="main-content" className="ed-wrap"><a href={href}>前往合并后的案例</a></main>
+      <main id="main-content" className="ed-wrap"><a href={href}>{redirect === "/works/" ? "查看全部作品" : "前往合并后的案例"}</a></main>
     </>;
   }
 

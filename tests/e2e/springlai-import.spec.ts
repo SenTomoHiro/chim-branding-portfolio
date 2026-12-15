@@ -11,7 +11,7 @@ const importMap = await fetchOfficialJson<{
   cases: { id: string; name: string; bodyAssetCount: number }[];
   assets: { case: string; order: number; websiteAsset: string; sourceFinalAsset: string }[];
 }>("case-production/springlai-sol-v1.1/website-import-map.json");
-const springlai = content.cases.filter((item) => item.id.startsWith("SL") && item.published);
+const springlai = content.cases.filter((item) => /^春莱(?!小院)/.test(item.brandName) && item.published);
 const retiredProductSheet = "/media/springlai/inner-mongolia/03.jpg";
 
 test.setTimeout(180_000);
@@ -29,7 +29,8 @@ test("the frozen Springlai import records seven cases and 88 original assets", (
     const mapped = importMap.assets.filter((asset) => asset.case === item.name);
     expect(mapped.map((asset) => asset.order)).toEqual(Array.from({ length: item.bodyAssetCount }, (_, index) => index + 1));
   }
-  expect(springlai.map((item) => item.id).sort()).toEqual(importMap.cases.map((item) => item.id));
+  expect(content.cases.filter(item => item.id.startsWith("SL")).map(item => item.id).sort()).toEqual(importMap.cases.map(item => item.id));
+  expect(springlai.map(item => item.id).sort()).toEqual(["N043", "N065", "SL001", "SL002", "SL004"]);
   expect(content.cases.some((item) => item.published && ["L010", "L011", "L030"].includes(item.id))).toBe(false);
   expect(content.cases.flatMap((item) => item.media).some((asset) => asset.src === retiredProductSheet)).toBe(false);
 });
@@ -65,9 +66,8 @@ test("Springlai detail pages load all media without request, console, or layout 
 });
 
 test("Brand Evolution and peach chapters follow the current editorial sequence", async ({ page }) => {
-  const brand = springlai.find((item) => item.id === "SL001")!;
-  const peach = springlai.find((item) => item.id === "SL005")!;
-  const vi04 = importMap.assets.filter((asset) => asset.case === caseFullTitle(brand) && asset.order >= 28).sort((a, b) => a.order - b.order);
+  const brand = importMap.cases.find((item) => item.id === "SL001")!;
+  const vi04 = importMap.assets.filter((asset) => asset.case === brand.name && asset.order >= 28).sort((a, b) => a.order - b.order);
   expect(vi04.map((asset) => asset.sourceFinalAsset)).toEqual([
     "final-assets/01-overall-vi/28-VI-04-·-25年品牌升级与2025春夏-品牌升级-电子菜单.jpg",
     "final-assets/01-overall-vi/29-VI-04-·-25年品牌升级与2025春夏-品牌升级-新店围挡.jpg",
@@ -77,7 +77,7 @@ test("Brand Evolution and peach chapters follow the current editorial sequence",
     "final-assets/01-overall-vi/33-VI-04-·-25年品牌升级与2025春夏-端午节应用.jpg",
   ]);
 
-  for (const item of [brand, peach]) {
+  for (const item of springlai) {
     const sections = getCaseBodyMedia({ ...item, media: renumberChapters(item.media) }).flatMap((asset) => asset.section ? [asset.section] : []);
     expect(sections.length).toBeGreaterThan(0);
     await page.goto("/legacy" + casePath(item.id));

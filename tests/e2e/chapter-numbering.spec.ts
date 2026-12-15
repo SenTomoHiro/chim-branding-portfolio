@@ -4,8 +4,8 @@ import { casePath } from "../../lib/case-route";
 const cases = [
   { id: "N026", chapters: 3 },
   { id: "N027", chapters: 4 },
-  { id: "N028", chapters: 5 },
-  { id: "SL005", chapters: 3 },
+  { id: "N028", chapters: 4 },
+  { id: "SL004", chapters: 3 },
 ];
 
 test("new and existing cases share automatic two-digit Chapter numbering", async ({ page }) => {

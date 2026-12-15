@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { caseFullTitle } from "@/lib/case-title";
 import { getCaseCover } from "@/lib/case-media";
+import { retiredWorkPath } from "@/lib/retired-works";
 import { moveIdOver } from "@/lib/reorder";
 import { contentMediaUrl } from "@/lib/runtime-content";
 import { assetPath } from "@/lib/site-path";
@@ -62,7 +63,7 @@ export function TimelineAdmin({ initial, cases, save }: { initial: Timeline; cas
   const latest = Math.max(new Date().getFullYear(), ...draft.years.map(row => row.year));
   const earliest = Math.min(defaultAboutStartYear, ...draft.years.map(row => row.year));
   const years = Array.from({ length: latest - earliest + 1 }, (_, i) => i + earliest);
-  const visible = cases.filter(item => (!category || item.categories.some(c => c === category)) &&
+  const visible = cases.filter(item => !retiredWorkPath(item.id) && (!category || item.categories.some(c => c === category)) &&
     (!membership || assigned.has(item.id) === (membership === "in")) &&
     matchesCaseSearch(item, query));
   const preview = timelineForView(draft, view);

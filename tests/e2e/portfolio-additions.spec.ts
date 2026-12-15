@@ -4,7 +4,7 @@ import { caseFullTitle } from "../../lib/case-title";
 import { fetchOfficialContent } from "../helpers/official-content";
 
 const content = await fetchOfficialContent();
-const ids = ["N021", "N022", "N023", "L012", "N024", "N025"];
+const ids = ["N021", "N022", "N023", "L012", "N024", "SL002"];
 const additions = ids.map((id) => content.cases.find((item) => item.id === id)!);
 test.setTimeout(180_000);
 
@@ -55,5 +55,5 @@ async function expectReturn(page: Page, viewport: { width: number; height: numbe
 
 test("new long Chapter cases preserve filtered close-return position on desktop and mobile", async ({ page }) => {
   await expectReturn(page, { width: 1440, height: 900 }, "N024");
-  await expectReturn(page, { width: 390, height: 844 }, "N025");
+  await expectReturn(page, { width: 390, height: 844 }, "SL002");
 });

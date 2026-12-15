@@ -16,8 +16,8 @@ async function openA(page: Page) {
   return { card, top };
 }
 async function nextTwice(page: Page) {
-  await page.locator(".nextCase").click(); await page.waitForURL(/id=N025/);
   await page.locator(".nextCase").click(); await page.waitForURL(/id=N026/);
+  await page.locator(".nextCase").click(); await page.waitForURL(/id=N027/);
   await page.locator(".detailHero img").evaluate((image: HTMLImageElement) => image.decode());
 }
 async function restored(page: Page, top: number) {
@@ -111,7 +111,7 @@ test("reduced motion and external direct detail keep their existing safe Close",
   const { top } = await openA(page); await nextTwice(page);
   await page.getByRole("button", { name: "返回案例列表" }).click(); await restored(page, top);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/legacy/work?id=N026");
+  await page.goto("/legacy/work?id=N027");
   await page.getByRole("button", { name: "返回案例列表" }).click(); await page.waitForURL(/\/legacy$/);
   await expect(page.locator(".coverTransition,.coverTransitionViewport")).toHaveCount(0);
 });

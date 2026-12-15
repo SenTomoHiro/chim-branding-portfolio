@@ -29,7 +29,7 @@ test("Pages basePath keeps filtered close return position and direct-detail fall
   page.on("response", (response) => { if (response.status() >= 400) badResponses.push(`${response.status()} ${response.url()}`); });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/legacy/drinks/`);
-  const targetCase = content.cases.find((item) => item.id === "SL005")!;
+  const targetCase = content.cases.find((item) => item.id === "SL004")!;
   const target = page.locator(`[data-case-id="${targetCase.id}"]`);
   await target.scrollIntoViewIfNeeded();
   const before = await target.evaluate((element) => element.getBoundingClientRect().top);
@@ -44,7 +44,7 @@ test("Pages basePath keeps filtered close return position and direct-detail fall
   await expect(page.locator(".categoryPill")).toContainText("饮品");
 
   const first = content.cases.find((item) => item.id === "N024")!;
-  const second = content.cases.find((item) => item.id === "N025")!;
+  const second = content.cases.find((item) => item.id === "N026")!;
   await page.goto(`${base}/legacy/drinks/`);
   const firstCard = page.locator(`[data-case-id="${first.id}"]`);
   await firstCard.scrollIntoViewIfNeeded();

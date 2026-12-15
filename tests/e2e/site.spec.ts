@@ -53,7 +53,7 @@ test("all published case routes resolve with taxonomy metadata and reveal media"
   for (const item of published) {
     const response = await page.goto("/legacy" + casePath(item.id));
     expect(response?.status(), item.id).toBe(200);
-    await expect(page.getByRole("heading", { name: caseFullTitle(item) })).toBeVisible();
+    await expect(page.getByRole("heading", { name: caseFullTitle(item), exact: true, level: 1 })).toBeVisible();
     const taxonomy = item.business === "photography" ? "商业摄影" : item.categories.map((category) => ({ food: "餐饮", drinks: "饮品", ip: "IP", other: "其他" })[category]).join(" / ");
     await expect(page.locator(".detailMeta")).toHaveText(`${taxonomy} · ${item.primaryIndustry}`);
     await expect(page.locator(".detailHero img")).toHaveJSProperty("complete", true);
@@ -110,7 +110,7 @@ test("list controls return to top without changing category or history", async (
 });
 
 test("detail titles and floating controls remain usable across viewports", async ({ page }) => {
-  const longTitle = published.find((item) => item.id === "SL005")!;
+  const longTitle = [...published].sort((a, b) => caseFullTitle(b).length - caseFullTitle(a).length)[0];
   const shortTitle = published.find((item) => caseFullTitle(item).length <= 6)!;
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
     await page.setViewportSize(viewport);
@@ -205,7 +205,7 @@ test("category filter and case position survive detail close", async ({ page }) 
 
 test("mobile close restores the origin card without overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await expectCaseReturnPosition(page, "/legacy", "SL005");
+  await expectCaseReturnPosition(page, "/legacy", "SL004");
 });
 
 test("browser Back restores the source list and origin card", async ({ page }) => {

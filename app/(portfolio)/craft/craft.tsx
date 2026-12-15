@@ -163,7 +163,7 @@ function PrintMarks({ image, fold, index, cuesOnly }: { image: Plate; fold: Fold
 }
 
 function CraftAssembly({ scene, manifest }: { scene: CraftScene; manifest: Record<string, Plate> }) {
-  const copy = scene.caseId === "N025" ? tatanCraft : { title: scene.title, description: scene.material };
+  const copy = scene.caseId === "N024" ? tatanCraft : { title: scene.title, description: scene.material };
   return <article className="sn-craft-scene sn-craft-assembly" data-case={scene.caseId} data-assembly="">
     <div className="sn-craft-stage">
       {(scene.items as CraftItem[]).map((item, index) => {

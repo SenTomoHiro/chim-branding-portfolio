@@ -10,14 +10,14 @@ import type { ContentData } from "../../lib/types";
 // Freeze layout evidence to this checkout's fetched official baseline. Mixing
 // live main JSON with older checkout media invalidates before/after comparisons.
 const content: ContentData = JSON.parse(await readFile(new URL("../../data/content.json", import.meta.url), "utf8"));
-const caseIds = ["SL004", "N025", "L021", "L016"];
+const caseIds = ["SL004", "SL002", "L021", "L016"];
 test.setTimeout(120_000);
 
 // Mirror the Node preflight used by the real generator. These layout tests
 // exercise the final print page, rather than unrelated remote dimension probes.
 test.beforeEach(async ({ page }) => {
   const printContent = structuredClone(content);
-  const usedCases = new Set(["N013", "L019", "N003", "N024", "N025", "N027", "SL001", ...caseIds]);
+  const usedCases = new Set(["N013", "L019", "N003", "N024", "N027", "SL001", ...caseIds]);
   const portfolioCases = new Set(getPortfolioPdfCases(printContent, "branding").map(item => item.id));
   for (const item of printContent.cases) {
     const selected = new Set(resolvePortfolioPdfImages(item).map(image => image.id));
@@ -147,13 +147,12 @@ test("N003 uses true waterfall geometry without grid-row holes", async ({ page }
 
 test("N024 resets deterministic waterfall geometry at every chapter", async ({ page }) => {
   await verifyWaterfallGeometry(page, "N024");
+  expect(await page.locator("[data-pdf-reason^='height-guard']").count()).toBeGreaterThan(0);
 });
 
-test("height guards preserve N025 and N027 chapter order, ratios, and non-overlapping geometry", async ({ page }) => {
-  for (const id of ["N025", "N027"]) {
-    await verifyWaterfallGeometry(page, id);
-    expect(await page.locator("[data-pdf-reason^='height-guard']").count()).toBeGreaterThan(0);
-  }
+test("height guards preserve N027 chapter order, ratios, and non-overlapping geometry", async ({ page }) => {
+  await verifyWaterfallGeometry(page, "N027");
+  expect(await page.locator("[data-pdf-reason^='height-guard']").count()).toBeGreaterThan(0);
 });
 
 test("portfolio PDF preserves selection and bounds in adaptive compositions", async ({ page }) => {

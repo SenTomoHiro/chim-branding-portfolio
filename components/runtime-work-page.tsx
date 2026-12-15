@@ -9,6 +9,8 @@ import { RevealMedia } from "./reveal-media";
 import { RuntimeError, RuntimeLoading } from "./runtime-state";
 import { getCaseCover, getCaseBodyMedia, getCaseHero } from "@/lib/case-media";
 import { caseFullTitle } from "@/lib/case-title";
+import { retiredWorkPath } from "@/lib/retired-works";
+import { assetPath } from "@/lib/site-path";
 import { findPublishedCaseById } from "@/lib/case-route";
 import { contentMediaUrl, useRuntimeContent } from "@/lib/runtime-content";
 import { getPublishedCases } from "@/lib/sort-cases";
@@ -21,6 +23,16 @@ export function RuntimeWorkPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const id = useSearchParams().get("id") || "";
   const { data, error, retry } = useRuntimeContent();
+  const redirect = retiredWorkPath(id);
+  useEffect(() => {
+    if (!redirect) return;
+    const target = new URL(assetPath(redirect), location.href);
+    const query = new URLSearchParams(location.search);
+    query.delete("id");
+    target.search = query.toString();
+    target.hash = location.hash;
+    location.replace(target.href);
+  }, [redirect]);
   const current = data ? findPublishedCaseById(data.cases, id) : undefined;
 
   useEffect(() => {
@@ -33,6 +45,7 @@ export function RuntimeWorkPage() {
     if (current && heroRef.current) completeCoverTransition(current.id, heroRef.current);
   }, [current]);
 
+  if (redirect) return <RuntimeLoading />;
   if (error) return <RuntimeError message={error} retry={retry} />;
   if (!data) return <RuntimeLoading />;
   if (!current) return <RuntimeError message="找不到这个案例，或案例尚未发布。" retry={retry} />;

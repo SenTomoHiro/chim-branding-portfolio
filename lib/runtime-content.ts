@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { renumberChapters } from "./chapters";
-import mediaUrls from "./deployed-media.json";
+import mediaUrls from "./deployed-media.json" with { type: "json" };
 import { assetPath } from "./site-path";
 import { getContentOrigin } from "./origins";
 import type { ContentData } from "./types";

@@ -101,15 +101,15 @@
           ]
         },
         {
-          "id": "g-n069",
-          "brandCn": "春莱山茶花",
-          "brandEn": "Chunlai Camellia",
+          "id": "g-n065",
+          "brandCn": "春莱 · 初创期",
+          "brandEn": "Chunlai · Early Years",
           "order": 2,
           "cases": [
             {
-              "id": "N069",
+              "id": "N065",
               "layout": "plate",
-              "hero": "site-next/sources/camellia-2022.webp",
+              "hero": "media/cases/N065/final-20261210-12617446c52ddd.webp",
               "thumbs": []
             }
           ]
@@ -121,17 +121,17 @@
       "groups": [
         {
           "id": "g-sl004",
-          "brandCn": "春莱×小蓝鸭",
-          "brandEn": "Chunlai × Blue Duck",
+          "brandCn": "春莱 · 重要联名",
+          "brandEn": "Chunlai · Collaborations",
           "order": 1,
           "cases": [
             {
               "id": "SL004",
               "layout": "cluster",
-              "hero": "media/springlai/xiaolanya/02.jpg",
+              "hero": "media/cases/SL004/final-20261210-b7c36527c467c9.webp",
               "thumbs": [
-                "media/springlai/xiaolanya/04.jpg",
-                "media/springlai/xiaolanya/05.jpg"
+                "media/cases/SL004/final-20261210-f907917e716509.webp",
+                "media/cases/SL004/final-20261210-11af42af17e8c7.webp"
               ]
             }
           ]

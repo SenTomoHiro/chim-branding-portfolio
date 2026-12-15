@@ -375,3 +375,26 @@ test("legacy timeline defaults, empty-year filtering, view switch and SHA save s
   await expect(page.getByText(/内容已发生变化，未覆盖/)).toBeVisible();
   expect(saveCount).toBe(2);
 });
+
+test("archives retain media previews, not publishing, timeline or PDF actions", async ({ page }) => {
+  await mockConnection(page);
+  await page.goto(`${base}/admin/`);
+  await connect(page);
+  const archived = page.locator('article[data-case-id="SL005"]');
+  await expect(archived.getByRole("button", { name: "已归档" })).toBeDisabled();
+  await expect.poll(() => archived.locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('article[data-case-id="L005"] .status')).toBeEnabled();
+  await archived.getByRole("link", { name: "编辑" }).click();
+  await expect(page.getByLabel(/已归档 · 旧址转至/)).toBeDisabled();
+  await expect(page.getByLabel("加入合集 PDF")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "生成案例 PDF" })).toHaveCount(0);
+  await page.getByRole("link", { name: "时间轴" }).click();
+  await expect(page.locator('.timelineRow[data-case="SL004"]')).toBeAttached();
+  await expect(page.locator('.timelineRow[data-case="SL005"]')).toHaveCount(0);
+  await page.getByRole("link", { name: "PDF 生成" }).click();
+  await page.getByPlaceholder("搜索品牌名、项目名或案例编号").fill("SL005");
+  const row = page.locator(".pdfCaseManagement article");
+  await expect(row).toContainText("已归档");
+  await expect(row.getByRole("checkbox")).toBeDisabled();
+  await expect(row.getByRole("button")).toHaveCount(0);
+});
