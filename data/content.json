@@ -14560,15 +14560,15 @@
         {
           "id": "N028-AT-002",
           "type": "image",
-          "src": "/media/cases/N028/revision-20261215-4969279bc1acc9.webp",
+          "src": "/media/cases/N028/revision-20261216-23ad36e5669ef2.webp",
           "layout": "full",
           "width": 1032,
           "height": 774,
           "portfolioPdfSelected": true,
           "provenance": {
             "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-15T15:31:12.892Z",
-            "sha256": "4969279bc1acc9b1bd879230718731402686b5a7f0955793b597e520835556d1",
+            "uploadedAt": "2026-12-15T16:51:46.923Z",
+            "sha256": "23ad36e5669ef2c26ee8b83f8e724c3574ee71cefb648c8337551ef99cc2a26f",
             "width": 1032,
             "height": 774
           }
