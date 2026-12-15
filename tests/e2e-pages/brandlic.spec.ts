@@ -54,6 +54,11 @@ test("mobile menu and image viewer restore focus and old N084 anchors resolve", 
   await expect(page).toHaveURL(/\/work\/SL002\/#CL-129$/);
   await expect(page.locator("#CL-129")).toHaveCount(1);
   await expect(page.locator(".ed-media-heading")).toHaveCount(9);
+  for (const [anchor, kept] of [["CL-130", "129"], ["SL002-CL-134", "129"], ["CL-136", "135"], ["SL002-CL-136", "135"]]) {
+    await page.goto(`${base}/work/?id=N084#${anchor}`, { waitUntil: "commit" });
+    await expect(page).toHaveURL(new RegExp(`/work/SL002/#${anchor}$`));
+    await expect(page.locator(`figure#SL002-CL-${kept} #${anchor}`)).toHaveCount(1);
+  }
   const hero = page.locator('[data-media-role="hero"] a');
   await expect(hero.locator("img")).toHaveAttribute("fetchpriority", "high");
   await hero.focus();

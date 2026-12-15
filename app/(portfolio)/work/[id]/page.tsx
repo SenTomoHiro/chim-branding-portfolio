@@ -54,6 +54,12 @@ function SectionHeading({ section }: { section: NonNullable<CaseMedia["section"]
   </header>;
 }
 
+// Keep both forms of shared links when similar packet designs are consolidated.
+const packetAnchors: Readonly<Record<string, readonly string[]>> = {
+  "SL002-CL-129": ["new-year-packets", "CL-129", ...[130, 131, 132, 133, 134].flatMap(id => [`CL-${id}`, `SL002-CL-${id}`])],
+  "SL002-CL-135": ["CL-135", "CL-136", "SL002-CL-136"],
+};
+
 function MediaFigure({ asset, paired = false, name, poster, hero = false }: {
   asset: CaseMedia & { poster?: string };
   paired?: boolean;
@@ -63,11 +69,11 @@ function MediaFigure({ asset, paired = false, name, poster, hero = false }: {
 }) {
   const image = asset.type === "image" ? imageFor(asset.src) : undefined;
   const label = asset.section?.title ? `${name} · ${asset.section.title}` : name;
-  const packetId = /^SL002-(CL-(?:129|13[0-6]))$/.exec(asset.id)?.[1];
   return <figure id={asset.id} className={`ed-work-figure${paired ? " ed-work-half" : ""}${hero ? " ed-work-hero" : ""}`}
     data-media-id={asset.id} data-layout={asset.layout} data-media-role={hero ? "hero" : undefined}>
-    {packetId && <span className="ed-media-anchor" id={packetId} aria-hidden="true" />}
-    {packetId === "CL-129" && <span className="ed-media-anchor" id="new-year-packets" aria-hidden="true" />}
+    {packetAnchors[asset.id]?.map(anchor =>
+      <span className="ed-media-anchor" id={anchor} key={anchor} aria-hidden="true" />
+    )}
     {image ? <a className="ed-enlarge" href={assetPath(image.variants.at(-1)!.webp)}
       data-enlarge={label} data-animated={image.animatedSrc && assetPath(image.animatedSrc)}
       aria-label={`放大图片 · ${label}`} style={{ "--ed-image-width": `${image.width}px` } as CSSProperties}>

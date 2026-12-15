@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import content from "../../data/content.json";
 import timeline from "../../data/corridor.json";
 import craft from "../../data/craft.json";
+import { getCaseBodyMedia } from "../../lib/case-media";
+import { groupBodyAssets } from "../../lib/chapters";
 import { pdfSourceValue } from "../../lib/pdf-cache";
 import { getPortfolioPdfCases } from "../../lib/pdf-portfolio";
 import { retiredWorkPath, workRedirects } from "../../lib/retired-works";
@@ -32,8 +34,52 @@ describe("curated portfolio and retired URLs", () => {
     expect(ids).toEqual(expect.arrayContaining(curated));
     expect(new Set(curated.map(id => byId.get(id)!.brandName)).size).toBe(9);
     expect(byId.get("N023")!.brandName).toBe("春莱小院");
-    expect(byId.get("N065")!.media.flatMap(m => m.section ? [m.section.title] : []))
-      .toEqual(["22年夏季VI更新", "22年冬季VI更新", "新品"]);
+  });
+
+  it("opens both eras with VI and keeps complete launches together in the second chapter", () => {
+    const eras = [
+      { id: "N065", cover: "CL-223", hero: "CL-226", total: 60, campaigns: [
+        "CL-024", "CL-015", "CL-016", "CL-039 补制-0628 CL-162 补制-0627",
+        "CL-037 补制-0602 CL-158 补制-0601", "CL-017", "CL-028 补制-0582 CL-025 CL-154 补制-0580",
+        "CL-030 CL-031 CL-156", "CL-018", "CL-032 补制-0595 补制-0592", "CL-035 CL-036 CL-033",
+        "补制-0618 CL-038 补制-0616 CL-160 补制-0614", "CL-020 CL-021 CL-019 补制-0553 补制-0548 补制-0547", "CL-022 补制-0559",
+      ] },
+      { id: "N043", cover: "CL-046", hero: "CL-047", total: 32, campaigns: [
+        "CL-048 CL-049 CL-050 补制-0702 补制-0712",
+        "CL-051 CL-168 CL-209 CL-芭乐普通点单首页 CL-171 CL-172 CL-211 补制-0722",
+        "CL-074 CL-070 CL-072 CL-杨梅点评起点",
+      ] },
+    ];
+    for (const { id, cover, hero, total, campaigns } of eras) {
+      const item = byId.get(id)!;
+      expect(item.media).toHaveLength(total);
+      expect(item.media.slice(0, 2).map(m => m.id)).toEqual([`${id}-${cover}`, `${id}-${hero}`]);
+      const chapters = groupBodyAssets(getCaseBodyMedia(item));
+      expect(chapters.map(c => c.section?.title)).toEqual(["整体 VI 更新", "新品"]);
+      expect(chapters[1].assets.map(m => m.id)).toEqual(campaigns.flatMap(group => group.split(" ").map(code => `${id}-${code}`)));
+    }
+  });
+
+  it("restores the selected development and coffee assets and keeps one animation per envelope series", () => {
+    const development = byId.get("SL001")!;
+    expect(groupBodyAssets(getCaseBodyMedia(development)).map(c => c.section?.title)).toEqual(["2023年VI更新"]);
+    expect(development.media.map(m => m.id)).toEqual(
+      "CL-041 CL-239 CL-238 CL-231 CL-232 CL-234 CL-233 CL-042 补制-0632 CL-235 CL-236 CL-237 CL-补原点评".split(" ").map(code => `SL001-${code}`),
+    );
+    const kv = groupBodyAssets(getCaseBodyMedia(byId.get("SL002")!));
+    expect(kv).toHaveLength(9);
+    expect(kv[0].assets.map(m => m.id)).toEqual(expect.arrayContaining(["SL002-CL-240", "SL002-CL-241"]));
+    expect(kv.find(c => c.section?.title === "春节海报与红包")!.assets.map(m => m.id)).toEqual(
+      ["095", "096", "098", "137", "139", "129", "135"].map(code => `SL002-CL-${code}`),
+    );
+  });
+
+  it("shows the bottle family in one full-width frame and preserves the three selected logo plates", () => {
+    const bottles = byId.get("F-ITONJUICE")!.media;
+    expect(bottles).toHaveLength(6);
+    expect(bottles[5]).toMatchObject({ id: "F-ITONJUICE-ITON-008", layout: "full" });
+    expect(byId.get("N028")!.media.slice(2, 5).filter(m => m.portfolioPdfSelected).map(m => m.id))
+      .toEqual(["N028-AT-001", "N028-AT-002", "N028-AT-003"]);
   });
 
   it("keeps the four replacement designs in their chapters and excludes the archived Songkran set", () => {
