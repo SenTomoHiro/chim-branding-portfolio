@@ -4,6 +4,8 @@ import timeline from "../../data/corridor.json";
 import craft from "../../data/craft.json";
 import { getCaseBodyMedia } from "../../lib/case-media";
 import { groupBodyAssets } from "../../lib/chapters";
+import { pairedHalfIds } from "../../lib/media-layout";
+import { pdfEditorialHeight, planPdfEditorial } from "../../lib/pdf-editorial";
 import { pdfSourceValue } from "../../lib/pdf-cache";
 import { getPortfolioPdfCases } from "../../lib/pdf-portfolio";
 import { retiredWorkPath, workRedirects } from "../../lib/retired-works";
@@ -40,7 +42,7 @@ describe("curated portfolio and retired URLs", () => {
     const eras = [
       { id: "N065", cover: "CL-223", hero: "CL-226", total: 60, campaigns: [
         "CL-024", "CL-015", "CL-016", "CL-039 补制-0628 CL-162 补制-0627",
-        "CL-037 补制-0602 CL-158 补制-0601", "CL-017", "CL-028 补制-0582 CL-025 CL-154 补制-0580",
+        "CL-037 CL-158 补制-0601 补制-0602", "CL-017", "CL-028 补制-0582 CL-025 CL-154 补制-0580",
         "CL-030 CL-031 CL-156", "CL-018", "CL-032 补制-0595 补制-0592", "CL-035 CL-036 CL-033",
         "补制-0618 CL-038 补制-0616 CL-160 补制-0614", "CL-020 CL-021 CL-019 补制-0553 补制-0548 补制-0547", "CL-022 补制-0559",
       ] },
@@ -56,8 +58,30 @@ describe("curated portfolio and retired URLs", () => {
       expect(item.media.slice(0, 2).map(m => m.id)).toEqual([`${id}-${cover}`, `${id}-${hero}`]);
       const chapters = groupBodyAssets(getCaseBodyMedia(item));
       expect(chapters.map(c => c.section?.title)).toEqual(["整体 VI 更新", "新品"]);
-      expect(chapters[1].assets.map(m => m.id)).toEqual(campaigns.flatMap(group => group.split(" ").map(code => `${id}-${code}`)));
+      const launches = chapters[1].assets;
+      const series = campaigns.map(group => group.split(" ").map(code => `${id}-${code}`));
+      expect(launches.map(m => m.id)).toEqual(series.flat());
+
+      const paired = pairedHalfIds(launches);
+      const webPairs = launches.filter(m => paired.has(m.id)).map(m => m.id);
+      const print = planPdfEditorial(launches.map(m => ({
+        id: m.id, ratio: m.width! / m.height!, layout: m.layout,
+      })), { chapter: true });
+      const sameLaunch = (ids: string[]) => series.some(group => ids.every(code => group.includes(code)));
+      for (let i = 0; i < webPairs.length; i += 2) expect(sameLaunch(webPairs.slice(i, i + 2))).toBe(true);
+      for (const block of print) expect(sameLaunch(block.images.map(m => m.id))).toBe(true);
+      // Leave room for chapter headings and page furniture within the PDF's 14,400 pt limit.
+      expect(pdfEditorialHeight(print) * 72 / 25.4).toBeLessThan(14_000);
     }
+  });
+
+  it("uses the current covers and collaboration bag on the timeline", () => {
+    const entries = timeline.years.flatMap(year => year.groups.flatMap(group => group.cases));
+    for (const id of ["N065", "N028"]) {
+      expect(entries.find(entry => entry.id === id)?.hero).toBe(byId.get(id)!.media[0].src.slice(1));
+    }
+    const bag = byId.get("SL004")!.media.find(m => m.id === "SL004-补制-1078")!;
+    expect(entries.find(entry => entry.id === "SL004")?.thumbs).toContain(bag.src.slice(1));
   });
 
   it("restores the selected development and coffee assets and keeps one animation per envelope series", () => {

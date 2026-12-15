@@ -19968,7 +19968,7 @@
           "id": "N065-CL-162",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-3106c151704fa8.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 1900,
           "height": 1839,
           "provenance": {
@@ -19983,7 +19983,7 @@
           "id": "N065-补制-0627",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-60951fb6c5c9d1.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 1800,
           "height": 2400,
           "provenance": {
@@ -20010,25 +20010,10 @@
           }
         },
         {
-          "id": "N065-补制-0602",
-          "type": "image",
-          "src": "/media/cases/N065/final-20261210-ebc5a41350f0c6.webp",
-          "layout": "full",
-          "width": 1950,
-          "height": 1130,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T12:18:44.173Z",
-            "sha256": "ebc5a41350f0c668155625c9d2293d96d93a3f217fec11bd43ea04f430b0800c",
-            "width": 1950,
-            "height": 1130
-          }
-        },
-        {
           "id": "N065-CL-158",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-4ff5ed63ed562d.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 1900,
           "height": 1839,
           "provenance": {
@@ -20043,7 +20028,7 @@
           "id": "N065-补制-0601",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-b470c31951864b.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 1800,
           "height": 2400,
           "provenance": {
@@ -20052,6 +20037,21 @@
             "sha256": "b470c31951864b43823b0c5a0011f0d0d0d3ccee7b9be5c0b530ab1777347d45",
             "width": 1800,
             "height": 2400
+          }
+        },
+        {
+          "id": "N065-补制-0602",
+          "type": "image",
+          "src": "/media/cases/N065/final-20261210-ebc5a41350f0c6.webp",
+          "layout": "full",
+          "width": 1950,
+          "height": 1130,
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-10T12:18:44.173Z",
+            "sha256": "ebc5a41350f0c668155625c9d2293d96d93a3f217fec11bd43ea04f430b0800c",
+            "width": 1950,
+            "height": 1130
           }
         },
         {
@@ -20343,7 +20343,7 @@
           "id": "N065-CL-160",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-52bb3a0468ed6b.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 1900,
           "height": 1839,
           "provenance": {
@@ -20358,7 +20358,7 @@
           "id": "N065-补制-0614",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-9c860d9bf19ab2.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 2170,
           "height": 2250,
           "provenance": {
@@ -20463,7 +20463,7 @@
           "id": "N065-CL-022",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-be38d2c112969b.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 2400,
           "height": 1600,
           "provenance": {
@@ -20478,7 +20478,7 @@
           "id": "N065-补制-0559",
           "type": "image",
           "src": "/media/cases/N065/final-20261210-59e70eb528d6dd.webp",
-          "layout": "full",
+          "layout": "half",
           "width": 2250,
           "height": 2133,
           "provenance": {
