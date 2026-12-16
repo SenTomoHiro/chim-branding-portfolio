@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths-ignore:
       - data/pdf-cache.json
+      # Deployment tooling alone does not change the published site.
+      - .github/workflows/deploy-ecs.yml
+      - .github/workflows/deploy-pages.yml
+      - .github/workflows/test-ecs.yml
+      - scripts/ecs-release.sh
+      - tests/ecs-release.sh
   workflow_dispatch:
 
 permissions:

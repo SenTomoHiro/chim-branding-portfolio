@@ -11,6 +11,23 @@ if [[ ${SSH_ORIGINAL_COMMAND+x} ]]; then
     read -r -a request <<< "$SSH_ORIGINAL_COMMAND"
     [[ ${#request[@]} -gt 0 ]] || exit 1
     destination=${request[${#request[@]}-1]:-}
+    # Only the receiver chooses the comparison tree. Never accept a basis path
+    # from CI, and never link inodes from a published or rollback release.
+    checksum_flags='^-trce\.iLsfxC[Ivu]*$'
+    if [[ "$destination" =~ ^/var/www/chim/incoming/[0-9]{14}-ci-[0-9]+-[0-9]+/$ &&
+          ${#request[@]} -ge 5 && ${request[0]} == rsync && ${request[1]} == --server &&
+          ${request[2]} =~ $checksum_flags &&
+          ( ( ${#request[@]} == 5 && ${request[3]} == . ) ||
+            ( ${#request[@]} == 6 && ${request[3]} == --stats && ${request[4]} == . ) ) ]]; then
+        if [[ -L "$site/current" ]]; then
+            previous=$(readlink "$site/current")
+            [[ "$previous" == releases/* && ${previous#releases/} =~ $release_pattern ]]
+            [[ -d "$site/$previous" && ! -L "$site/$previous" && -s "$site/$previous/.release-checksums" ]]
+            exec /usr/bin/rsync --server "--copy-dest=$site/$previous" "${request[@]:2}"
+        fi
+        exec /usr/bin/rsync "${request[@]:1}"
+    fi
+    # Keep the original upload protocol for runs started before the upgrade.
     rsync_flags='^-tre\.iLsfxC[Ivu]*$'
     if [[ "$destination" =~ ^/var/www/chim/incoming/[0-9]{14}-ci-[0-9]+-[0-9]+/$ &&
           ( ( ${#request[@]} == 5 && ${request[0]} == rsync && ${request[1]} == --server &&

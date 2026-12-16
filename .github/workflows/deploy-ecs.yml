@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths-ignore:
       - data/pdf-cache.json
+      # Deployment tooling alone does not change the published site.
+      - .github/workflows/deploy-ecs.yml
+      - .github/workflows/deploy-pages.yml
+      - .github/workflows/test-ecs.yml
+      - scripts/ecs-release.sh
+      - tests/ecs-release.sh
   workflow_dispatch:
 
 permissions:
@@ -84,7 +90,9 @@ jobs:
             ConnectTimeout 20
             ServerAliveInterval 20
           EOF
-          if rsync -rt -e "ssh -F $ssh_dir/config" out/ "ecs-deploy:/var/www/chim/incoming/$release/" &&
+          # The receiver supplies a fixed --copy-dest. Compare file contents,
+          # not timestamps from a fresh checkout. Never activate a partial sync.
+          if timeout -k 30s 30m rsync -rtc --stats -e "ssh -F $ssh_dir/config" out/ "ecs-deploy:/var/www/chim/incoming/$release/" &&
             ssh -F "$ssh_dir/config" ecs-deploy "activate $release"; then
             printf 'Published %s\n' "$release"
           else
