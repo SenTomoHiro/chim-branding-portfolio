@@ -1,12 +1,12 @@
-import { ProjectArchive } from "./project-archive";
 import type { Metadata } from "next";
 import { assetPath, canonicalUrl } from "@/lib/site-path";
-import { homeServices } from "./home-services";
-import { featuredProjects } from "./project-data";
+import { BrandlicHomeHero, HomeFilm } from "./brandlic-home";
+import { ProjectArchive } from "./project-archive";
+import { featuredProjects, projects } from "./project-data";
 import { ProjectRow } from "./project-row";
 import { ContactPrompt, studioDescription } from "./studio";
-import { workPath } from "./work/paths";
-import { WorkPicture } from "./work/picture";
+import { filters, matchesFilter } from "./works/filters";
+import "./brandlic-home.css";
 
 export const metadata: Metadata = {
   title: "茶饮与餐饮品牌设计",
@@ -16,41 +16,53 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const hero = featuredProjects.find(project => project.image && project.image.width / project.image.height >= 4 / 3)
-    ?? featuredProjects.find(project => project.image);
+  const brandProjects = projects.filter(project => project.business === "branding");
+  const statistics = [
+    { value: brandProjects.length, name: "个品牌作品" },
+    { value: brandProjects.filter(project => project.categories.includes("drinks")).length, name: "个茶饮作品" },
+    { value: brandProjects.filter(project => project.categories.includes("food")).length, name: "个餐饮作品" },
+    { value: projects.length - brandProjects.length, name: "个摄影作品" },
+  ];
 
-  return <main id="main-content">
-    <div className="ed-wrap">
-      <header className="ed-page-heading ed-home-heading">
-        <h1>为茶饮与餐饮<br />做品牌设计</h1>
-        <div>
-          <p>从一张菜单，到一家店。</p>
-          <a className="ed-link" href={assetPath("/works/")}>浏览作品 <span aria-hidden="true">↗</span></a>
+  return <main id="main-content" className="bl-home">
+    <BrandlicHomeHero description={studioDescription} />
+    <section className="bl-home-facts" id="studio-facts" aria-labelledby="bl-facts-title">
+      <div className="ed-wrap bl-facts-inner">
+        <h2 id="bl-facts-title">数字与事实</h2>
+        <dl className="bl-facts-grid">
+          {statistics.filter(item => item.value > 0).map(item => <div key={item.name}>
+            <dt>{item.name}</dt>
+            <dd>{item.value}</dd>
+          </div>)}
+        </dl>
+        <div className="bl-facts-about">
+          <span>关于晴和</span>
+          <a href={assetPath("/about/")} data-brandlic-cursor="了解">了解工作室 <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+    </section>
+    <section id="services" className="ed-wrap bl-home-services" aria-labelledby="bl-home-services-title">
+      <h2 id="bl-home-services-title" className="bl-home-label">作品分类</h2>
+      {filters.map(([filter, label]) => <a className="bl-service-row" key={filter}
+        href={assetPath(filter === "all" ? "/works/" : `/works/?filter=${filter}`)} data-brandlic-cursor="查看">
+        <div className="bl-service-copy">
+          <h3>{label}<span aria-hidden="true">↗</span></h3>
+          <p>{projects.filter(project => matchesFilter(project, filter)).length} 个作品</p>
+        </div>
+        <div className="bl-service-film" aria-hidden="true">
+          <HomeFilm name={filter} />
+        </div>
+      </a>)}
+    </section>
+    <section className="ed-wrap bl-home-work" id="works" aria-labelledby="featured-title">
+      <header className="bl-home-work-heading">
+        <h2 id="featured-title" className="bl-home-label">精选作品</h2>
+        <p>从一张菜单，<br />到一家店。</p>
       </header>
-      {hero?.image && <figure className="ed-home-hero">
-        <a href={assetPath(workPath(hero.id))}>
-          <WorkPicture image={hero.image} alt={`查看${hero.brandName}案例`} role="cover" sizes="(max-width: 767px) calc(100vw - 32px), min(100vw - 80px, 960px)" />
-        </a>
-        <figcaption>{[hero.brandName, hero.projectName].filter(Boolean).join(" · ")}</figcaption>
-      </figure>}
-      <section className="ed-section" id="works" aria-labelledby="featured-title">
-        <header className="ed-section-heading"><h2 id="featured-title">精选作品</h2>
-          <a className="ed-link" href={assetPath("/works/")}>全部作品 <span aria-hidden="true">↗</span></a>
-        </header>
-        {featuredProjects.map(project => <ProjectRow key={project.id} project={project} />)}
-        <ProjectArchive view="home" />
-      </section>
-      <section className="ed-section ed-split" id="services" aria-labelledby="home-services-title">
-        <div><h2 id="home-services-title">设计服务</h2>
-          <a className="ed-link" href={assetPath("/services/")}>查看服务 <span aria-hidden="true">↗</span></a>
-        </div>
-        <ul className="ed-services-list">
-          {homeServices.map(service => <li key={service.title}><strong>{service.title}</strong><span>{service.description}</span></li>)}
-          <li><strong>商业摄影</strong></li>
-        </ul>
-      </section>
-    </div>
+      {featuredProjects.map(project => <ProjectRow key={project.id} project={project} />)}
+      <ProjectArchive view="home" />
+      <a className="bl-home-more ed-link" href={assetPath("/works/")}>全部作品 <span aria-hidden="true">↗</span></a>
+    </section>
     <ContactPrompt />
   </main>;
 }

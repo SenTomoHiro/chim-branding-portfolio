@@ -43,17 +43,22 @@ export function CollaborationFaq() {
 }
 
 export function SiteFooter() {
-  return <footer className="ed-footer" id="colophon">
-    <div className="ed-wrap ed-footer-grid">
-      <a href={assetPath("/")} className="ed-brand">CHIM 晴和</a>
-      <nav aria-label="页脚导航">{navigation.map(([label, path]) =>
-        <a key={path} href={assetPath(path)}>{label}</a>)}</nav>
-      <address>
-        <a href={`mailto:${email}`}>{email}</a>
-        <a href={assetPath("/contact/#wechat")}>微信 {wechat}</a>
-        <span>昆明</span>
-      </address>
+  return <footer className="bl-footer" id="colophon">
+    <div className="ed-wrap">
+      <div className="bl-footer-main">
+        <a className="bl-footer-logo" href={assetPath("/")} aria-label="CHIM 晴和首页">CHIM <span>晴和</span></a>
+        <address>
+          <a href={`mailto:${email}`}>{email}</a>
+          <a href={assetPath("/contact/#wechat")}>微信 {wechat}</a>
+          <span>昆明</span>
+        </address>
+        <nav aria-label="页脚导航">{navigation.map(([label, path]) =>
+          <a key={path} href={assetPath(path)}>{label}</a>)}</nav>
+      </div>
+      <div className="bl-footer-credit">
+        <small>© {new Date().getFullYear()} CHIM 晴和</small>
+        <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
-    <div className="ed-wrap ed-copyright">© {new Date().getFullYear()} CHIM 晴和</div>
   </footer>;
 }

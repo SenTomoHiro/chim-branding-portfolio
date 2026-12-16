@@ -21,7 +21,9 @@ function scheduleServiceSelection() {
     for (const video of serviceVideos.keys()) {
       const { top, bottom } = video.getBoundingClientRect();
       if (bottom <= 0 || top >= window.innerHeight) continue;
-      const offset = Math.abs((top + bottom) / 2 - focus);
+      const row = video.closest("a");
+      const pointing = row?.matches(":focus-visible") || (matchMedia("(hover: hover)").matches && row?.matches(":hover"));
+      const offset = pointing ? -1 : Math.abs((top + bottom) / 2 - focus);
       if (offset >= distance) continue;
       closest = video;
       distance = offset;
@@ -39,9 +41,13 @@ function observeService(video: HTMLVideoElement, sync: () => void) {
     window.addEventListener("scroll", scheduleServiceSelection, { passive: true });
     window.addEventListener("resize", scheduleServiceSelection);
   }
+  const row = video.closest("a");
+  const events = ["pointerenter", "pointerleave", "focusin", "focusout"];
+  for (const name of events) row?.addEventListener(name, scheduleServiceSelection);
   serviceVideos.set(video, sync);
   scheduleServiceSelection();
   return () => {
+    for (const name of events) row?.removeEventListener(name, scheduleServiceSelection);
     serviceVideos.delete(video);
     if (serviceVideos.size) {
       scheduleServiceSelection();

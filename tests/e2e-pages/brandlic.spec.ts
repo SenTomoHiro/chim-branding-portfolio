@@ -8,6 +8,8 @@ test("works filters, pagination and return from a detail keep the same project i
   await expect(cards).toHaveCount(24);
   await page.getByRole("button", { name: "加载更多" }).click();
   await expect(cards).toHaveCount(48);
+  const filterToggle = page.getByRole("button", { name: /筛选作品，当前分类/ });
+  await filterToggle.click();
   for (const label of ["茶饮", "餐饮", "IP", "摄影", "其他"]) {
     const filter = page.getByRole("button", { name: label, exact: true });
     await filter.click();
@@ -17,6 +19,8 @@ test("works filters, pagination and return from a detail keep the same project i
 
   const filter = page.getByRole("button", { name: "茶饮", exact: true });
   await filter.click();
+  await page.keyboard.press("Escape");
+  await expect(filterToggle).toBeFocused();
   const chosen = cards.nth(6);
   const id = await chosen.getAttribute("data-case-id");
   expect(id).toBeTruthy();
@@ -26,11 +30,13 @@ test("works filters, pagination and return from a detail keep the same project i
   await card.getByRole("link").click();
   await page.waitForURL(/\/work\/[^/]+\/\?from=works$/);
   await page.goBack();
-  await expect(filter).toHaveAttribute("aria-pressed", "true");
+  await expect(filterToggle).toHaveAccessibleName("筛选作品，当前分类茶饮");
   await expect.poll(() => card.evaluate((element, savedTop) => Math.abs(element.getBoundingClientRect().top - savedTop), top)).toBeLessThan(10);
   await card.getByRole("link").click();
-  await page.getByRole("link", { name: "作品索引" }).click();
-  await expect(filter).toHaveAttribute("aria-pressed", "true");
+  const returnLink = page.getByRole("link", { name: "作品索引" });
+  await expect(returnLink).toHaveAttribute("href", /[?]return=1$/);
+  await returnLink.click();
+  await expect(filterToggle).toHaveAccessibleName("筛选作品，当前分类茶饮");
   await expect.poll(() => card.evaluate((element, savedTop) => Math.abs(element.getBoundingClientRect().top - savedTop), top)).toBeLessThan(10);
 });
 
@@ -91,4 +97,26 @@ test("retired cards are absent from the static feed; old links keep their query 
   }
   await page.goto(`${base}/legacy/print/case/?id=SL005`);
   await expect(page.getByText("找不到 PDF 案例。")).toBeVisible();
+});
+
+test("home films respect reduced motion and each category opens its works filter", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto(`${base}/`);
+  const rows = page.locator(".bl-service-row");
+  await expect(rows).toHaveCount(6);
+  const links = await rows.evaluateAll(items => items.map(el => ({
+    label: el.querySelector("h3")!.textContent!.replace("↗", ""), href: (el as HTMLAnchorElement).href,
+  })));
+  expect(links.map(link => link.label)).toEqual(["全部", "茶饮", "餐饮", "IP", "摄影", "其他"]);
+  await rows.last().scrollIntoViewIfNeeded();
+  await expect(page.locator(".bl-home video[src]")).toHaveCount(0);
+  await expect(page.locator("footer a[href^='mailto:']")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  for (const { label, href } of links) {
+    await page.goto(href);
+    await expect(page.getByRole("button", { name: `筛选作品，当前分类${label}` })).toBeVisible();
+    await expect(page.locator(".bl-works-count")).toContainText(`${label} ·`);
+    await expect(page.locator(".ed-project").first()).toBeVisible();
+  }
 });

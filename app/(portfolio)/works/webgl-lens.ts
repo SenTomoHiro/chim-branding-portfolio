@@ -20,14 +20,12 @@ void main() {
 const fragmentShader = `
 uniform sampler2D photo;
 uniform vec2 box;
-uniform float radius;
+uniform float imageAspect;
 varying vec2 vUv;
 void main() {
-  vec2 corner = abs((vUv - 0.5) * box) - box * 0.5 + radius;
-  float edge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - radius;
-  float coverage = clamp(0.5 - edge / max(fwidth(edge), 0.001), 0.0, 1.0);
-  vec4 c = texture2D(photo, vUv);
-  gl_FragColor = vec4(c.rgb, c.a * coverage);
+  float cover = box.x / max(box.y, 1.0) / imageAspect;
+  vec2 fit = vec2(min(cover, 1.0), min(1.0 / cover, 1.0));
+  gl_FragColor = texture2D(photo, (vUv - 0.5) * fit + 0.5);
   #include <colorspace_fragment>
 }`;
 
@@ -89,7 +87,7 @@ export function mountLens(grid: HTMLElement, perf: HTMLOutputElement | null, cur
     try {
       for (const [img,{mesh}] of resident) {
         const r = img.getBoundingClientRect();
-        mesh.visible = r.bottom > 0 && r.top < height && r.width > 0;
+        mesh.visible = r.bottom > height * .84 && r.top < height && r.width > 0;
         if (!mesh.visible) continue;
         mesh.position.set(r.left + r.width/2 - width/2, height/2 - r.top - r.height/2,0);
         mesh.scale.set(r.width,r.height,1);
@@ -100,7 +98,8 @@ export function mountLens(grid: HTMLElement, perf: HTMLOutputElement | null, cur
       errors = 0;
       canvas.hidden = false;
       for (const [img,item] of resident) {
-        if (item.mesh.visible && !img.hasAttribute("data-painted")) img.dataset.painted = "";
+        if (item.mesh.visible) img.dataset.painted = "";
+        else delete img.dataset.painted;
       }
     } catch {
       canvas.hidden = true;
@@ -140,7 +139,7 @@ export function mountLens(grid: HTMLElement, perf: HTMLOutputElement | null, cur
     try {
       renderer.initTexture(texture);
       material = new ShaderMaterial({vertexShader,fragmentShader,transparent:true,depthTest:false,depthWrite:false,
-        uniforms:{photo:new Uniform(texture),box:new Uniform(new Vector2()),radius:new Uniform(12)}});
+        uniforms:{photo:new Uniform(texture),box:new Uniform(new Vector2()),imageAspect:new Uniform(bitmap.width / bitmap.height)}});
       const mesh = new Mesh(geometry,material);
       resident.set(img,{texture,mesh,bitmap,source:img.currentSrc}); scene.add(mesh);
     } catch {
@@ -199,7 +198,7 @@ export function mountLens(grid: HTMLElement, perf: HTMLOutputElement | null, cur
   },{rootMargin:"100% 0px"});
   function scan() {
     for (const el of hovering) if (!grid.contains(el)) hovering.delete(el);
-    const next = new Set(grid.querySelectorAll<HTMLImageElement>(".work-photo img"));
+    const next = new Set(grid.querySelectorAll<HTMLImageElement>("[data-works-warp] img"));
     for (const img of observed) if (!next.has(img)) {
       proximity.unobserve(img); observed.delete(img); visible.delete(img); rejected.delete(img); remove(img);
     }
@@ -212,7 +211,7 @@ export function mountLens(grid: HTMLElement, perf: HTMLOutputElement | null, cur
   sizes.observe(grid);
   grid.addEventListener("load",plan,{capture:true,signal});
   const transition = (event: TransitionEvent) => {
-    if (event.propertyName !== "transform" || !(event.target as Element).matches(".work-photo")) return;
+    if (event.propertyName !== "transform" || !(event.target as Element).matches("[data-works-warp]")) return;
     const el = event.target as Element;
     if (event.type === "transitionrun") hovering.add(el); else hovering.delete(el);
     invalidate();

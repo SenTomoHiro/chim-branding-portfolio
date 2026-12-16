@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 export function WorkGallery({ children }: { children: ReactNode }) {
+  const gallery = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLAnchorElement | null>(null);
   const [preview, setPreview] = useState<{ src: string; alt: string }>();
@@ -10,6 +11,20 @@ export function WorkGallery({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (preview) menu.current?.showModal();
   }, [preview]);
+
+  useEffect(() => {
+    if (!gallery.current || !("IntersectionObserver" in window)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("ed-case-revealed");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -3% 0px" });
+    gallery.current.querySelectorAll("[data-case-reveal]").forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   function enlarge(event: MouseEvent<HTMLDivElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -21,7 +36,7 @@ export function WorkGallery({ children }: { children: ReactNode }) {
     setPreview({ src: (!reduced && link.dataset.animated) || link.href, alt: link.dataset.enlarge || "" });
   }
 
-  return <div onClick={enlarge} className="ed-gallery">
+  return <div ref={gallery} onClick={enlarge} className="ed-gallery">
     {children}
     <dialog className="ed-zoom" ref={menu} aria-label="图片查看器" onClose={() => {
       setPreview(undefined);

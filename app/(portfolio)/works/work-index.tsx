@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/site-path";
 import { ProjectRow, type ProjectSummary } from "../project-row";
+import { filters, matchesFilter, type Filter } from "./filters";
+import { useLens } from "./use-lens";
 
 const batch = 24;
 const stateKey = "chim.works";
-const filters = [
-  ["all", "全部"], ["drinks", "茶饮"], ["food", "餐饮"],
-  ["ip", "IP"], ["photography", "摄影"], ["other", "其他"],
-] as const;
-type Filter = typeof filters[number][0];
 type ReturnState = { filter: Filter; limit: number; top: number; id: string };
 
 function readFilter() {
@@ -23,13 +20,58 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
   const [limit, setLimit] = useState(batch);
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const filterPanelId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+  const filterBox = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const perf = useRef<HTMLOutputElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const pending = useRef<number | null>(null);
   const restore = useRef<ReturnState | null>(null);
-  const results = projects.filter(project => filter === "all" ||
-    (filter === "photography" ? project.business === "photography" : project.categories.includes(filter)));
+  const results = projects.filter(project => matchesFilter(project, filter));
   const shown = Math.min(limit, results.length);
+  const currentLabel = filters.find(([value]) => value === filter)?.[1] ?? "全部";
+  useLens(grid, perf);
+
+  useEffect(() => {
+    if (!filterOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!filterBox.current?.contains(event.target as Node)) setFilterOpen(false);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setFilterOpen(false);
+      toggle.current?.focus();
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [filterOpen]);
+
+  useEffect(() => {
+    if (!ready || !grid.current || !("IntersectionObserver" in window) || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const copy = entry.target as HTMLElement;
+        observer.unobserve(copy);
+        if (copy.dataset.revealed) continue;
+        copy.dataset.revealed = "true";
+        if (entry.boundingClientRect.top < innerHeight * .30) continue;
+        copy.animate(
+          [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 800, easing: "cubic-bezier(.22, .72, .2, 1)" },
+        );
+      }
+    }, { rootMargin: "0px 0px -15% 0px" });
+    grid.current.querySelectorAll(".ed-project-copy:not([data-revealed])").forEach(copy => observer.observe(copy));
+    return () => observer.disconnect();
+  }, [ready, filter, shown]);
 
   useLayoutEffect(() => {
     const url = new URL(location.href);
@@ -115,18 +157,38 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
     history.replaceState({ ...history.state, [stateKey]: state }, "");
     try { sessionStorage.setItem(stateKey, JSON.stringify(state)); } catch { /* Browser Back still has history state. */ }
   }}>
-    <div className="ed-index-bar">
-      <div className="ed-filter" role="group" aria-label="筛选作品">
-        {filters.map(([value, label]) => <button key={value} type="button"
-          aria-pressed={value === filter} onClick={() => select(value)}>{label}</button>)}
+    <div className="bl-works-toolbar">
+      <div className="bl-works-filter" ref={filterBox} data-open={filterOpen}>
+        <button className="bl-works-filter-toggle" type="button" ref={toggle}
+          aria-label={`筛选作品，当前分类${currentLabel}`}
+          aria-expanded={filterOpen} aria-controls={filterPanelId}
+          onClick={() => setFilterOpen(open => !open)}>
+          <svg className="bl-works-filter-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M2 6h5m4 0h7M2 14h9m4 0h3" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="9" cy="6" r="2" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="13" cy="14" r="2" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+          <span>{filter === "all" ? "全部作品" : currentLabel}</span>
+          <i aria-hidden="true" />
+        </button>
+        <div id={filterPanelId} className="bl-works-filter-panel"
+          inert={!filterOpen} aria-hidden={!filterOpen}>
+          <div className="bl-works-filter-body" role="group" aria-label="筛选作品">
+            {filters.map(([value, label]) => <button key={value} type="button"
+              aria-pressed={value === filter} onClick={() => select(value)}>{label}</button>)}
+          </div>
+        </div>
       </div>
-      <p className="ed-count" role="status">{loading ? "正在加载作品" :
+      <p className="bl-works-count" role="status">{loading ? "正在加载作品" :
         results.length === 0 ? "这个分类暂无作品" :
-          shown === results.length ? `已显示全部 ${shown} 项作品` : `已显示 ${shown} / ${results.length} 项作品`}</p>
+          shown === results.length ? `${currentLabel} · ${shown} 个作品` : `${currentLabel} · 已显示 ${shown} / ${results.length} 个作品`}</p>
     </div>
-    {results.slice(0, limit).map(project => <ProjectRow key={project.id} project={project} fromIndex />)}
+    <div ref={grid} className="bl-works-list">
+      {results.slice(0, limit).map(project => <ProjectRow key={project.id} project={project} fromIndex />)}
+    </div>
+    <output ref={perf} className="bl-works-perf" hidden />
     {shown < results.length && <div className="ed-load" ref={sentinel}>
-      <button type="button" className="ed-link" aria-disabled={loading} onClick={loadMore}>加载更多 <span aria-hidden="true">↓</span></button>
+      <button type="button" className="ed-link" disabled={loading} onClick={loadMore}>加载更多 <span aria-hidden="true">↓</span></button>
     </div>}
     <noscript><p><a className="ed-link" href={assetPath("/legacy/")}>查看完整作品归档</a></p></noscript>
   </div>;
