@@ -364,13 +364,22 @@
 
   .bl-works-filter { width: 100%; }
 
-  .ed-site .bl-works-count:not(:empty) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .bl-works .bl-works-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    gap: 12px;
+  }
+
+  .bl-works .bl-works-filter-toggle[data-filtered="true"] {
+    color: #a53b1c;
+    background-color: #fff0e9;
+  }
+
+  .ed-site .bl-works-count {
+    justify-self: end;
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .bl-works .ed-project {

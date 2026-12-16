@@ -160,6 +160,7 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
     <div className="bl-works-toolbar">
       <div className="bl-works-filter" ref={filterBox} data-open={filterOpen}>
         <button className="bl-works-filter-toggle" type="button" ref={toggle}
+          data-filtered={filter !== "all"}
           aria-label={`筛选作品，当前分类${currentLabel}`}
           aria-expanded={filterOpen} aria-controls={filterPanelId}
           onClick={() => setFilterOpen(open => !open)}>
