@@ -17,7 +17,7 @@ export const homeServices = [
     number: "03",
     title: "标志与标准字",
     description: "标志、字体、组合规范",
-    image: "media/cases/N033/01.webp",
+    image: "media/cases/N027/02-hero.webp",
     href: "/works/",
   },
   {

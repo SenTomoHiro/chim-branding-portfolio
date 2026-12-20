@@ -123,10 +123,14 @@ describe("curated portfolio and retired URLs", () => {
     expect(mature).not.toMatch(/泼水节|补制-07(?:69|7[012])|vi04-05\.jpg|songkran-(?:01-baa453de37|03-88a7c0c32d|04-d90c12228f)\.webp/i);
   });
 
-  it("sends all 48 historical addresses directly to a live destination, without reviving old listings or PDF sources", () => {
+  it("sends all 54 historical addresses directly to a live destination, without reviving old listings or PDF sources", () => {
     const references = JSON.stringify([timeline, craft]);
     const book = getPortfolioPdfCases(data, "branding").map(item => item.id);
-    expect(workRedirects.size).toBe(48);
+    expect(workRedirects.size).toBe(54);
+    for (const id of ["N031", "N033", "N035", "N036", "N038", "N039"]) {
+      expect(retiredWorkPath(id)).toBe("/works/");
+      expect(byId.has(id)).toBe(false);
+    }
     for (const [target, ids] of groups) {
       if (target !== "/works/") {
         const to = target.split("/")[2];
