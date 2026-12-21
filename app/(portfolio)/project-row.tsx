@@ -1,3 +1,4 @@
+import { CaseMotion } from "./motion/case-motion";
 import { assetPath } from "@/lib/site-path";
 import { formatCaseMetadata } from "@/lib/taxonomy";
 import type { PortfolioCase } from "@/lib/types";
@@ -51,8 +52,11 @@ export function ProjectRow({ project, fromIndex = false }: { project: ProjectSum
         </p> : !!project.deliverables?.length && <p>{project.deliverables.join(" · ")}</p>}
         <span className="ed-link ed-project-action" aria-hidden="true">查看案例 <span>↗</span></span>
       </div>
-      <div className="ed-project-image" data-portrait={portrait} data-works-warp={fromIndex && !animated ? "" : undefined}>
-        <ProjectCover project={project} portrait={portrait} animated={animated} />
+      <div className="ed-project-image" data-portrait={portrait}>
+        {project.image && !animated ? <>
+          <WorkPicture image={project.image} alt="" role="related" sizes={sizes} />
+          <CaseMotion id={project.id} />
+        </> : <ProjectCover project={project} portrait={portrait} animated={animated} />}
       </div>
     </a>
   </article>;

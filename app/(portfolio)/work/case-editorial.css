@@ -208,3 +208,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ed-work .ed-work-hero { position: relative; }
 }
+
+.ed-work-hero:has(canvas[data-motion]) img { animation: none; object-fit: contain; }
+.ed-work .ed-work-hero:has(canvas[data-motion]) .ed-enlarge {
+  height: calc(100% - var(--ed-case-overlap));
+  background: #f5f3f0;
+}
+.ed-work .ed-work-hero:has(canvas[data-motion]) {
+  height: calc(var(--ed-case-hero-height) + var(--ed-case-overlap));
+}
+.ed-work .ed-work-hero:has(canvas[data-motion]:not([data-motion="N022-1"],[data-motion="N012-1"],[data-motion="N065-1"])) {
+  --ed-case-hero-height: clamp(320px, min(65svh, 70vw), 820px);
+}

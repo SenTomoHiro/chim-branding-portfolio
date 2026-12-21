@@ -29,7 +29,7 @@ export function useLens(gridRef: RefObject<HTMLDivElement | null>, perfRef: RefO
       resolution.addEventListener("change",rebuild);
       stop?.(); stop = undefined; change = undefined;
       if (debug) output.textContent = "静态图 · DPR " + devicePixelRatio + " · 0 纹理";
-      if (!enabled.matches) return;
+      if (!enabled.matches || !grid.querySelector("[data-works-warp]")) return;
       try {
         const { mountLens } = await import("./webgl-lens");
         if (id !== version) return;

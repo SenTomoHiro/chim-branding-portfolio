@@ -1,3 +1,4 @@
+import { CaseMotion } from "../../motion/case-motion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment, type CSSProperties } from "react";
@@ -71,11 +72,12 @@ const packetAnchors: Readonly<Record<string, readonly string[]>> = {
   "SL002-CL-135": ["CL-135", "CL-136", "SL002-CL-136"],
 };
 
-function MediaFigure({ asset, paired = false, name, poster, hero = false, uncropped = false }: {
+function MediaFigure({ asset, paired = false, name, poster, motionId, hero = false, uncropped = false }: {
   asset: CaseMedia & { poster?: string };
   paired?: boolean;
   name: string;
   poster?: string;
+  motionId?: string;
   hero?: boolean;
   uncropped?: boolean;
 }) {
@@ -90,6 +92,7 @@ function MediaFigure({ asset, paired = false, name, poster, hero = false, uncrop
       aria-label={`放大图片 · ${label}`} style={{ "--ed-image-width": `${image.width}px` } as CSSProperties}>
       <WorkPicture image={image} alt={label} role={hero ? "cover" : "body"} paired={paired}
         sizes={hero ? "100vw" : paired ? casePairSizes : caseMediaSizes} />
+      {hero && motionId && <CaseMotion id={motionId} hero />}
       {!hero && <span aria-hidden="true">⤢</span>}
     </a> : <LoopVideo src={asset.src} poster={asset.poster || poster} label={label}
       aspect={asset.width && asset.height ? `${asset.width} / ${asset.height}` : undefined} />}
@@ -143,7 +146,7 @@ export default async function WorkDetail({ params }: Route) {
 
   return <main id="main-content" className="ed-work" data-case-id={id}>
     <WorkGallery>
-      {hero && <MediaFigure asset={hero} name={name} poster={poster} hero />}
+      {hero && <MediaFigure asset={hero} name={name} poster={poster} hero motionId={id} />}
       <div className="ed-case-paper" data-case-panel>
         <header className="ed-wrap ed-work-title">
           <div className="ed-case-lead">
@@ -195,7 +198,10 @@ export default async function WorkDetail({ params }: Route) {
             <div className="ed-related-grid">{related.map(work => {
               const cardCover = getCaseCover(work);
               return <a key={work.id} href={assetPath(workPath(work.id))} data-related-id={work.id} data-brandlic-cursor="查看">
-                {cardCover && <WorkPicture image={imageFor(cardCover.src)} alt="" role="related" />}
+                {cardCover && <div className="ed-related-art">
+                  <WorkPicture image={imageFor(cardCover.src)} alt="" role="related" />
+                  <CaseMotion id={work.id} />
+                </div>}
                 <h3>{work.brandName}</h3>
                 {work.projectName && work.projectName.trim() !== work.brandName.trim() && <p>{work.projectName}</p>}
               </a>;
