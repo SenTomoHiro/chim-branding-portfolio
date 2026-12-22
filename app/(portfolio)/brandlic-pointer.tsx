@@ -41,7 +41,7 @@ export function BrandlicPointer() {
     const move = (event: PointerEvent) => {
       const target = event.target;
       if (!desktop.matches || event.pointerType === "touch" || !(target instanceof Element) ||
-        !site.contains(target) || target.closest("dialog, input, textarea, select, [contenteditable]")) {
+        !site.contains(target) || target.closest("dialog, .ed-enlarge, input, textarea, select, [contenteditable]")) {
         hide();
         return;
       }

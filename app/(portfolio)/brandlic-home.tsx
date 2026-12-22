@@ -16,17 +16,17 @@ const filmPath = "/films/chim-202612";
 
 export function HomeFilm({ name }: { name: "showreel" | Filter }) {
   const hero = name === "showreel";
-  const poster = assetPath(`${filmPath}/${name}.webp`);
+  const poster = assetPath(`${filmPath}/${name}.webp?v=r283`);
   const slot = useMemo<VideoSlot>(() => ({
     slot: name,
-    mp4: `${filmPath}/${name}.mp4`, webm: null,
-    mobileMp4: hero ? `${filmPath}/compact.mp4` : `${filmPath}/${name}.mp4`, mobileWebm: null,
+    mp4: `${filmPath}/${name}.mp4?v=r283`, webm: null,
+    mobileMp4: hero ? `${filmPath}/compact.mp4?v=r283` : `${filmPath}/${name}.mp4?v=r283`, mobileWebm: null,
     poster: { background: "#eeeae4" },
     loop: true, holdLastFrame: false, fallbackOnly: false, pending: false,
   }), [hero, name]);
   return <>
     <picture>
-      {hero && <source media="(max-width: 767px)" srcSet={assetPath(`${filmPath}/compact.webp`)} />}
+      {hero && <source media="(max-width: 767px)" srcSet={assetPath(`${filmPath}/compact.webp?v=r283`)} />}
       <img src={poster} alt="" width={hero ? 1728 : 1088} height={hero ? 936 : 464}
         loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : "auto"} decoding="async" />
     </picture>

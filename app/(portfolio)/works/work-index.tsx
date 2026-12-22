@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/site-path";
 import { ProjectRow, type ProjectSummary } from "../project-row";
 import { filters, matchesFilter, type Filter } from "./filters";
+import selection from "../selection.json";
 import { useLens } from "./use-lens";
 
 const batch = 24;
@@ -30,7 +31,10 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
   const sentinel = useRef<HTMLDivElement>(null);
   const pending = useRef<number | null>(null);
   const restore = useRef<ReturnState | null>(null);
-  const results = projects.filter(project => matchesFilter(project, filter));
+  // Preserve the saved order, then show the other eligible cases in catalog order.
+  const order = new Map([...new Set([...selection[filter], ...selection.featured])].map((id, i) => [id, i]));
+  const results = projects.filter(project => matchesFilter(project, filter))
+    .sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
   const shown = Math.min(limit, results.length);
   const currentLabel = filters.find(([value]) => value === filter)?.[1] ?? "全部";
   useLens(grid, perf);

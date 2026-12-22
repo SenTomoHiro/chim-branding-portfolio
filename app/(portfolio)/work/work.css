@@ -15,12 +15,6 @@
 .ed-media-heading p { margin-top: 12px; color: var(--ed-muted); }
 .ed-enlarge { display: block; width: min(100%, var(--ed-image-width)); margin-inline: auto; position: relative; cursor: zoom-in; }
 .ed-enlarge img { width: 100%; height: auto; }
-.ed-enlarge > span {
-  position: absolute; right: 10px; bottom: 10px; border: 1px solid var(--ed-line);
-  width: 32px; height: 32px; background: #fff; color: #111; display: grid; place-items: center;
-  opacity: 0;
-}
-.ed-enlarge:focus-visible > span, .ed-enlarge:hover > span { opacity: 1; }
 .ed-work-figure video { width: 100%; max-height: 90vh; background: #111; }
 .ed-media-anchor { position: absolute; inset: 0 auto auto 0; }
 .ed-related { border-top: 1px solid var(--ed-line); padding-top: 20px; }
@@ -34,7 +28,6 @@
 
 @media (max-width: 767px) {
   .ed-work-flow, .ed-related-grid { grid-template-columns: minmax(0, 1fr); }
-  .ed-enlarge > span { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ed-zoom[open] { animation: ed-zoom-in .2s ease-out; }

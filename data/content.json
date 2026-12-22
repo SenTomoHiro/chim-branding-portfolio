@@ -2745,231 +2745,815 @@
         {
           "id": "upload-1791260828612-f31ef2",
           "type": "image",
-          "src": "/media/cases/N012/1791260823388-7e807260.jpg",
+          "src": "/media/cases/N012/book-01-d7081a6df7cc.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:09.000Z",
-            "sha256": "a48b702a611c84aeb81d5a54bc85d08c50670ba28292b10f38095b32756b0274",
-            "width": 2657,
-            "height": 1624
-          }
-        },
-        {
-          "id": "upload-1791260859601-03edc6",
-          "type": "image",
-          "src": "/media/cases/N012/1791260855500-0f7018d6.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:40.000Z",
-            "sha256": "0d5ab9dd1824041c00eea7b3481d254fa903c48a46c2ba6a856db6b00ed0c13d",
-            "width": 1935,
-            "height": 1624
-          }
-        },
-        {
-          "id": "upload-1791260855499-9af6d5",
-          "type": "image",
-          "src": "/media/cases/N012/1791260847255-e2e2dbe2.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:36.000Z",
-            "sha256": "5418b28a9fed5e43bf061c93f997c2f6b643698a1c2b0c8eff56ee3be3277b0b",
-            "width": 2657,
-            "height": 1624
-          }
-        },
-        {
-          "id": "upload-1791260873669-12789a",
-          "type": "image",
-          "src": "/media/cases/N012/1791260859602-d9eebf89.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:54.000Z",
-            "sha256": "130064937110859998a601de158f653480d9f1b1719e00d20001efe81e749656",
-            "width": 2660,
-            "height": 2128
-          }
-        },
-        {
-          "id": "upload-1791260876399-368f0a",
-          "type": "image",
-          "src": "/media/cases/N012/1791260873669-1e419ef8.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:57.000Z",
-            "sha256": "b0f41909c30d588b53fd4d2424e504df610b38154aef9744ecddeb518bfdc4fc",
+            "assetId": "upload-1791260828612-f31ef2",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 1,
+            "extractionMethod": "pdf_page_render",
             "width": 2400,
-            "height": 974
+            "height": 1467,
+            "sha256": "d7081a6df7cc2c5f5ed4974bc004f6b0c8ee45c7adf0c92c00517ac0517d506f",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "N012-pdf-02",
+          "type": "image",
+          "src": "/media/cases/N012/book-02-4a6a69c6ce78.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-02",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 2,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "4a6a69c6ce780dbc570ec0d84bb13d50a0697dcc33003f888870d9b0e8020e99",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-03",
+          "type": "image",
+          "src": "/media/cases/N012/book-03-5b7129d6946c.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-03",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 3,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "5b7129d6946c54bf5a6688f4dc57e4a7e258c4672be2c41db90a084bcb252d83",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-04",
+          "type": "image",
+          "src": "/media/cases/N012/book-04-038445c364d9.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-04",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 4,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "038445c364d9de050cfd0e261744f4596114b102508a79e699266ca094db449f",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-05",
+          "type": "image",
+          "src": "/media/cases/N012/book-05-ee8b5cf1c9b0.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-05",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 5,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "ee8b5cf1c9b05e6b99f754ea87a5701b91a5b666b46f055ebd810455764cdd82",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-06",
+          "type": "image",
+          "src": "/media/cases/N012/book-06-d6f5b25e0c91.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-06",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 6,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "d6f5b25e0c91934b634948fd7c86c19d457213ccca6a2ddf45538bda882c88d7",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-07",
+          "type": "image",
+          "src": "/media/cases/N012/book-07-081f94422893.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-07",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 7,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "081f94422893e93b6ea39ec5c7e947e9df0ed7680c3754d0802be3f8458b1e37",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-08",
+          "type": "image",
+          "src": "/media/cases/N012/book-08-aae14849c874.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-08",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 8,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "aae14849c8745ff699ddb3aeafd8cc31ba983cfb1d11bf9917307c9ca0a10e76",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-09",
+          "type": "image",
+          "src": "/media/cases/N012/book-09-a0309aacfc17.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-09",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 9,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "a0309aacfc179476ef67cd3a24ea11eb4af660f54f7b3cbd5ca23b99a756e9ad",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-10",
+          "type": "image",
+          "src": "/media/cases/N012/book-10-b935e0952eff.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-10",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 10,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "b935e0952effa7efd5e92824e46c65200893bed7f75a6ebb3cd482dd20de2b6d",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-11",
+          "type": "image",
+          "src": "/media/cases/N012/book-11-ac846df10a1e.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-11",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 11,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "ac846df10a1e1c0bfbe760de28a7dc5b6aab450be5be3094038001761f527a1f",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-12",
+          "type": "image",
+          "src": "/media/cases/N012/book-12-edbce8901ffc.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-12",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 12,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "edbce8901ffcb26b82b5525b0846ef004b097704711a13b92bd0c712c8a82898",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-13",
+          "type": "image",
+          "src": "/media/cases/N012/book-13-13863f5f691c.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-13",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 13,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "13863f5f691cdb5642ba1328f65f425ceeafb4eaecaba5a31c2b2e803124a5ce",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-14",
+          "type": "image",
+          "src": "/media/cases/N012/book-14-f0831144a10e.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-14",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 14,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "f0831144a10eb6462b75c0305d7518a5230529e5e8280f4f499eaae2ac251aa9",
+            "classification": "final_design",
+            "finalWorkVerified": true
           }
         },
         {
           "id": "upload-1791260837749-f130f3",
           "type": "image",
-          "src": "/media/cases/N012/1791260828612-f9c9e1aa.jpg",
+          "src": "/media/cases/N012/book-15-b713952c2d7a.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:27:18.000Z",
-            "sha256": "0b9b3be65a69354413990dd021bc3ef9365d24715323f4b637fd6f500ad627a8",
-            "width": 2220,
-            "height": 1624
-          }
-        },
-        {
-          "id": "upload-1791260881864-618586",
-          "type": "image",
-          "src": "/media/cases/N012/1791260879122-2bf7a494.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:03.000Z",
-            "sha256": "04e1262a7c5be73b9cc98867adb10684841345589104d2ec58c19e6ae5cc781b",
-            "width": 1451,
-            "height": 1622
-          }
-        },
-        {
-          "id": "upload-1791260887444-fcfddf",
-          "type": "image",
-          "src": "/media/cases/N012/final-20261210-a39d2d778ef2d7.webp",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T11:19:14.701Z",
-            "sha256": "a39d2d778ef2d7e459e5070acd1e2b7b40c4f3437aa74b8b36c44e08769bac3a",
-            "width": 1500,
-            "height": 1000
+            "assetId": "upload-1791260837749-f130f3",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 15,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "b713952c2d7a488eab2d16f2c7493a88553672ef7d49ac8284c46cd86a90e386",
+            "classification": "final_design",
+            "finalWorkVerified": true
           },
-          "width": 1500,
-          "height": 1000
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "N012-pdf-16",
+          "type": "image",
+          "src": "/media/cases/N012/book-16-0954313bcfc1.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-16",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 16,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "0954313bcfc159e143a094b905f76eb52c5df6bff56f3ff4ff3bb81cc445c83b",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-17",
+          "type": "image",
+          "src": "/media/cases/N012/book-17-0f4e8b21c593.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-17",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 17,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "0f4e8b21c5934f5c307cc374bc2d858d4aed57cc610aec498bb94f031209e4bb",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-18",
+          "type": "image",
+          "src": "/media/cases/N012/book-18-8721dcf26907.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-18",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 18,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "8721dcf269071c6084d7184a32293b032000532f4c8aca12bc78826b9c4536f1",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-19",
+          "type": "image",
+          "src": "/media/cases/N012/book-19-ad4aa430c6f8.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-19",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 19,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "ad4aa430c6f8cc6f50d3732630f599fbfd07805f1648a43584b1c3cae1ee8ab3",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-20",
+          "type": "image",
+          "src": "/media/cases/N012/book-20-ef5a77d34111.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-20",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 20,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "ef5a77d34111fedaff74472182424672a1059a471466856045dda05150f6a2ce",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-21",
+          "type": "image",
+          "src": "/media/cases/N012/book-21-714af68317fd.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-21",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 21,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "714af68317fdc80f5f0d0fa2e1c8f95d9585690ba8eddf058a97cd514feb11bb",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-22",
+          "type": "image",
+          "src": "/media/cases/N012/book-22-b7ea519ba4d5.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-22",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 22,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "b7ea519ba4d5e0fc520d409b26df32093da5900fa3ad548048318643ea2a525f",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-23",
+          "type": "image",
+          "src": "/media/cases/N012/book-23-7c169097e1ff.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-23",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 23,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "7c169097e1ff1a5833e56db35dde2c25bcfeb8d54ccc0aa0a6f000c82604936e",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-24",
+          "type": "image",
+          "src": "/media/cases/N012/book-24-97c5ed0e7a65.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-24",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 24,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "97c5ed0e7a65539bd4afd0ba65b5ffa84ce03ace16d0e044cb5b088ed7c70b36",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "upload-1791260855499-9af6d5",
+          "type": "image",
+          "src": "/media/cases/N012/book-25-398dbb559dde.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260855499-9af6d5",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 25,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "398dbb559dde11084305a1676240891e34f3ec56057fef6fc93131c40021e826",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "upload-1791260859601-03edc6",
+          "type": "image",
+          "src": "/media/cases/N012/book-26-363d1bde6032.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260859601-03edc6",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 26,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "363d1bde6032fdd3b0248bc3c7f1296c3691808ae5c0aa4d7cc711b802abbc81",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "upload-1791260873669-12789a",
+          "type": "image",
+          "src": "/media/cases/N012/book-27-92759b8d2883.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260873669-12789a",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 27,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "92759b8d2883e4b89cd48e248474c878390100139fa3ac7282abdccb8b574328",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "upload-1791260876399-368f0a",
+          "type": "image",
+          "src": "/media/cases/N012/book-28-3e2c83c13332.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260876399-368f0a",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 28,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "3e2c83c13332974929467b4f1b98d93a7de598867335a30823e6c7cd019473b6",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
         },
         {
           "id": "upload-1791260879121-6c077d",
           "type": "image",
-          "src": "/media/cases/N012/1791260876399-3a8e309d.jpg",
+          "src": "/media/cases/N012/book-29-a333a80d5297.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:00.000Z",
-            "sha256": "c73b39dd5baabe267de37c20bdbdf67ca3375c931b54caec3a49471b4cd8115f",
-            "width": 2420,
-            "height": 838
-          }
+            "assetId": "upload-1791260879121-6c077d",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 29,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "a333a80d5297ed9627005e7c7169517403d82989a7409015c9d3ae406892c93f",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
         },
         {
           "id": "upload-1791260884374-9c01d0",
           "type": "image",
-          "src": "/media/cases/N012/1791260881865-53f1909d.jpg",
+          "src": "/media/cases/N012/book-30-6543dd6dde93.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:05.000Z",
-            "sha256": "2c717ae5deb993df8d14f78c53711e222ac4558bd656d25b98ec713de150b5ef",
-            "width": 1207,
-            "height": 1622
-          }
+            "assetId": "upload-1791260884374-9c01d0",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 30,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "6543dd6dde93ff7c67d2604a5351700ff29952d122dfddb3bf6789ad1ff8db82",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "upload-1791260887444-fcfddf",
+          "type": "image",
+          "src": "/media/cases/N012/book-31-35cb522fc509.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260887444-fcfddf",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 31,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "35cb522fc5093bc7bd3d0b01b2f4e2f19019d7e543afdea05cd03e95e14e2e8d",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
         },
         {
           "id": "upload-1791260890054-c99d6c",
           "type": "image",
-          "src": "/media/cases/N012/final-20261210-c50d1e28441366.webp",
+          "src": "/media/cases/N012/book-32-7fe315c9f93d.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T11:19:14.701Z",
-            "sha256": "c50d1e284413662231d3fe813feead5df036cfe2de6158511943f3666494063d",
-            "width": 1500,
-            "height": 1104
+            "assetId": "upload-1791260890054-c99d6c",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 32,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "7fe315c9f93d61fd35d502cbfe90d3020bf645d183c799e3cb0ba1cb9d993d8b",
+            "classification": "final_design",
+            "finalWorkVerified": true
           },
-          "width": 1500,
-          "height": 1104
+          "portfolioPdfSelected": true
         },
         {
-          "id": "upload-1791260892437-898166",
+          "id": "N012-pdf-33",
           "type": "image",
-          "src": "/media/cases/N012/1791260890055-4ae80a77.jpg",
+          "src": "/media/cases/N012/book-33-e50d5f4bc33f.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:13.000Z",
-            "sha256": "46e84ebd0d3d08c67a87541c43591b406fb8d7eb38d724a4581b957f1dc492cc",
-            "width": 2657,
-            "height": 1993
+            "assetId": "N012-pdf-33",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 33,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "e50d5f4bc33fda1543d018813553e2ad7df4132e5e7405f7821746a2955c7013",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "N012-pdf-34",
+          "type": "image",
+          "src": "/media/cases/N012/book-34-914edc8782da.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-34",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 34,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "914edc8782dadcad74b1bb5c180bab9bfe8721012522a0c0dcf8f7176dff7930",
+            "classification": "final_design",
+            "finalWorkVerified": true
           }
         },
         {
           "id": "upload-1791260928233-9a8e53",
           "type": "image",
-          "src": "/media/cases/N012/1791260921596-91ed4d8f.jpg",
+          "src": "/media/cases/N012/book-35-fc72be8fbae3.webp",
           "layout": "full",
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:49.000Z",
-            "sha256": "250ff6b1862b56167d5f69a8116d58ac99da14c65e9859ed5eacf6eb444980c6",
-            "width": 2200,
-            "height": 1685
-          }
-        },
-        {
-          "id": "upload-1791260933469-11cee7",
-          "type": "image",
-          "src": "/media/cases/N012/1791260928234-349e4285.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:54.000Z",
-            "sha256": "2dc113a398fbd09ff29763b18096ceab89398e13c4d26b77361d67621aa22819",
-            "width": 1461,
-            "height": 2041
-          }
-        },
-        {
-          "id": "upload-1791260938464-6d5860",
-          "type": "image",
-          "src": "/media/cases/N012/1791260933470-4698e9ca.jpg",
-          "layout": "full",
-          "portfolioPdfSelected": true,
-          "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-10-06T04:28:59.000Z",
-            "sha256": "c3ae4c436a76819fe21b2abe19a0e837989e61b8ea54e23d853b5ab9719a4b25",
-            "width": 1454,
-            "height": 2049
+            "assetId": "upload-1791260928233-9a8e53",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 35,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "fc72be8fbae3dd8f19800263f0fb8bf426aaa509cba1522dd5902f6b58a14138",
+            "classification": "final_design",
+            "finalWorkVerified": true
           }
         },
         {
           "id": "upload-1791260921596-6df04c",
           "type": "image",
-          "src": "/media/cases/N012/final-20261210-caffb3d894111f.webp",
+          "src": "/media/cases/N012/book-36-b0de503b21c3.webp",
           "layout": "full",
-          "portfolioPdfSelected": true,
+          "width": 2400,
+          "height": 1467,
           "provenance": {
-            "sourceType": "admin-upload",
-            "uploadedAt": "2026-12-10T11:19:14.701Z",
-            "sha256": "caffb3d894111f81b607501746fa09e8f80fb099f1f0a2decdb6b6a15fe9db75",
-            "width": 1500,
-            "height": 1125
+            "assetId": "upload-1791260921596-6df04c",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 36,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "b0de503b21c36f2c2508ca4ec0cbbb535720512ef95ffdb5aa2738f72629b4a5",
+            "classification": "final_design",
+            "finalWorkVerified": true
           },
-          "width": 1500,
-          "height": 1125
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "upload-1791260892437-898166",
+          "type": "image",
+          "src": "/media/cases/N012/book-37-c73ae8a72e4f.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260892437-898166",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 37,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "c73ae8a72e4fa1529c02b3020538fde3c8255613d07174ec9aa550ba1469a226",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "N012-pdf-38",
+          "type": "image",
+          "src": "/media/cases/N012/book-38-1cdffff1154c.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-38",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 38,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "1cdffff1154cba1abaf4c429608fcd535b55b5ece25aa54cb3a8d7887dad27f9",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
+        },
+        {
+          "id": "upload-1791260938464-6d5860",
+          "type": "image",
+          "src": "/media/cases/N012/book-39-49f0150f7330.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "upload-1791260938464-6d5860",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 39,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "49f0150f7330be8ac4b3dcd4af20c62e333c30168f3f612aa7fd558b5582e734",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          },
+          "portfolioPdfSelected": true
+        },
+        {
+          "id": "N012-pdf-40",
+          "type": "image",
+          "src": "/media/cases/N012/book-40-9d864ba4f2ec.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1467,
+          "provenance": {
+            "assetId": "N012-pdf-40",
+            "sourceType": "pdf",
+            "sourcePdf": "260526-郑社长满分果汁.pdf",
+            "sourcePage": 40,
+            "extractionMethod": "pdf_page_render",
+            "width": 2400,
+            "height": 1467,
+            "sha256": "9d864ba4f2ec5a2d1f8c1c9348495356b6ae40aa0cc20655488ac51237250dc9",
+            "classification": "final_design",
+            "finalWorkVerified": true
+          }
         }
       ],
       "published": true,
@@ -3162,10 +3746,9 @@
       "intro": "都市生活步履匆匆，我们总在忙碌中丢失慢下来的底气。\n欢树以「树」为载体，以「院落」为形态，跳出网红快餐式消费的内卷赛道。\n不做浮夸的网红门店，不追潮流热度，\n只为在繁华城市里，造一处藏着草木气息的治愈空间。\n让奔波的人，有一处可以落脚、放空、自愈的专属角落。",
       "business": "branding",
       "categories": [
-        "drinks",
-        "other"
+        "drinks"
       ],
-      "primaryIndustry": "咖啡",
+      "primaryIndustry": "茶饮",
       "media": [
         {
           "id": "upload-1791256741704-99c990",
@@ -15355,7 +15938,8 @@
       "intro": "2025 年的品牌升级中，春莱把角色形象用在门店围挡、菜单和杯套上。山茶花、芭乐、杨梅的新品海报与节气系列，呈现了这套视觉在不同季节的变化。",
       "business": "branding",
       "categories": [
-        "drinks"
+        "drinks",
+        "ip"
       ],
       "primaryIndustry": "茶饮",
       "media": [
@@ -20598,6 +21182,468 @@
             "width": 1500,
             "height": 1000
           }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m13",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-056ffeb5d49895.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m13",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "056ffeb5d49895264e75b647f0d1b1807bec70581c31758b34f21c6b686bfa6e",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 28,
+            "sourceObject": "样机/27.jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a14",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-a1fe758185264f.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a14",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 14,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "a1fe758185264f410a23312b18f761341df0f22a7edaa091a677f5a0b78a81cb",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 14
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a15",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-bf614d510b983f.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a15",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 15,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "bf614d510b983ffe0f1f088181dda10356d2c96de120dba3b67289b84e259197",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 15
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a16",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-969eb4b2a70039.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a16",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 16,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "969eb4b2a7003995b493e17645d6667d5b521a06a26b5ea545e7821071a50a6d",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 16
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a17",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-51a2dcf9bb9cae.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a17",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 17,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "51a2dcf9bb9caeefa9ada8996f2cbabd897ed0bf3a6e8e87eb455b8e178f4e24",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 17
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a20",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-f4f29a2d14a14e.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a20",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 20,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "f4f29a2d14a14ebd90412dd957d5b42e346bb49f58a481a24cdf22a307882f88",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 20
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a21",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-daf159f0ea5d03.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a21",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 21,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "daf159f0ea5d03538d3e001675554f6467c4b80a49518067e488607ebf0bfdba",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 21
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m10",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-1248f2371ce809.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m10",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "1248f2371ce80931cde6be99e4818fb0e959a09ba15c42378d1d6c049c981be1",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 24,
+            "sourceObject": "样机/101points素材库 (52).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a26",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-e1338c9da798d7.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a26",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 26,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "e1338c9da798d794c98b7b16243e5de1242e5e858a701ca54b970e3f8da51694",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 26
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a28",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-281735082aebcc.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a28",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 28,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "281735082aebcc4341865ebcdd4bcf3de1ae3e990be1e44deee221d33ddc4b83",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 28
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a33",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-5f666a79db2874.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a33",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 33,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "5f666a79db287436a06c6e5e6b1f14c609023c19ae76d9c14e1ceecc59a9ab3c",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 33
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a34",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-312c618fbdac19.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a34",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 34,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "312c618fbdac19b1dfc2349fef2f96a770ab848434469e3e0efe4de0246919cb",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 34
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m12",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-1c9d7da3a56322.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m12",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "1c9d7da3a5632269fb1896a7609d0c2d504527735ede734e9d29610037c4ab14",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 35,
+            "sourceObject": "样机/101points素材库 (66).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m4",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-b3b94188edd3bd.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m4",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "b3b94188edd3bd09b3f4f336e3f24a9d5fcaebb647de2b765b7191453a8d5540",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 36,
+            "sourceObject": "样机/101points素材库 (26).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m9",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-a7a5c3ad1a0b36.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m9",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "a7a5c3ad1a0b367c88109e03d7193078c49037f86fe31abb0944ca54fb41e7fd",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 36,
+            "sourceObject": "样机/101points素材库 (34).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m110",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-7b8f37c1e91b93.webp",
+          "layout": "full",
+          "width": 1920,
+          "height": 1213,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m110",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 1920,
+            "height": 1213,
+            "sha256": "7b8f37c1e91b9362a4228cca132899019c50ac379e7a94d1caf953ff7fac7830",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 37,
+            "sourceObject": "样机/拙简素材 (9).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m109",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-6dac2f2c47c711.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m109",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "6dac2f2c47c711f2f49ecc22768bc21014ac4dd61d01645f542a6db3b7a88c72",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 30,
+            "sourceObject": "样机/dz23.jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-a29",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-c92c46bd0f1c69.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-a29",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "sourceArtboard": 29,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "c92c46bd0f1c693eff59192bccfffd85782b7e3b0a4be9f8d9fcf863028c4d48",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 29
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m1",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-ab85b84bd8a1fd.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m1",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "ab85b84bd8a1fd68901cb481fbca82e20da7d3f25c70813c7f5ff688a5f5432e",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 31,
+            "sourceObject": "样机/01 (39).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m11",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-a223e03c60dcd1.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m11",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "a223e03c60dcd1abb4ad7496b4a829c7bc81b6b4159f966fe7b9fbf232bea7e6",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 38,
+            "sourceObject": "样机/101points素材库 (65).jpg"
+          }
+        },
+        {
+          "id": "F-MAUI-POKE-art-m8",
+          "type": "image",
+          "src": "/media/cases/F-MAUI-POKE/art-ee2c098d24f07d.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-MAUI-POKE-art-m8",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260112-maui poke/260116-maui poke-改3.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "ee2c098d24f07d09eaac64c61324496f768e5ba8a992b273fa74ef77ce4f7300",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260112-maui poke/maui poke.pdf",
+            "sourcePage": 39,
+            "sourceObject": "样机/101points素材库 (31).jpg"
+          }
         }
       ],
       "published": true,
@@ -20642,6 +21688,248 @@
             "sha256": "2edf9e84c72212eb20126dbe6db22998dd70758e432306ad25bac73ed43311b0",
             "width": 1500,
             "height": 1125
+          }
+        },
+        {
+          "id": "F-DAK-art-m1",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-41f317ca4b0139.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1600,
+          "provenance": {
+            "assetId": "F-DAK-art-m1",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 2400,
+            "height": 1600,
+            "sha256": "41f317ca4b01399fba5c4075a0c9aa402551ed8bcae1d73693616422a98b0684",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 16,
+            "sourceObject": "样机/01 (23).jpg"
+          }
+        },
+        {
+          "id": "F-DAK-art-a3",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-713ee361da33c5.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a3",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 3,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "713ee361da33c5cc00dbb83d8e2aa529a6e3be79546462b407ef203350b5eb61",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 3
+          }
+        },
+        {
+          "id": "F-DAK-art-a4",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-bb72b625baf4a6.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a4",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 4,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "bb72b625baf4a6180932d921a3a3182cd96ec5abc928f5bbba5261432216c818",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 4
+          }
+        },
+        {
+          "id": "F-DAK-art-a5",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-e504617215a8da.webp",
+          "layout": "half",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a5",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 5,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "e504617215a8dad27369ce302ac9c4a340e2950b136f54d14c7d0e3c6d93b294",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 5
+          }
+        },
+        {
+          "id": "F-DAK-art-a10",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-90a123d91a058e.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a10",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 10,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "90a123d91a058e88d0eea3f7f4e9bc1d08a7c92d0ea734e9be38a053b941e6f2",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 10
+          }
+        },
+        {
+          "id": "F-DAK-art-a8",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-57161718058b31.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a8",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 8,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "57161718058b31b7552e1146b7f5b79fece492ac6c8af7471e191e37738417a2",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 8
+          }
+        },
+        {
+          "id": "F-DAK-art-a9",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-98f83c22064bd4.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a9",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 9,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "98f83c22064bd44fbececf95d439298a85b9c87c5f28e0e3dc4ee251bceab677",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 9
+          }
+        },
+        {
+          "id": "F-DAK-art-a11",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-3a245007e7c429.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a11",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 11,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "3a245007e7c4290d2665bb856171dcab29c19e45d2f29b3ea3bc4fa49c18dcdc",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 11
+          }
+        },
+        {
+          "id": "F-DAK-art-a13",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-53d96009d64057.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a13",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 13,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "53d96009d640577aae7cae877c7af974700a5c6ca51ce2de2c94f9abb9998de0",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 13
+          }
+        },
+        {
+          "id": "F-DAK-art-a14",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-0a8d9fa5be1b0a.webp",
+          "layout": "full",
+          "width": 2400,
+          "height": 1468,
+          "provenance": {
+            "assetId": "F-DAK-art-a14",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "sourceArtboard": 14,
+            "extractionMethod": "illustrator_artboard_render",
+            "width": 2400,
+            "height": 1468,
+            "sha256": "0a8d9fa5be1b0ad494707d39291d176478d3299acdcc78feb8261e3348a78f20",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 14
+          }
+        },
+        {
+          "id": "F-DAK-art-m6",
+          "type": "image",
+          "src": "/media/cases/F-DAK/art-993cc1e2f41084.webp",
+          "layout": "full",
+          "width": 1648,
+          "height": 954,
+          "provenance": {
+            "assetId": "F-DAK-art-m6",
+            "sourceType": "ai",
+            "sourceAi": "项目精选/260511-DAK/260511-DAK.ai",
+            "extractionMethod": "original_mockup_export",
+            "width": 1648,
+            "height": 954,
+            "sha256": "993cc1e2f410848e334fd818aa8e5327a3829219da92536f725f5ac55f8165be",
+            "classification": "final_design",
+            "finalWorkVerified": true,
+            "sourcePdf": "项目精选/260511-DAK/DAK.pdf",
+            "sourcePage": 15,
+            "sourceObject": "样机/衣服.png"
           }
         }
       ],

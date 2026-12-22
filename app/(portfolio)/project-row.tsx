@@ -1,3 +1,4 @@
+import { casePoster, selectedCases } from "./motion/revision";
 import { CaseMotion } from "./motion/case-motion";
 import { assetPath } from "@/lib/site-path";
 import { formatCaseMetadata } from "@/lib/taxonomy";
@@ -19,10 +20,10 @@ export type ProjectSummary = Pick<PortfolioCase,
 
 const sizes = "(max-width: 767px) calc(100vw - 32px), (max-width: 1199px) calc(100vw - 48px), min(66vw, 900px)";
 
-function ProjectCover({ project, portrait, animated }: { project: ProjectSummary; portrait: boolean; animated: boolean }) {
+function ProjectCover({ project, portrait }: { project: ProjectSummary; portrait: boolean }) {
   const thumbnail = project.thumbnail;
-  if (animated || portrait || !thumbnail?.variants.length) {
-    return project.image && <WorkPicture image={project.image} alt="" role="related" sizes={portrait ? "(max-width: 767px) 68vw, 500px" : sizes} />;
+  if (portrait || !thumbnail?.variants.length) {
+    return project.image && <WorkPicture image={{...project.image, animatedSrc: undefined}} alt="" role="related" sizes={portrait ? "(max-width: 767px) 68vw, 500px" : sizes} />;
   }
   const src = (name: string) => assetPath(`/site-next/works/${name}`);
   return <picture>
@@ -36,8 +37,7 @@ function ProjectCover({ project, portrait, animated }: { project: ProjectSummary
 export function ProjectRow({ project, fromIndex = false }: { project: ProjectSummary; fromIndex?: boolean }) {
   const metadata = formatCaseMetadata(project);
   const sameName = project.brandName.trim() === project.projectName?.trim();
-  const portrait = !!project.image && project.image.width < project.image.height;
-  const animated = fromIndex && !!project.image?.animatedSrc;
+  const portrait = !casePoster(project.id) && !!project.image && project.image.width < project.image.height;
   return <article className="ed-project" data-case-id={project.id}>
     <a href={assetPath(workPath(project.id)) + (fromIndex ? "?from=works" : "")} className="ed-project-link" data-brandlic-cursor={fromIndex ? "查看" : undefined} aria-labelledby={`project-${project.id}`}>
       <div className="ed-project-copy">
@@ -53,10 +53,10 @@ export function ProjectRow({ project, fromIndex = false }: { project: ProjectSum
         <span className="ed-link ed-project-action" aria-hidden="true">查看案例 <span>↗</span></span>
       </div>
       <div className="ed-project-image" data-portrait={portrait}>
-        {project.image && !animated ? <>
-          <WorkPicture image={project.image} alt="" role="related" sizes={sizes} />
+        {project.image && selectedCases.has(project.id) ? <>
+          <WorkPicture poster={casePoster(project.id)} image={{...project.image, animatedSrc: undefined}} alt="" role="related" sizes={sizes} />
           <CaseMotion id={project.id} />
-        </> : <ProjectCover project={project} portrait={portrait} animated={animated} />}
+        </> : <ProjectCover project={project} portrait={portrait} />}
       </div>
     </a>
   </article>;

@@ -18,5 +18,6 @@ export const categoryLabel = (category: CaseCategory) => CASE_CATEGORIES.find((i
 export const categoryLabels = (categories: CaseCategory[]) => categories.map(categoryLabel).join(" / ");
 export const formatCaseMetadata = ({ business, categories, primaryIndustry }: Pick<PortfolioCase, "business" | "categories" | "primaryIndustry">, includeBusiness = false) => {
   const taxonomy = business === "photography" ? [businessLabel(business)] : [includeBusiness ? businessLabel(business) : "", categoryLabels(categories)];
-  return [...taxonomy, primaryIndustry].filter(Boolean).join(" · ");
+  const industry = categories.some(value => categoryLabel(value) === primaryIndustry) ? "" : primaryIndustry;
+  return [...new Set([...taxonomy, industry].filter(Boolean))].join(" · ");
 };

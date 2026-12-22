@@ -17,13 +17,19 @@ export type WorkImage = {
 
 const wideSizes = "(max-width: 767px) calc(100vw - 32px), (max-width: 1199px) calc(100vw - 48px), min(calc(100vw - 80px), 1360px)";
 
-export function WorkPicture({ image, alt, role, paired = false, sizes }: {
+export function WorkPicture({ image, alt, role, paired = false, sizes, poster }: {
+  poster?: string;
   image: WorkImage;
   alt: string;
   role: "cover" | "body" | "related";
   paired?: boolean;
   sizes?: string;
 }) {
+  if (poster) {
+    const large = role === "cover";
+    return <picture><img src={poster} alt={alt} width={large ? 1440 : 1080} height={large ? 810 : 720}
+      loading={large ? "eager" : "lazy"} decoding="async" /></picture>;
+  }
   const { width, height, variants } = image;
   const first = role === "cover";
   const displaySizes = sizes ?? (role === "related"

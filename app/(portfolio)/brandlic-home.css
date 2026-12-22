@@ -6,7 +6,7 @@
 .bl-hero-stage {
   --bl-film-progress: 0;
   --bl-film-start-h: min(300px, calc(100svh / 3));
-  --bl-film-start-w: calc(var(--bl-film-start-h) * 2.15);
+  --bl-film-start-w: calc(var(--bl-film-start-h) * 1.84615);
   --bl-hero-intro: clamp(0, calc(1 - 1.48 * var(--bl-film-progress)), 1);
   position: relative;
   height: 100svh;
@@ -393,7 +393,7 @@
   .bl-service-row { grid-template-columns: 1fr 2fr; gap: 10px; }
   .ed-site .bl-service-copy h3 { font-size: clamp(21px, 5.35vw, 38px); }
   .ed-site .bl-service-copy p { margin-top: 6px; font-size: 12px; line-height: 1.4; }
-  .bl-service-film { aspect-ratio: 2; border-radius: 8px; }
+  .bl-service-film { aspect-ratio: 68 / 29; border-radius: 8px; }
   .bl-home-work-heading { grid-template-columns: 1fr; }
 }
 

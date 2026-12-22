@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { assetPath } from "@/lib/site-path";
+import { caseMovie, selectedCases, stillOnly } from "./revision";
 
 type Player = { score: number; update: (active: boolean) => void };
 const visible = new Set<Player>();
@@ -11,54 +11,49 @@ function schedule() {
  for(const player of visible) player.update(!document.hidden && playing.includes(player));
 }
 
-export function CaseMotion({id,hero=false}:{id:string;hero?:boolean}) {
- const ref=useRef<HTMLCanvasElement>(null);
+type MotionProps = { id: string; hero?: boolean };
+
+export function CaseMotion(props: MotionProps) {
+  return selectedCases.has(props.id) && !stillOnly.has(props.id) ? <ActiveCaseMotion {...props} /> : null;
+}
+
+function ActiveCaseMotion({id,hero=false}: MotionProps) {
+ const ref=useRef<HTMLVideoElement>(null);
  const key=id+(hero?"-1":"-0");
  useEffect(()=>{
-   const canvas=ref.current;
-   const holder=canvas?.parentElement;
-   const image=holder?.querySelector("img");
-   if(!canvas || !holder || !image || !window.IntersectionObserver) return;
+   const video=ref.current;
+   const holder=video?.parentElement;
+   if(!video || !holder || !window.IntersectionObserver) return;
+   const movie=video;
    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
    const connection=(navigator as Navigator & {connection?: EventTarget & {saveData?: boolean}}).connection;
-   let frame=0, generation=0, active=false, ratio=0, hover=false, elapsed=0;
-   const resize=()=>{
-      const w=holder.clientWidth, h=holder.clientHeight;
-      if(!w||!h)return;
-      const scale=Math.min(devicePixelRatio,2,(hero?1920:1240)/Math.max(w,h));
-      canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
-   };
-   const ro=new ResizeObserver(resize);
+   const source=caseMovie(id, hero);
+   let active=false, ratio=0, hover=false;
+   let release: number | undefined;
+   function reveal() {
+     if(active && !movie.paused && movie.readyState >= 2) movie.hidden=false;
+   }
+   function fallback() {
+     movie.hidden=true;
+   }
+   movie.addEventListener('playing',reveal);
+   movie.addEventListener('error',fallback);
    const player: Player={score:0,update(next){
      if(active===next)return;
      active=next;
-     const version=++generation;
+     window.clearTimeout(release);
      if(!next){
-       cancelAnimationFrame(frame);
-       ro.disconnect();
-       canvas.hidden=true;
-       canvas.width=canvas.height=1;
+       movie.pause();
+       movie.hidden=true;
+       release=window.setTimeout(()=>{
+         movie.removeAttribute('src');
+         movie.load();
+       },15000);
        return;
      }
-     async function start(target:HTMLCanvasElement,poster:HTMLImageElement){
-       const [{prepare}]=await Promise.all([import("./render.js"),poster.decode()]);
-       if(version!==generation)return;
-       const draw=await prepare(target,poster,key,assetPath("/motion/v1"));
-       if(version!==generation)return;
-       resize();ro.observe(holder!);
-       let last=performance.now()-40;
-       function tick(now:number){
-         if(version!==generation)return;
-         if(now-last>=32){
-           elapsed=(elapsed+Math.min(90,now-last)/1000)%6;
-           last=now;
-           try { draw(elapsed); target.hidden=false; } catch { player.update(false);return; }
-         }
-         frame=requestAnimationFrame(tick);
-       }
-       tick(performance.now());
-     }
-     start(canvas,image).catch(()=>{if(version===generation)player.update(false);});
+     if(!movie.hasAttribute('src')) movie.src=source;
+     movie.muted=true;
+     void movie.play().then(reveal,()=>{if(movie.paused)fallback()});
    }};
    function sync(){
      player.score=ratio+(hover?2:0);
@@ -88,15 +83,19 @@ export function CaseMotion({id,hero=false}:{id:string;hero?:boolean}) {
    reduce.addEventListener("change",sync);
    connection?.addEventListener("change",sync);
    return ()=>{
-     io.disconnect();ro.disconnect();
+     io.disconnect();
+     movie.removeEventListener('playing',reveal);
+     movie.removeEventListener('error',fallback);
      stopTracking?.();
      holder.removeEventListener("pointerenter",enter);
      holder.removeEventListener("pointerleave",leave);
      document.removeEventListener("visibilitychange",schedule);
      reduce.removeEventListener("change",sync);
      connection?.removeEventListener("change",sync);
-     visible.delete(player);player.update(false);schedule();
+     visible.delete(player);player.update(false);
+     window.clearTimeout(release);
+     movie.removeAttribute("src");movie.load();schedule();
    };
- },[key,hero]);
- return <canvas data-motion={key} ref={ref} aria-hidden="true" hidden />;
+ },[key,id,hero]);
+ return <video data-motion={key} ref={ref} muted playsInline loop preload="none" aria-hidden="true" hidden />;
 }

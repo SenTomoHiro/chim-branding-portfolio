@@ -2,7 +2,7 @@ import timeline from "@/data/corridor.json";
 import images from "@/public/site-next/images/manifest.json";
 import thumbnails from "@/public/site-next/works/thumbs.json";
 import { getCaseCover } from "@/lib/case-media";
-import { timelineForView } from "@/lib/timeline";
+import selection from "./selection.json";
 import { works } from "./catalog";
 import type { WorkImage } from "./work/picture";
 import type { ProjectSummary } from "./project-row";
@@ -30,6 +30,5 @@ export const projects: ProjectSummary[] = works.map(item => {
   };
 });
 
-const homeIds = new Set(timelineForView(timeline, "home")
-  .flatMap(row => row.groups.flatMap(group => group.cases.map(item => item.id))));
-export const featuredProjects = projects.filter(project => homeIds.has(project.id)).slice(0, 6);
+const byId = new Map(projects.map(project => [project.id, project]));
+export const featuredProjects = selection.featured.flatMap(id => byId.get(id) ?? []);

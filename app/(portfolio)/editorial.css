@@ -157,14 +157,23 @@ html:has(.ed-site) { scroll-behavior: auto; }
 
 .ed-project-image, .ed-related-art { position: relative; overflow: hidden; }
 .ed-related-art { border-radius: 12px; }
-canvas[data-motion] {
+.ed-site video[data-motion][hidden] { display: none; }
+.ed-site .ed-project-image:has(video[data-motion]) picture,
+.ed-site .ed-related-art:has(video[data-motion]) picture {
+  display: block;
+  aspect-ratio: 3 / 2;
+}
+.ed-site video[data-motion] {
+  display: block;
+  object-fit: contain;
+  background: #f8f7f3;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.ed-site :is(.ed-related-art,.ed-project-image):has(canvas[data-motion]) img { object-fit: contain; }
+.ed-site :is(.ed-related-art,.ed-project-image):has(video[data-motion]) img { object-fit: contain; }
 @media (prefers-reduced-motion: reduce) {
-  canvas[data-motion] { display: none; }
+  .ed-site video[data-motion] { display: none; }
 }
