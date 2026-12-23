@@ -11,8 +11,8 @@ test("works filters, pagination and return from a detail keep the same project i
   await filterToggle.click();
   await page.getByRole("button", { name: "茶饮", exact: true }).click();
   await expect(cards.first()).toHaveAttribute("data-case-id", "N006");
-  await filterToggle.click();
   await page.getByRole("button", { name: "全部", exact: true }).click();
+  await filterToggle.click();
   await page.getByRole("button", { name: "加载更多" }).click();
   await expect(cards).toHaveCount(48);
   await filterToggle.click();
