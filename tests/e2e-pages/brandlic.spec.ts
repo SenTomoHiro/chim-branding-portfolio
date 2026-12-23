@@ -6,9 +6,15 @@ test("works filters, pagination and return from a detail keep the same project i
   await page.goto(`${base}/works/`);
   const cards = page.locator(".ed-project");
   await expect(cards).toHaveCount(24);
+  await expect(cards.first()).toHaveAttribute("data-case-id", "N012");
+  const filterToggle = page.getByRole("button", { name: /筛选作品，当前分类/ });
+  await filterToggle.click();
+  await page.getByRole("button", { name: "茶饮", exact: true }).click();
+  await expect(cards.first()).toHaveAttribute("data-case-id", "N006");
+  await filterToggle.click();
+  await page.getByRole("button", { name: "全部", exact: true }).click();
   await page.getByRole("button", { name: "加载更多" }).click();
   await expect(cards).toHaveCount(48);
-  const filterToggle = page.getByRole("button", { name: /筛选作品，当前分类/ });
   await filterToggle.click();
   for (const label of ["茶饮", "餐饮", "IP", "摄影", "其他"]) {
     const filter = page.getByRole("button", { name: label, exact: true });

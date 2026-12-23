@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/site-path";
 import { ProjectRow, type ProjectSummary } from "../project-row";
-import { filters, matchesFilter, type Filter } from "./filters";
+import { filters, matchesFilter, moveSharedFirstToEnd, type Filter } from "./filters";
 import selection from "../selection.json";
 import { useLens } from "./use-lens";
 
@@ -35,7 +35,14 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
   const order = new Map([...new Set([...selection[filter], ...selection.featured])].map((id, i) => [id, i]));
   const results = projects.filter(project => matchesFilter(project, filter))
     .sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
-  const shown = Math.min(limit, results.length);
+  const allOrder = new Map([...new Set([...selection.all, ...selection.featured])].map((id, i) => [id, i]));
+  const allFirstId = filter === "drinks"
+    ? projects.filter(project => matchesFilter(project, "all"))
+      .sort((a, b) => (allOrder.get(a.id) ?? allOrder.size) - (allOrder.get(b.id) ?? allOrder.size))[0]?.id
+    : undefined;
+  // Keep the first static frame distinct between the complete index and the drinks filter.
+  const visibleResults = filter === "drinks" ? moveSharedFirstToEnd(results, allFirstId) : results;
+  const shown = Math.min(limit, visibleResults.length);
   const currentLabel = filters.find(([value]) => value === filter)?.[1] ?? "全部";
   useLens(grid, perf);
 
@@ -185,14 +192,14 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
         </div>
       </div>
       <p className="bl-works-count" role="status">{loading ? "正在加载作品" :
-        results.length === 0 ? "这个分类暂无作品" :
-          shown === results.length ? `${currentLabel} · ${shown} 个作品` : `${currentLabel} · 已显示 ${shown} / ${results.length} 个作品`}</p>
+        visibleResults.length === 0 ? "这个分类暂无作品" :
+          shown === visibleResults.length ? `${currentLabel} · ${shown} 个作品` : `${currentLabel} · 已显示 ${shown} / ${visibleResults.length} 个作品`}</p>
     </div>
     <div ref={grid} className="bl-works-list">
-      {results.slice(0, limit).map(project => <ProjectRow key={project.id} project={project} fromIndex />)}
+      {visibleResults.slice(0, limit).map(project => <ProjectRow key={project.id} project={project} fromIndex />)}
     </div>
     <output ref={perf} className="bl-works-perf" hidden />
-    {shown < results.length && <div className="ed-load" ref={sentinel}>
+    {shown < visibleResults.length && <div className="ed-load" ref={sentinel}>
       <button type="button" className="ed-link" disabled={loading} onClick={loadMore}>加载更多 <span aria-hidden="true">↓</span></button>
     </div>}
     <noscript><p><a className="ed-link" href={assetPath("/legacy/")}>查看完整作品归档</a></p></noscript>
