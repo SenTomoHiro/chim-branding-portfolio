@@ -20,7 +20,7 @@ describe("portfolio selection and case data", () => {
     expect(selected.has("N011")).toBe(true);
   });
 
-  it("keeps the homepage category posters distinct and aligned to each reel's first frame", async () => {
+  it("keeps the homepage category posters independent from the reel first frames", async () => {
     const frame = (name: "all" | "drinks") => execFileSync("ffmpeg", [
       "-v", "error", "-i", `public/films/chim-202612/${name}.mp4`,
       "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
@@ -34,7 +34,7 @@ describe("portfolio selection and case data", () => {
       expect(poster.length).toBe(firstFrame.length);
       let difference = 0;
       for (let i = 0; i < poster.length; i++) difference += Math.abs(poster[i] - firstFrame[i]);
-      expect(difference / poster.length).toBeLessThan(4);
+      expect(difference / poster.length).toBeGreaterThan(4);
     }
   });
 
