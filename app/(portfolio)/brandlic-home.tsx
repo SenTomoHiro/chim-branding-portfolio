@@ -16,11 +16,12 @@ const filmPath = "/films/chim-202612";
 
 export function HomeFilm({ name }: { name: "showreel" | Filter }) {
   const hero = name === "showreel";
-  const poster = assetPath(`${filmPath}/${name}.webp?v=r283`);
+  const version = name === "all" || name === "drinks" ? "r284" : "r283";
+  const poster = assetPath(`${filmPath}/${name}.webp?v=${version}`);
   const slot = useMemo<VideoSlot>(() => ({
     slot: name,
-    mp4: `${filmPath}/${name}.mp4?v=r283`, webm: null,
-    mobileMp4: hero ? `${filmPath}/compact.mp4?v=r283` : `${filmPath}/${name}.mp4?v=r283`, mobileWebm: null,
+    mp4: `${filmPath}/${name}.mp4?v=${version}`, webm: null,
+    mobileMp4: hero ? `${filmPath}/compact.mp4?v=r283` : `${filmPath}/${name}.mp4?v=${version}`, mobileWebm: null,
     poster: { background: "#eeeae4" },
     loop: true, holdLastFrame: false, fallbackOnly: false, pending: false,
   }), [hero, name]);

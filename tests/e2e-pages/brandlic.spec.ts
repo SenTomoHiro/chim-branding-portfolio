@@ -10,7 +10,7 @@ test("works filters, pagination and return from a detail keep the same project i
   const filterToggle = page.getByRole("button", { name: /筛选作品，当前分类/ });
   await filterToggle.click();
   await page.getByRole("button", { name: "茶饮", exact: true }).click();
-  await expect(cards.first()).toHaveAttribute("data-case-id", "N006");
+  await expect(cards.first()).toHaveAttribute("data-case-id", "N012");
   await page.getByRole("button", { name: "全部", exact: true }).click();
   await filterToggle.click();
   await page.getByRole("button", { name: "加载更多" }).click();
@@ -44,6 +44,32 @@ test("works filters, pagination and return from a detail keep the same project i
   await returnLink.click();
   await expect(filterToggle).toHaveAccessibleName("筛选作品，当前分类茶饮");
   await expect.poll(() => card.evaluate((element, savedTop) => Math.abs(element.getBoundingClientRect().top - savedTop), top)).toBeLessThan(10);
+});
+
+test("homepage all and drinks rows have distinct no-hover first frames", async ({ page, request }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto(`${base}/`);
+  const rows = page.locator(".bl-service-row");
+  await expect(rows).toHaveCount(6);
+  await page.evaluate(() => {
+    const section = document.querySelector("#services");
+    if (section) window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY);
+  });
+  const allPoster = rows.nth(0).locator("img");
+  const drinksPoster = rows.nth(1).locator("img");
+  await expect(allPoster).toHaveAttribute("src", /all\.webp\?v=r284/);
+  await expect(drinksPoster).toHaveAttribute("src", /drinks\.webp\?v=r284/);
+  await expect.poll(() => allPoster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => drinksPoster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.screenshot({ path: testInfo.outputPath("home-category-static.png"), fullPage: false });
+  const [allResponse, drinksResponse] = await Promise.all([
+    request.get(`${base}/films/chim-202612/all.webp?v=r284`),
+    request.get(`${base}/films/chim-202612/drinks.webp?v=r284`),
+  ]);
+  expect(await allResponse.body()).not.toEqual(await drinksResponse.body());
+  await expect.poll(() => rows.nth(0).locator("video").evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await expect.poll(() => rows.nth(1).locator("video").evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
 });
 
 test("mobile menu and image viewer restore focus and old N084 anchors resolve", async ({ page }) => {

@@ -28,7 +28,7 @@ export function WorkPicture({ image, alt, role, paired = false, sizes, poster }:
   if (poster) {
     const large = role === "cover";
     return <picture><img src={poster} alt={alt} width={large ? 1440 : 1080} height={large ? 810 : 720}
-      loading={large ? "eager" : "lazy"} decoding="async" /></picture>;
+      loading={large ? "eager" : "lazy"} fetchPriority={large ? "high" : undefined} decoding="async" /></picture>;
   }
   const { width, height, variants } = image;
   const first = role === "cover";
