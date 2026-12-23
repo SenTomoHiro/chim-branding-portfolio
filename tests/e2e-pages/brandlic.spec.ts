@@ -58,14 +58,14 @@ test("homepage all and drinks rows have distinct no-hover first frames", async (
   });
   const allPoster = rows.nth(0).locator("img");
   const drinksPoster = rows.nth(1).locator("img");
-  await expect(allPoster).toHaveAttribute("src", /all\.webp\?v=r284/);
-  await expect(drinksPoster).toHaveAttribute("src", /drinks\.webp\?v=r284/);
+  await expect(allPoster).toHaveAttribute("src", /all\.webp\?v=r286/);
+  await expect(drinksPoster).toHaveAttribute("src", /drinks\.webp\?v=r286/);
   await expect.poll(() => allPoster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect.poll(() => drinksPoster.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.screenshot({ path: testInfo.outputPath("home-category-static.png"), fullPage: false });
   const [allResponse, drinksResponse] = await Promise.all([
-    request.get(`${base}/films/chim-202612/all.webp?v=r284`),
-    request.get(`${base}/films/chim-202612/drinks.webp?v=r284`),
+    request.get(`${base}/films/chim-202612/all.webp?v=r286`),
+    request.get(`${base}/films/chim-202612/drinks.webp?v=r286`),
   ]);
   expect(await allResponse.body()).not.toEqual(await drinksResponse.body());
   await expect.poll(() => rows.nth(0).locator("video").evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);

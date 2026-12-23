@@ -16,7 +16,7 @@ const filmPath = "/films/chim-202612";
 
 export function HomeFilm({ name }: { name: "showreel" | Filter }) {
   const hero = name === "showreel";
-  const version = name === "all" || name === "drinks" ? "r284" : "r283";
+  const version = name === "all" || name === "drinks" ? "r286" : "r283";
   const poster = assetPath(`${filmPath}/${name}.webp?v=${version}`);
   const slot = useMemo<VideoSlot>(() => ({
     slot: name,
