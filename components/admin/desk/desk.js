@@ -1,6 +1,7 @@
 import { inOrder, moveWithin } from "../../../lib/sort-cases";
 import { createBatch } from "./batch.js";
 import { motionLocked, motionWanted } from "./motion.js";
+import { autosave } from "./drafts.js";
 import { pack } from "./pack.js";
 
 // All state is isolated to this mount. Credentials stay in the host's request closures.
@@ -137,7 +138,7 @@ export function mountDesk(root, platform) {
   const title = (c) => [c.b, c.p !== c.b ? c.p : ""].filter(Boolean).join(" · ") || "未命名案例";
   const name = (i) => title(activeItem(i));
   const statusOf = (i) =>
-    cat[i]?.ret ? "归档" : activeItem(i).pub ? (cat[i]?.pub ? "已发布" : "待发布") : cat[i]?.pub ? "待下线" : "草稿";
+    cat[i]?.ret ? "归档" : activeItem(i).pub ? (submitted || (cat[i]?.pub && !state.changes[i]) ? "已发布" : "待发布") : cat[i]?.pub ? "待下线" : "草稿";
   const labelPhoto = (i, m, c = activeItem(i)) =>
     !m ? "未指定图片" : state.uploads[m]?.name || editor?.added[m]?.name || "#" + (c.photos.indexOf(m) + 1);
   const pickKey = (k) => k === "showreel" ? "showreel" : "shared";
@@ -152,7 +153,7 @@ export function mountDesk(root, platform) {
   const filmMissing = (i, k) => !seen[k].includes(i) || (k === "showreel" && !seen.compact.includes(i));
   const anyChanged = (c, i, r) => c[r] !== record(i)[r] || !!c.explicit?.[r];
   const poster = (i, c, r) => !!cat[i]?.posters[r] && !anyChanged(c, i, r) && desired(i, c, r);
-  const unsaved = () => editor && editor.initial !== JSON.stringify([editor.c, editor.zs, editor.req]);
+
   // A cached page can outlive its responsive image filenames.
   root.addEventListener(
     "error",
@@ -197,41 +198,110 @@ export function mountDesk(root, platform) {
     for (const i of state.order) if (exists(i)) for (const m of activeItem(i).photos) if (files[m]) o[m] = files[m];
     return o;
   }
-  function save() {
+  const original = cp(state);
+  const { storage } = platform;
+  const restored = storage.draft;
+  let digest = platform.digest;
+  const drafts = restored?.drafts || {};
+  const metadata = restored?.uploads || {};
+  const priorWork = restored?.work && restored.digest !== digest ? restored.work : restored?.priorWork;
+  if (restored?.work && restored.digest === digest) {
+    state = { ...restored.work, base };
     changed = true;
+  }
+  files = storage.files;
+  for (const [id, file] of Object.entries(files)) urls[id] = URL.createObjectURL(file);
+  const time = value => {
+    const date = new Date(value);
+    const day = date.toDateString() === new Date().toDateString() ? "" : date.toLocaleDateString("zh-CN") + " ";
+    return day + date.toLocaleTimeString("zh-CN", { hour12: false });
+  };
+  const journal = autosave(storage, workspace, storageText);
+  if (storage.recovered) notice = "已恢复本机备份，请核对后再发布。";
+  else if (changed) notice = "已恢复待发布的修改，请在发布前核对。";
+  function workspace() {
+    const uploads = {}, originals = {};
+    const work = changed ? cp(state) : null;
+    function include(c, target) {
+      for (const m of c.photos) {
+        if (!metadata[m] || !files[m]) continue;
+        originals[m] = files[m];
+        uploads[m] = metadata[m];
+        if (target) target[m] = metadata[m];
+      }
+    }
+    for (const entry of Object.values(drafts)) include(entry.c);
+    if (work) {
+      work.uploads = {};
+      for (const c of Object.values(work.changes)) include(c, work.uploads);
+    }
+    if (priorWork) for (const c of Object.values(priorWork.changes)) include(c);
+    return { draft: { version: 1, digest, drafts: cp(drafts), work, priorWork, uploads }, files: originals };
+  }
+  function rememberEditor(force = false) {
+    if (!editor || submitting || submitted || busy) return;
+    const { id, c, req, zs } = editor;
+    const signature = JSON.stringify([c, zs, req]);
+    if (!force && signature === editor.initial) return;
+    editor.initial = signature;
+    Object.assign(metadata, editor.added);
+    drafts[id] = { ...cp({ c, req, zs }), updatedAt: new Date().toISOString() };
+    journal.mark();
+  }
+  function save() {
+    changed = !eq(state, original);
     lastMessage = "";
     errors = "";
-    storageText();
+    journal.mark();
   }
-  function storageText() {
+  function storageText(info = journal.status()) {
     const n = root.querySelector("[data-storage]");
-    if (n)
-      n.textContent = submitting
-        ? "正在提交…"
-        : unsaved()
-          ? "编辑中 · 未保存"
-          : changed
-            ? "本页有未发布内容"
-            : submitted
-              ? "已提交"
-              : "";
+    if (!n) return;
+    const at = drafts[editor?.id]?.updatedAt || info.confirmed;
+    const stamp = at ? " · " + time(at) : "";
+    const current = editor && !drafts[editor.id];
+    n.textContent = submitted ? "已发布" + stamp : submitting && !info.pending ? "正在发布…" :
+      busy ? "未保存 · 读取图片中" : info.saving ? "保存中…" :
+      info.pending ? "未保存" + (info.confirmed ? " · 上次保存 " + time(info.confirmed) : "") :
+      current && !state.changes[editor.id] ? (cat[editor.id]?.pub ? "已发布" : "未保存") :
+      info.confirmed ? (info.local ? "仅本机已保存" : "云端已保存") + stamp :
+      storage.cloud ? "云端已连接" : "仅本机";
+    n.classList.toggle("error", !!info.problem || !!info.pending && !info.saving);
+    const tip = root.querySelector("[data-sync]");
+    const warnings = [storage.warning, priorWork ? "网站数据已变化，旧版待发布调整已隔离，可下载核对。" : "",
+      info.problem && (info.problem + (info.local ? " 已在本机备份，尚未同步。" : " 请勿关闭本页。"))].filter(Boolean);
+    tip.hidden = !warnings.length;
+    tip.querySelector("span").textContent = warnings.join(" ");
+    tip.querySelector('[data-cmd="backup"]').hidden = !info.problem && !priorWork && !storage.blocked;
+    tip.querySelector('[data-cmd="retry"]').hidden = !info.problem || !!storage.blocked;
   }
-  function bundle() {
-    const draft = cp(state),
-      attachedFiles = {};
-    draft.uploads = {};
-    for (const i of draft.order)
-      for (const m of activeItem(i).photos) {
-        if (state.uploads[m] && files[m]) {
-          attachedFiles[m] = files[m];
-          draft.uploads[m] = state.uploads[m];
-        }
-      }
-    return { draft, files: attachedFiles };
+  async function saveDraft() {
+    const i = editor.id;
+    rememberEditor(true);
+    filter = "draft";
+    query = category = "";
+    page = 0;
+    locationId = i;
+    goto("cases");
+    notice = "草稿「" + title(drafts[i].c) + "」不会改变网站。打开后可继续编辑或发布。";
+    render();
+    await journal.flush().catch(() => {});
   }
-  async function submit() {
-    if (submitting || busy || editor || submitted) return;
-    const { draft, files } = bundle();
+  function place(target, { id: i, c, zs, req }) {
+    if (!target.order.includes(i)) target.order.unshift(i);
+    for (const m of c.photos) if (metadata[m]) target.uploads[m] = metadata[m];
+    for (const k of zones) {
+      const rest = target.groups[k].filter(j => j !== i);
+      target.groups[k] = inOrder(target.order, zs.includes(k) ? [...rest, i] : rest);
+    }
+    if (Object.keys(req).length) target.picks[i] = cp(req);
+    else delete target.picks[i];
+    target.changes[i] = { ...cp(c), pub: true };
+  }
+  async function submit(single = false) {
+    if (submitting || busy || submitted || !!editor !== single) return;
+    const draft = cp(single ? original : state);
+    if (single) place(draft, editor);
     try {
       const pending = tasks().filter((t) => t.kind === "motion" || t.kind === "film" || t.kind === "check");
       // Surface missing cases before optional reorders or image substitutions.
@@ -248,16 +318,43 @@ export function mountDesk(root, platform) {
             .join("\n") +
           (pending.length > 4 ? "\n其余请查看清单。" : "")
         : "";
-      const plan = platform.preview(draft) + note;
+      const plan = platform.preview(draft) + (single ? "\n\n仅发布当前案例。其他草稿和待发布调整保留。" : note);
       if (!window.confirm(plan)) return;
       submitting = true;
       lastMessage = "正在提交网站变更…";
       errors = "";
       render();
+      await journal.flush();
+      await storage.check();
       const result = await platform.submit(draft, files);
       lastMessage = result.message;
       submitted = true;
-      changed = result.localOnly;
+      digest = result.digest;
+      const publishedId = editor?.id;
+      if (single) {
+        const i = editor.id;
+        delete drafts[i];
+        if (changed) {
+          place(state, editor);
+          delete state.changes[i];
+          state.base = result.revision;
+        }
+        editor = null;
+        view = "cases";
+        filter = "live";
+      } else changed = false;
+      notice = "发布已提交。读取最新版本后可继续编辑。";
+      journal.mark();
+      try { await journal.flush(); }
+      catch { lastMessage += " 网站已提交，草稿状态未同步。请先核对网站，勿重复发布。"; }
+      // The completed view must show what was actually submitted. The private
+      // queue above retains any other work for the next session.
+      if (single) {
+        state = draft;
+        category = query = "";
+        locationId = publishedId;
+        page = Math.floor(Math.max(0, filtered().indexOf(publishedId)) / 12);
+      }
     } catch (e) {
       errors = e instanceof Error ? e.message : "未能完成提交，请导出交接包后重试。";
     } finally {
@@ -265,8 +362,8 @@ export function mountDesk(root, platform) {
       render();
     }
   }
-  function snapshot() {
-    history.push(cp(state));
+  function snapshot(staged) {
+    history.push({ state: cp(state), staged, entry: staged && cp(drafts[staged]) });
     if (history.length > 40) history.shift();
   }
   function apply(fn, msg = "") {
@@ -524,40 +621,38 @@ export function mountDesk(root, platform) {
     if (cat[i] && eq(record(i), c)) delete state.changes[i];
     else state.changes[i] = cp(c);
   }
-  function persistCase() {
-    const { id: i, c, added, zs, req } = editor;
+  function validateCase() {
+    const { id: i, c, zs } = editor;
     c.b = c.b.trim();
     c.year = c.year.trim();
     if (c.year && !/^[1-9][0-9]{3}$/.test(c.year)) return "项目年份请填四位数字或留空";
     c.p = c.p.trim();
     if (!c.b) return "请填写品牌名";
+    if (state.removed.includes(i)) return "此案例在回收站，请先恢复后再发布。";
     if (state.order.some((j) => j !== i && exists(j) && activeItem(j).b === c.b && activeItem(j).p === c.p))
       return "品牌名与项目名重复，请补充项目名";
     if (c.t === "branding" && !c.c.length) return "请至少选一个作品分类";
     if (c.v.split(BR).filter(Boolean).length > 12 || c.v.split(BR).some((s) => Array.from(s).length > 20))
       return "交付内容最多 12 项，每项不超过 20 字";
-    if ((c.pub || zs.length) && c.photos.length < 2) return "已发布或参与编排的案例至少要有两张图，供封面与 Hero 使用";
+    if (c.photos.length < 2) return "已发布或参与编排的案例至少要有两张图，供封面与 Hero 使用";
     if (c.photos.length >= 2 && (!c.cover || !c.hero)) return "请指定封面和 Hero 的图片";
     if ((c.dyn.cover && !c.cover) || (c.dyn.hero && !c.hero)) return "已勾选动态，请先指定对应图片";
     if (zs.some((k) => !validZone(c, k))) return "所属分类已变化，请先移除不再匹配的展示位置";
+    return "";
+  }
+  function stageCase() {
+    const { id: i, c } = editor;
     const fresh = !state.order.includes(i);
-    snapshot();
-    if (fresh) state.order.unshift(i);
-    for (const [m, v] of Object.entries(added)) if (c.photos.includes(m)) state.uploads[m] = v;
-    for (const k of zones) {
-      if (zs.includes(k) && !group(k).includes(i)) group(k).push(i);
-      if (!zs.includes(k) && group(k).includes(i)) group(k).splice(group(k).indexOf(i), 1);
-    }
-    alignGroups();
-    for (const key of ["shared", "showreel"]) picksFor(i, key, req[key] || []);
-    changeItem(i, c);
+    snapshot(i);
+    place(state, editor);
+    delete drafts[i];
     editor = null;
     modal = null;
     imagePage = 0;
     if (!fresh && backPage === "batch") view = "batch";
     else if (fresh || backPage !== "home") {
       view = "cases";
-      filter = c.pub ? "live" : "draft";
+      filter = "live";
       category = "";
       query = "";
       page = Math.floor(Math.max(0, filtered().indexOf(i)) / 12);
@@ -568,15 +663,22 @@ export function mountDesk(root, platform) {
     }
     locationId = i;
     const count = tasks().filter((x) => x.i === i && x.kind === "motion").length;
-    notice = "本页已保存「" + c.b + "」" + (count ? " · " + count + " 项动效待制作" : "");
-    if (!c.pub) notice += " · 未勾选展示的修改仅留在本页，离开前请导出交接包";
+    notice = "已加入待发布「" + c.b + "」" + (count ? " · " + count + " 项动效待制作" : "") + " · 点发布网站生效";
     save();
     render();
     return "";
   }
 
+  function draftIds() {
+    return [...new Set([...Object.keys(drafts).sort((a,b) => drafts[b].updatedAt.localeCompare(drafts[a].updatedAt)),
+      ...state.order.filter(i => canEdit(i) && !activeItem(i).pub)])];
+  }
   function filtered() {
     const q = query.trim().toLowerCase();
+    if (filter === "draft") return draftIds().filter(i => {
+      const c = drafts[i]?.c || activeItem(i);
+      return (!category || validZone(c, category)) && (!q || [i,c.b,c.p,c.h].join(" ").toLowerCase().includes(q));
+    });
     return state.order.filter((i) => {
       const c = activeItem(i);
       return (
@@ -610,13 +712,14 @@ export function mountDesk(root, platform) {
           "</div></div>";
   }
   function card(i, n, mode) {
-    const c = activeItem(i),
+    const privateCard = mode === "cases" && filter === "draft" && drafts[i];
+    const c = privateCard ? privateCard.c : activeItem(i),
       lib = mode === "cases",
       add = mode === "add",
       trash = lib && filter === "trash",
-      can = canEdit(i),
+      can = !!privateCard || canEdit(i),
       missing = !lib && !add && (filmMissing(i, zone) || (zone === "featured" && areas(i).length === 1));
-    const dragOK = !trash && !add && (!lib || (can && !query.trim()));
+    const dragOK = !privateCard && !trash && !add && (!lib || (can && !query.trim()));
     const msg = lib
       ? [c.p, c.h].filter(Boolean).join(" · ") || i
       : add
@@ -630,8 +733,9 @@ export function mountDesk(root, platform) {
               ? "已选 · 漏镜"
               : "新增 · 待入镜"
           : c.p || i;
-    const pending = roles.filter((r) => pendingRole(i, c, r));
-    const s = roles.filter((r) => desired(i, c, r)).map(lab);
+    const requested = r => privateCard ? motionWanted(c, privateCard.zs, r) : desired(i,c,r);
+    const pending = roles.filter(r => requested(r) && (!delivered(i,r) || anyChanged(c,i,r))).map(lab);
+    const s = roles.filter(requested).map(lab);
     const command = trash ? "restore:" + i : add ? "add:" + i : lib ? (can ? "open:" : "look:") + i : "pick:" + i;
     const imageLabel = trash ? "恢复" : add ? "加入" : lib ? (can ? "编辑" : "查看归档") : "查看编排";
     return (
@@ -655,17 +759,18 @@ export function mountDesk(root, platform) {
         'aria-label="' + imageLabel + " " + esc(title(c)) + '" draggable="false"',
       ) +
       '<div class="meta"><div><span class="title">' +
-      esc(c.b) +
+      esc(c.b || "未命名案例") +
       '</span><div class="cap ' +
       (missing ? "warn" : "") +
       '">' +
-      (can && !add && (!lib || category || filter !== "live" || query) && c.pub ? "总序 " + globalRank(i) + " · " : "") +
+      (!privateCard && can && !add && (!lib || category || filter !== "live" || query) && c.pub ? "总序 " + globalRank(i) + " · " : "") +
       esc(msg) +
       "</div></div>" +
       "</div>" +
       (lib
         ? '<div class="buttons row"><span class="tiny">' +
-          (trash ? "已移除" : statusOf(i)) +
+          (trash ? "已移除" : privateCard ? "草稿 · " + time(privateCard.updatedAt) :
+            statusOf(i) + (drafts[i] ? " · 有草稿" : "")) +
           "</span>" +
           (s.length
             ? '<span class="flag ' +
@@ -677,6 +782,7 @@ export function mountDesk(root, platform) {
             : '<span class="tiny">静态</span>') +
           '</div><div class="card-actions row">' +
           btn(command, trash ? "恢复" : can ? "编辑" : "查看", "line") +
+          (privateCard ? btn("discard:" + i, "删除草稿", "line danger right") : "") +
           (dragOK ? btn("pos:cases:" + i, "移位", "line right", 'aria-label="移动到指定位置"') : "") +
           "</div>"
         : "") +
@@ -689,7 +795,7 @@ export function mountDesk(root, platform) {
     const tabs = [
       ["live", "作品总序", liveOrder().length],
       ["active", "案例库", all.filter(canEdit).length],
-      ["draft", "草稿", all.filter((i) => canEdit(i) && !activeItem(i).pub).length],
+      ["draft", "草稿", draftIds().length],
       ["motion", "动态", all.filter((i) => canEdit(i) && roles.some((r) => desired(i, activeItem(i), r))).length],
       ["archived", "归档", all.filter((i) => cat[i]?.ret).length],
       ["trash", "回收站", state.removed.length],
@@ -842,19 +948,20 @@ export function mountDesk(root, platform) {
   }
   function startEdit(i) {
     const c = record(i);
-    const item = i ? cp(activeItem(i)) : c;
+    const saved = drafts[i];
+    const item = saved ? cp(saved.c) : i ? cp(activeItem(i)) : c;
     backPage = ["home", "sheet", "batch"].includes(view) ? view : "cases";
     const q = i || idgen("C");
     editor = {
       id: q,
       c: item,
-      added: {},
-      zs: i ? areas(i) : [],
-      req: cp(state.picks[q] || {}),
+      added: Object.fromEntries(item.photos.filter(m => metadata[m]).map(m => [m, metadata[m]])),
+      zs: saved ? [...saved.zs] : i ? areas(i) : [],
+      req: cp(saved?.req || state.picks[q] || {}),
       selected: item.cover || item.photos[0] || "",
       pick: "",
       error: "",
-      new: !i,
+      new: !i || !exists(i),
     };
     editor.initial = JSON.stringify([editor.c, editor.zs, editor.req]);
     imagePage = Math.floor(Math.max(0, item.photos.indexOf(item.cover)) / 12);
@@ -935,12 +1042,13 @@ export function mountDesk(root, platform) {
       )
       .join("");
     const controls =
-      btn("cancel", "取消", "flat", off(busy)) + btn("save", busy ? "读取图片中…" : "保存案例", "main", off(busy));
+      btn("cancel", "返回", "flat", off(busy)) + btn("save", busy ? "读取图片中…" : "保存草稿", "", off(busy)) +
+      btn("stage", "加入待发布", "", off(busy)) + btn("publish-case", "保存并发布", "main", off(busy));
     return (
       '<div class="actionbar row between"><div class="row"><h1>' +
       (editor.new ? "新建案例" : "编辑案例") +
       '</h1><span class="mini">' +
-      (editor.new ? "新草稿" : esc(i)) +
+      (editor.new ? "新草稿" : esc(i) + (drafts[i] ? " · 编辑草稿" : "")) +
       '</span></div><div class="row">' +
       controls +
       '</div></div><div class="pad">' +
@@ -962,9 +1070,7 @@ export function mountDesk(root, platform) {
       (c.v ? "open" : "") +
       "><summary>交付内容（可选）</summary><div>" +
       inp("v", "每行一项", "如品牌设计、包装设计", true) +
-      '</div></details><label class="check"><input type="checkbox" data-publish-case' +
-      checked(c.pub) +
-      '>发布时在网站展示此案例</label><span class="mini">不勾选时修改仅留在本页，发布后已上线的案例将下线。</span></section>' +
+      '</div></details><span class="mini">编辑中自动存草稿，不影响线上内容。选「加入待发布」可与排序、精选一起发布。</span></section>' +
       '<section class="mediafields stack"><div class="row between"><h2>封面与 Hero</h2><span class="mini">' + (motionLocked(zs) ? "首页已锁定两项动效" : "可分别勾选，保存后更新清单") + '</span></div>' +
       '<div class="drop" id="cm-drop"><input type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple id="cm-files" class="vis">' +
       btn("upload", "＋ 上传图片", "deep", off(busy)) +
@@ -980,7 +1086,7 @@ export function mountDesk(root, platform) {
       mediaEditor() +
       '<div class="space sep row between">' +
       (editor.new
-        ? '<span class="mini">先保存案例，再确认发布</span>'
+        ? '<span class="mini">发布前请指定封面和 Hero</span>'
         : btn("delete:" + i, "删除案例", "danger", off(busy))) +
       '<div class="row">' +
       controls +
@@ -1210,9 +1316,9 @@ export function mountDesk(root, platform) {
     }
     if (modal.type === "leave" && modal.next === "sheet")
       return (
-        '<div class="pad"><section class="confirm" role="alertdialog" aria-label="保存后查看清单"><h2>先保存这次修改？</h2><div class="mt">保存后，清单会按最新选图和勾选项更新。</div><div class="row mt">' +
+        '<div class="pad"><section class="confirm" role="alertdialog" aria-label="保存后查看清单"><h2>先保存这次修改？</h2><div class="mt">加入待发布后，清单会按最新选图和勾选项更新。</div><div class="row mt">' +
         btn("dismiss", "继续编辑") +
-        btn("savesheet", "保存并查看清单", "main") +
+        btn("savesheet", "加入待发布并查看清单", "main") +
         "</div></section></div>"
       );
     if (modal.type === "remove") {
@@ -1221,10 +1327,7 @@ export function mountDesk(root, platform) {
       msg =
         (where.length ? "将从" + where.map((k) => labels[k]).join("、") + "移除，并生成受影响的更新清单。" : "") +
         "可在回收站恢复。不会删除原图或修改线上内容。";
-    } else if (modal.type === "leave") {
-      h = "放弃未保存的修改？";
-      msg = "留在这里可以继续编辑并保存。";
-      action = "放弃修改";
+
     } else if (modal.type === "photo") {
       h = "移除这张图片？";
       msg = "将同时移除这张图在草稿里的用途，保存前可重新选图。";
@@ -1264,6 +1367,7 @@ export function mountDesk(root, platform) {
   });
   let batchTop = 0;
   function render() {
+    rememberEditor();
     const panel = root.querySelector(".batch-scroll");
     if (panel) batchTop = panel.scrollTop;
     const focused = view === "batch" ? document.activeElement : null;
@@ -1276,7 +1380,7 @@ export function mountDesk(root, platform) {
       btn("cases", "案例管理", "flat", press(view === "cases" || editing)) +
       btn("batch", "批量编排", "flat", press(view === "batch")) +
       btn("home", "首页编排", "flat", press(view === "home")) +
-      '<span class="storage right" data-storage></span>' +
+      '<span class="storage right" data-storage role="status" aria-live="polite"></span>' +
       btn("undo", "撤销", "flat", off(!history.length || editing || modal)) +
       btn("sheet", 'Agent 清单 <span class="count">' + a.length + "</span>", "main", off(busy)) +
       (!editing && !modal && !submitted ? btn("publish", "发布网站", "deep", off(busy || submitting)) : "") +
@@ -1294,7 +1398,7 @@ export function mountDesk(root, platform) {
       editor || modal
         ? ""
         : '<footer class="row between bottom"><span class="mini" role="status">' +
-          esc(notice || "保存案例后，点「发布网站」更新网站和动画清单。") +
+          esc(notice || "草稿仅自己和团队可见。「发布网站」仅提交待发布内容及编排调整。") +
           "</span>" +
           (view === "sheet" ? "" : btn("sheet", "查看差异 →", "line")) +
           "</footer>";
@@ -1307,16 +1411,21 @@ export function mountDesk(root, platform) {
         (submitted ? btn("reload", "读取最新版本", "line") : "") +
         "</div>"
       : "";
-    root.innerHTML = top + info + body + footer;
+    const sync = '<div data-sync class="tip warn" hidden><span></span> ' + btn("retry", "重试保存", "line") +
+      btn("backup", "下载备份", "line") + '</div>';
+    root.innerHTML = top + sync + info + body + footer;
     const scroll = root.querySelector(".batch-scroll");
     if (scroll) {
       scroll.scrollTop = batchTop;
       if (focusCmd) root.querySelector('[data-cmd="' + CSS.escape(focusCmd) + '"]')?.focus({ preventScroll: true });
       else if (focused?.id?.startsWith("batch-")) root.querySelector("#" + CSS.escape(focused.id))?.focus({ preventScroll: true });
     }
+    if (storage.blocked) {
+      for (const el of root.querySelectorAll('button:not([data-cmd=backup]), input, textarea, select')) el.disabled = true;
+    }
     if (submitted) {
       for (const el of root.querySelectorAll(
-        "button:not([data-cmd=reload],[data-cmd=sheet],[data-cmd=pack],[data-cmd=copy])",
+        "button:not([data-cmd=retry],[data-cmd=backup],[data-cmd=reload],[data-cmd=sheet],[data-cmd=pack],[data-cmd=copy])",
       ))
         el.disabled = true;
     }
@@ -1477,7 +1586,7 @@ export function mountDesk(root, platform) {
     render();
   }
   function guard(cmd) {
-    if (unsaved()) {
+    if (editor && drafts[editor.id] && cmd === "sheet") {
       modal = { type: "leave", next: cmd };
       render();
     } else goto(cmd);
@@ -1508,7 +1617,7 @@ export function mountDesk(root, platform) {
       q.setSelectionRange(cursor, cursor);
     } else if (editor && el.dataset.field && el.dataset.field !== "t") {
       editor.c[el.dataset.field] = el.value;
-      storageText();
+      rememberEditor();
     }
   });
   on(root, "change", (e) => {
@@ -1539,8 +1648,7 @@ export function mountDesk(root, platform) {
     }
     if (!editor) return;
     const c = editor.c;
-    if (el.hasAttribute("data-publish-case")) c.pub = el.checked;
-    else if (el.dataset.motion) {
+    if (el.dataset.motion) {
       if (!motionLocked(editor.zs)) c.dyn[el.dataset.motion] = el.checked;
     }
     else if (el.dataset.field === "t") {
@@ -1558,6 +1666,20 @@ export function mountDesk(root, platform) {
     if (!el || el.disabled || busy || blocked || submitting) return;
     const [cmd, v, w] = el.dataset.cmd.split(":");
     if (cmd === "publish") return submit();
+    if (cmd === "retry") return journal.flush().catch(() => {});
+    if (cmd === "backup") {
+      const item = workspace();
+      return download(await pack("未发布资料备份", item.draft, item.files), "CHIM-未发布资料.zip");
+    }
+    if (cmd === "discard" && drafts[v]) {
+      if (window.confirm("删除「" + title(drafts[v].c) + "」的草稿？不会影响已发布案例。")) {
+        delete drafts[v];
+        journal.mark();
+        render();
+        await journal.flush().catch(() => {});
+      }
+      return;
+    }
     if (cmd === "reload") {
       platform.reload();
       return;
@@ -1570,7 +1692,6 @@ export function mountDesk(root, platform) {
     if (cmd === "confirm") {
       const m = modal;
       modal = null;
-      if (m.type === "leave") return goto(m.next);
       if (m.type === "remove") {
         const title = name(m.i);
         return apply(
@@ -1636,7 +1757,9 @@ export function mountDesk(root, platform) {
       return;
     }
     if (cmd === "undo" && history.length) {
-      state = history.pop();
+      const previous = history.pop();
+      state = previous.state;
+      if (previous.entry) drafts[previous.staged] ??= previous.entry;
       batch.reset();
       locationId = "";
       notice = "已撤销上一步";
@@ -1670,9 +1793,17 @@ export function mountDesk(root, platform) {
       return;
     }
     if (cmd === "restore") return apply(() => restore(v), "已恢复案例和原展示位置");
-    if (cmd === "save" || cmd === "savesheet") {
+    if (cmd === "save") return saveDraft();
+    if (["publish-case", "stage", "savesheet"].includes(cmd)) {
       modal = null;
-      const error = persistCase();
+      const error = validateCase();
+      if (!error) {
+        if (!drafts[editor.id] && cmd !== "publish-case") rememberEditor(true);
+        else rememberEditor();
+        if (cmd === "publish-case") return submit(true);
+        stageCase();
+        void journal.flush().catch(() => {});
+      }
       if (!error && cmd === "savesheet") {
         goto("sheet");
         return;
@@ -1851,7 +1982,7 @@ export function mountDesk(root, platform) {
       !el ||
       busy ||
       submitting ||
-      submitted ||
+      submitted || storage.blocked ||
       e.button !== 0 ||
       !e.isPrimary ||
       (e.pointerType === "touch" && !e.target.closest(".grip"))
@@ -1949,7 +2080,11 @@ export function mountDesk(root, platform) {
   if (platform.newCase) startEdit("");
   else if (platform.edit && canEdit(platform.edit)) startEdit(platform.edit);
   else render();
-  const dirty = () => !!(unsaved() || changed || submitting || busy);
+  if (storage.recovered && !storage.blocked && storage.cloud) journal.mark();
+  const dirty = () => !!(journal.status().pending || submitting || busy);
+  on(document, "visibilitychange", () => {
+    if (document.hidden) void journal.flush().catch(() => {});
+  });
   on(window, "beforeunload", (e) => {
     if (dirty()) {
       e.preventDefault();
@@ -1960,6 +2095,7 @@ export function mountDesk(root, platform) {
     dirty,
     submitting: () => submitting,
     dispose() {
+      journal.dispose();
       lifecycle.abort();
       stopDrag();
       for (const url of Object.values(urls)) URL.revokeObjectURL(url);

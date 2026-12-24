@@ -45,7 +45,7 @@ export function GitHubAdmin() {
       window.alert("请等待本次提交完成。");
       return false;
     }
-    return !desk.current?.dirty() || window.confirm("本页有未发布的修改。离开将丢失这些修改，仍要继续吗？");
+    return !desk.current?.dirty() || window.confirm("还有修改未确认保存，离开可能丢失。仍要继续吗？");
   }
 
   async function connect(auth: string, first = false) {
@@ -124,7 +124,7 @@ export function GitHubAdmin() {
                       >
                         创建新 Token
                       </a>
-                      ，仅选择 chim-branding-portfolio。
+                      ，选择 chim-branding-portfolio 和 chim-portfolio-drafts，授予 Contents 读写权限。
                     </>
                   )}
                 </p>

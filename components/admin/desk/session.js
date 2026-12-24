@@ -1,4 +1,5 @@
 import { inOrder, libraryOrder } from "../../../lib/sort-cases";
+import { openStorage } from "./drafts.js";
 import { motionLocked } from "./motion.js";
 import original from "../../../app/(portfolio)/selection.json";
 import screen from "./screenings.json";
@@ -68,6 +69,35 @@ export function validateDesk(d, cat) {
       required(i, info.picks);
       object(info.idx);
       for (const [k, n] of Object.entries(info.idx)) if (!ids.includes(k) || !Number.isSafeInteger(n) || n < 0) fail();
+    }
+  }
+}
+async function fingerprint(content) {
+  const bytes = new TextEncoder().encode(JSON.stringify(content));
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Drafts may be incomplete. They are never passed to the public projection until
+// explicitly staged or published and checked by the normal case validator.
+function validateWorkspace(workspace, cat, digest) {
+  if (!workspace) return;
+  if (workspace.version !== 1 || !Number.isFinite(Date.parse(workspace.savedAt))) fail();
+  object(workspace.drafts);
+  object(workspace.uploads);
+  if (workspace.work && workspace.digest === digest) validateDesk(workspace.work, cat);
+  for (const [i, entry] of Object.entries(workspace.drafts)) {
+    if (!safe(i) || !entry?.c || !Number.isFinite(Date.parse(entry.updatedAt))) fail();
+    const { c, zs, req } = entry;
+    if (!["b", "p", "h", "v", "d", "year", "cover", "hero"].every(k => typeof c[k] === "string") ||
+        !["branding", "photography"].includes(c.t) || !roles.every(k => typeof c.dyn?.[k] === "boolean")) fail();
+    list(c.c, k => ["drinks", "food", "ip", "other"].includes(k));
+    list(c.photos, m => typeof m === "string" && !(m in Object.prototype));
+    list(zs, k => ids.includes(k));
+    object(req);
+    for (const [k, picks] of Object.entries(req)) {
+      if (k !== "shared" && k !== "showreel") fail();
+      list(picks, m => c.photos.includes(m));
     }
   }
 }
@@ -230,12 +260,12 @@ function publication(data, draft, order, cat) {
   const changed = affected.filter(
     (c) => c.published && old.get(c.id)?.published && !same({ ...old.get(c.id), libraryRank: c.libraryRank }, c),
   );
-  if (same(data, next.content)) throw new Error("没有需要发布的变更。新案例需勾选「发布时在网站展示此案例」。");
+  if (same(data, next.content)) throw new Error("没有需要发布的变更。请在草稿中选择「保存并发布」或「加入待发布」。");
   const summary = [
     "确认发布到 GitHub Pages 和阿里云？",
     "会公开发布所选案例的资料和 " + Object.keys(next.paths).length + " 张新增原图。未制作的动效继续留在清单。",
     !same(data.curation, next.content.curation) ? "选片、动效需求和回收站的相关编号将保存到公开网站仓库。" : "",
-    localOnly ? "未勾选展示的案例修改只留在本页，离开前请导出交接包。已上线的案例取消展示后会下线。" : "",
+    localOnly ? "已取消展示的案例将下线。草稿仍保留。" : "",
     online.length ? "上线　" + names(online) : "",
     offline.length ? "下线　" + names(offline) : "",
     changed.length ? "更新　" + names(changed) : "",
@@ -245,7 +275,7 @@ function publication(data, draft, order, cat) {
   return { ...next, localOnly, summary: summary.filter(Boolean).join("\n\n") };
 }
 export async function connectDesk(auth, { asset, media, reload, edit, newCase }) {
-  const { head, content } = await openPortfolio(auth);
+  const { head, content, login } = await openPortfolio(auth);
   const cat = makeCatalog(content, asset, media);
   const order = libraryOrder(content);
   const sel = copy(original),
@@ -279,7 +309,10 @@ export async function connectDesk(auth, { asset, media, reload, edit, newCase })
     const shared = [...new Set(Object.entries(byZone).filter(([k]) => k !== "showreel").flatMap(([, refs]) => refs))];
     return { ...(shared.length ? { shared } : {}), ...(byZone.showreel?.length ? { showreel: byZone.showreel } : {}) };
   }
+  const [storage, digest] = await Promise.all([openStorage(auth, login), fingerprint(content)]);
+  validateWorkspace(storage.draft, cat, digest);
   const platform = {
+    storage, digest,
     cat,
     order,
     sel,
@@ -299,12 +332,11 @@ export async function connectDesk(auth, { asset, media, reload, edit, newCase })
       const uploads = Object.fromEntries(Object.entries(next.paths).map(([id, path]) => [path, files[id]]));
       const revision = await commitPortfolio(auth, head, next.content, uploads);
       return {
-        localOnly: next.localOnly,
+        revision, digest: await fingerprint(next.content),
         message:
           "已提交 " +
           revision.slice(0, 7) +
-          "，正在部署到 GitHub Pages 和阿里云。" +
-          (next.localOnly ? "未展示的修改仅留在本页，离开前请导出交接包。" : ""),
+          "，正在部署到 GitHub Pages 和阿里云。",
       };
     },
   };

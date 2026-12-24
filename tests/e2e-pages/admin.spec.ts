@@ -26,9 +26,14 @@ function repository() {
   };
 }
 
-async function mockGitHub(page: Page) {
-  const site = repository();
-  const state = { site, unauthorized: false, writes: [] as string[] };
+const draftPath = "/repos/SenTomoHiro/chim-portfolio-drafts";
+function fixture() {
+  const drafts = repository();
+  drafts.files.clear();
+  drafts.files.set("desk.json", json({ legacy: true }));
+  return { site: repository(), drafts, private: true, unauthorized: false, writes: [] as string[] };
+}
+async function mockGitHub(page: Page, state = fixture()) {
   // Even malformed requests never leave the machine. All fixtures come from this checkout.
   await page.route(/^https?:\/\//, async route => {
     const request = route.request();
@@ -37,14 +42,16 @@ async function mockGitHub(page: Page) {
     if (hostname !== "api.github.com") return route.abort("blockedbyclient");
     const method = request.method();
     const reply = (value: unknown, status = 200) => route.fulfill({ json: value, status });
-    if (method !== "GET") state.writes.push(method + " " + pathname);
+    const privateRepo = pathname.startsWith(draftPath);
+    if (!privateRepo && method !== "GET") state.writes.push(method + " " + pathname);
     if (state.unauthorized) return reply({}, 401);
     if (method === "GET" && pathname === "/user") return reply({ login: "fixture" });
-    expect(pathname.startsWith(sitePath)).toBe(true);
-    const repo = site;
-    const path = pathname.slice(sitePath.length);
+    const prefix = privateRepo ? draftPath : sitePath;
+    expect(pathname.startsWith(prefix)).toBe(true);
+    const repo = privateRepo ? state.drafts : state.site;
+    const path = pathname.slice(prefix.length);
     if (method === "GET") {
-      if (!path) return reply({ permissions: { push: repo.push } });
+      if (!path) return reply({ private: privateRepo && state.private, permissions: { push: repo.push } });
       if (path === "/git/ref/heads/main") return reply({ object: { sha: repo.head } });
       if (path === "/git/commits/" + repo.head) return reply({ tree: { sha: repo.tree } });
       if (path === "/git/trees/" + repo.tree && searchParams.get("recursive") === "1") {
@@ -111,8 +118,8 @@ async function open(page: Page, path = "") {
 }
 
 async function save(page: Page) {
-  await page.locator(".actionbar").getByRole("button", { name: "保存案例" }).click();
-  await expect(page.locator("footer [role=status]")).toContainText("本页已保存");
+  await page.locator(".actionbar").getByRole("button", { name: "加入待发布" }).click();
+  await expect(page.locator("footer [role=status]")).toContainText("已加入待发布");
 }
 
 async function dragFirstOverSecond(page: Page, mode: "cases" | "media" | "home") {
@@ -242,7 +249,6 @@ test("one token publishes originals and preserves animation requests across logi
   await page.getByLabel("行业").fill("茶饮");
   await page.getByLabel("案例简介").fill("手动上传两张原图并分别指定动效");
   await page.getByLabel("茶饮", { exact: true }).check();
-  await page.getByLabel("发布时在网站展示此案例").check();
   await command(page, "assign:featured").click();
   await command(page, "assign:showreel").click();
   const images = await Promise.all(["#339955", "#585399"].map(async (background, index) => ({
@@ -367,7 +373,7 @@ test("project year is optional and managed directly in a case", async ({ page })
   const year = page.getByLabel("项目年份");
   await expect(year).toHaveValue("2026");
   await year.fill("20");
-  await page.locator(".actionbar").getByRole("button", { name: "保存案例" }).click();
+  await page.locator(".actionbar").getByRole("button", { name: "加入待发布" }).click();
   await expect(page.locator("#chim-desk").getByRole("alert")).toContainText("四位数字");
   await year.fill("2025");
   await save(page);
@@ -393,22 +399,29 @@ test("published removal and restoration preserve the featured position across se
   expect(live().curation).toBeUndefined();
 });
 
-test("unpublished case text and picks stay local even when publishing other changes", async ({ page }) => {
+test("private drafts survive batch publication, reload and a different browser without leaking text", async ({ page, browser }) => {
   const state = await open(page);
   await command(page,"new").click();
-  await page.getByLabel("品牌名").fill("本地未公开案例");
-  await page.getByLabel("茶饮", { exact: true }).check();
-  await save(page);
-  await expect(page.locator("footer")).toContainText("仅留在本页");
+  await expect(page.locator("[data-storage]")).toHaveText("未保存");
+  await page.getByLabel("品牌名").fill("未公开案例");
+  await expect(page.locator("[data-storage]")).toContainText("未保存");
+  await command(page,"save").first().click();
+  await expect(page.locator("[data-storage]")).toContainText("云端已保存");
+  await expect(cases(page).first()).toContainText("未公开案例");
   await button(page,"首页编排").click();
   await command(page,"zone:featured").click();
   await dragFirstOverSecond(page,"home");
   await publish(page);
-  expect(state.site.files.get("data/content.json")!.toString()).not.toContain("本地未公开案例");
-  await expect(page.getByText(/已提交 .*离开前请导出/)).toBeVisible();
-  page.once("dialog", dialog => dialog.dismiss());
+  expect(state.site.files.get("data/content.json")!.toString()).not.toContain("未公开案例");
+  expect(state.drafts.files.get("desk.json")).toEqual(json({ legacy: true }));
   await button(page,"退出").click();
-  await expect(button(page,"退出")).toBeVisible();
+  const other = await browser.newPage();
+  await mockGitHub(other, state);
+  await other.goto(base);
+  await connect(other);
+  await command(other,"filter:draft").click();
+  await expect(cases(other).first()).toContainText("未公开案例");
+  await other.close();
 });
 
 test("first featured case without motion prompts an about film check and follows system appearance", async ({page}) => {
@@ -641,4 +654,128 @@ test("legacy per-film requests merge without turning historical shots into manda
   expect(decode(state.site.files.get("data/content.json")!).curation.picks).toEqual({
     N012:{shared:[one,two,three],showreel:[two]},
   });
+});
+
+test("autosave keeps original images, picks and motion across browsers, then publishes only one case", async ({page, browser}) => {
+  const state = await open(page, "cases/?id=N014");
+  await page.getByLabel("项目名").fill("旧案例私密副本");
+  await command(page,"save").first().click();
+  await expect(page.locator("[data-storage]")).toContainText("云端已保存");
+  await command(page,"batch").click();
+  await command(page,"cell:N013:hero").click();
+  await button(page,"案例管理").click();
+  await command(page,"new").click();
+  const images = await Promise.all(["#223344", "#aa7733"].map(async (background, index) => ({
+    name: index ? "第二张.webp" : "第一张.webp", mimeType: "image/webp",
+    buffer: await sharp({ create: { width: 120, height: 80, channels: 3, background } }).webp().toBuffer(),
+  })));
+  await page.getByLabel("品牌名").fill("自动保存新案例");
+  await page.getByLabel("茶饮", {exact: true}).check();
+  await page.locator("#cm-files").setInputFiles(images);
+  await expect(page.locator('[data-sort="media"]')).toHaveCount(2);
+  await command(page, "use:shared").click();
+  await command(page, "photo:1").click();
+  await command(page, "use:showreel").click();
+  await page.getByLabel("动态 Hero").check();
+  await expect(page.locator("[data-storage]")).toContainText("未保存");
+  await expect(page.locator("[data-storage]")).toContainText("云端已保存", { timeout: 10000 });
+  expect(state.writes).toEqual([]);
+  const other = await browser.newPage();
+  await mockGitHub(other, state);
+  await other.goto(base);
+  await connect(other);
+  await command(other,"filter:draft").click();
+  await cases(other).filter({hasText:"自动保存新案例"}).locator(".media").click();
+  await expect(other.getByLabel("动态 Hero")).toBeChecked();
+  await expect(other.locator("#cm-library")).toContainText("共用图 1 张 · 首屏图 1 张");
+  await expect(other.locator('[data-sort="media"] img').first()).toHaveAttribute("src", /^blob:/);
+  other.once("dialog", d => d.accept());
+  await command(other,"publish-case").first().click();
+  await expect(other.locator("[data-storage]")).toContainText("已发布");
+  await expect(cases(other).first()).toContainText("自动保存新案例");
+  await expect(cases(other).first()).toContainText("已发布");
+  const site = decode(state.site.files.get("data/content.json")!);
+  const item = site.cases.find((c: {brandName:string}) => c.brandName === "自动保存新案例");
+  expect(item.published).toBe(true);
+  expect(JSON.stringify(site)).not.toContain("旧案例私密副本");
+  expect(site.curation.motion.N013?.hero).toBeUndefined();
+  expect(site.curation.picks[item.id]).toEqual({shared:[item.media[0].id], showreel:[item.media[1].id]});
+  for (const [j, f] of images.entries()) expect(state.site.files.get("public" + item.media[j].src)).toEqual(f.buffer);
+  await command(other, "reload").click();
+  await command(other, "filter:draft").click();
+  await expect(cases(other).filter({hasText:"自动保存新案例"})).toHaveCount(0);
+  await expect(cases(other).first()).toContainText("旧案例私密副本");
+  await command(other, "batch").click();
+  await expect(command(other,"cell:N013:hero")).toHaveAttribute("aria-pressed","true");
+  await other.close();
+});
+
+test("refuses a non-private draft repository and recovers local changes after reload", async ({page}) => {
+  const {state} = await mockGitHub(page);
+  state.private = false;
+  await page.goto(base);
+  await connect(page);
+  await expect(page.locator("[data-sync]")).toContainText("必须为私有");
+  await command(page, "new").click();
+  await page.getByLabel("项目名").fill("仅在此设备");
+  await command(page,"save").first().click();
+  await expect(page.locator("[data-storage]")).toContainText("仅本机已保存");
+  await page.reload();
+  await connect(page);
+  await command(page,"filter:draft").click();
+  await expect(cases(page).first()).toContainText("仅在此设备");
+  expect(state.writes).toEqual([]);
+  expect(state.drafts.updates).toBe(0);
+});
+
+test("a concurrent private edit blocks stale saves and publication without claiming success", async ({page}) => {
+  const state = await open(page, "cases/?id=N014");
+  state.drafts.head = id();
+  await page.getByLabel("项目名").fill("暂存争议版本");
+  await command(page, "save").first().click();
+  await expect(page.locator("[data-sync]")).toContainText("未覆盖");
+  await expect(page.locator("[data-storage]")).toContainText("未保存");
+  expect(state.drafts.updates).toBe(0);
+  expect(state.writes).toEqual([]);
+});
+
+test("a late save cannot mark newer edits saved and a failed write can retry", async ({ page }) => {
+  const state = await open(page);
+  const status = page.locator("[data-storage]");
+  let release!: () => void;
+  const paused = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/chim-portfolio-drafts/git/refs/heads/main", async route => {
+    await paused;
+    await route.fallback();
+  }, {times:1});
+  await command(page, "new").click();
+  const field = page.getByLabel("品牌名");
+  await field.fill("第一版");
+  await expect(status).toContainText("保存中");
+  await field.fill("第二版");
+  await expect(status).toContainText("未保存");
+  release();
+  await expect.poll(() => state.drafts.updates).toBe(1);
+  await expect(status).toContainText("未保存");
+  await page.route("**/chim-portfolio-drafts/git/blobs", route => route.fulfill({status:503, json:{}}), {times:1});
+  await command(page,"save").first().click();
+  await expect(page.locator("[data-sync]")).toContainText("尚未同步");
+  await expect(status).toContainText("未保存");
+  await command(page,"retry").click();
+  await expect(status).toContainText("云端已保存");
+  expect(state.drafts.files.get("workspace.json")!.toString()).toContain("第二版");
+  expect(state.writes).toEqual([]);
+});
+
+test("a refresh before the cloud timer fires restores the browser journal", async ({page}) => {
+  const state = await open(page);
+  await command(page,"new").click();
+  await page.getByLabel("品牌名").fill("提前刷新");
+  await expect(page.locator("[data-storage]")).toContainText("未保存");
+  await page.reload();
+  await connect(page);
+  await command(page,"filter:draft").click();
+  await expect(cases(page).first()).toContainText("提前刷新");
+  await expect(page.locator("[data-storage]")).toContainText("云端已保存", {timeout:9000});
+  expect(state.writes).toEqual([]);
 });

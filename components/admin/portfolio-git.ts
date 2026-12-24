@@ -1,6 +1,7 @@
 import type { ContentData } from "../../lib/types";
 import { adminBranch, base64, repositoryApi } from "./repository-file";
 
+const privateApi = "https://api.github.com/repos/SenTomoHiro/chim-portfolio-drafts";
 const contentPath = "data/content.json";
 const branch = adminBranch.split("/").map(encodeURIComponent).join("/");
 export const stale = "仓库已有更新，未覆盖。请先导出交接包，再重新连接并核对差异。";
@@ -22,14 +23,15 @@ function checkContent(data: ContentData) {
 }
 
 export function github(token: string, repoApi = repositoryApi) {
-  if (repoApi !== repositoryApi) throw new Error("未授权的仓库地址。");
+  if (repoApi !== repositoryApi && repoApi !== privateApi) throw new Error("未授权的仓库地址。");
+  const uncertain = repoApi === privateApi ? "草稿同步结果尚未确认，请重新登录核对。" : unknownResult;
   const value = token.trim();
   if (!value || /[^\x21-\x7e]/.test(value)) throw new Error("请输入完整的 GitHub Token，去掉中间的空格或换行。");
   if (typeof window !== "undefined" && !window.isSecureContext) {
     throw new Error("请从 HTTPS 管理页登录，避免在不安全的页面输入凭据。");
   }
 
-  return async function request<T>(path: string, method: "GET" | "POST" | "PATCH" = "GET", data?: unknown): Promise<T> {
+  return async function request<T>(path: string, method: "GET" | "POST" | "PATCH" = "GET", data?: unknown, binary = false): Promise<T> {
     if (path && (!path.startsWith("/") || path.includes("..") || path.includes("\\"))) throw new Error("未授权的仓库路径。");
     const url = path === "/user" ? "https://api.github.com/user" : repoApi + path;
     const raw = path.startsWith("/contents/");
@@ -38,7 +40,7 @@ export function github(token: string, repoApi = repositoryApi) {
     try {
       const accept = raw ? "application/vnd.github.raw+json" : "application/vnd.github+json";
       const body = data ? JSON.stringify(data) : undefined;
-      const signal = AbortSignal.timeout(method === "POST" ? 120_000 : 35_000);
+      const signal = AbortSignal.timeout(method === "POST" || binary ? 120_000 : 35_000);
       response = await fetch(url, {
         method, cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
         headers: {
@@ -50,7 +52,7 @@ export function github(token: string, repoApi = repositoryApi) {
         body, signal,
       });
     } catch {
-      throw new Error(updating ? unknownResult : "GitHub 连接失败或超时。请检查网络后重试。");
+      throw new Error(updating ? uncertain : "GitHub 连接失败或超时。请检查网络后重试。");
     }
     const { status, headers } = response;
     if (status === 401) throw new Error("GitHub Token 无效、已过期或已撤销，请更新后重新连接。");
@@ -62,12 +64,12 @@ export function github(token: string, repoApi = repositoryApi) {
     if (status === 409 || updating && status === 422) throw new Error(stale);
     if (status === 413) throw new Error("提交的文件过大，请压缩图片后再试。");
     if (!response.ok) {
-      throw new Error(updating && status >= 500 ? unknownResult : "GitHub 请求失败（HTTP " + status + "）。");
+      throw new Error(updating && status >= 500 ? uncertain : "GitHub 请求失败（HTTP " + status + "）。");
     }
     try {
-      return (await response.json()) as T;
+      return (binary ? await response.blob() : await response.json()) as T;
     } catch {
-      throw new Error(updating ? unknownResult : "GitHub 返回了无法读取的数据，请检查网络与案例文件。");
+      throw new Error(updating ? uncertain : "GitHub 返回了无法读取的数据，请检查网络与案例文件。");
     }
   };
 }
@@ -80,8 +82,16 @@ export async function currentHead(request: RequestGit, target = branch) {
   return sha(ref?.object?.sha);
 }
 
+export async function privateGit(token: string) {
+  const request = github(token, privateApi);
+  const repo = await request<{ private?: boolean; permissions?: { push?: boolean } }>("");
+  if (repo?.private !== true) throw new Error("草稿仓库必须为私有，已停止同步。");
+  if (repo.permissions?.push !== true) throw new Error("缺少私有草稿库的写入权限。");
+  return request;
+}
+
 export async function openPortfolio(token: string): Promise<{
-  head: string; content: ContentData;
+  head: string; content: ContentData; login: string;
 }> {
   const request = github(token);
   // A public repo is readable without a valid identity. Verify the account separately.
@@ -93,7 +103,7 @@ export async function openPortfolio(token: string): Promise<{
   // Request raw JSON at an immutable revision. The default Contents envelope omits large files.
   const content = await request<ContentData>("/contents/" + contentPath + "?ref=" + head);
   checkContent(content);
-  return { head, content };
+  return { head, content, login: user.login };
 }
 
 function validateUploads(content: ContentData, files: Record<string, Blob>) {
@@ -123,6 +133,12 @@ export async function commitPortfolio(
   if (await currentHead(request) !== head) throw new Error(stale);
   const parent = await request<{ tree: GitObject }>("/git/commits/" + head);
   const baseTree = sha(parent?.tree?.sha);
+  return writeSnapshot(request, head, baseTree, uploads, json, false);
+}
+
+export async function writeSnapshot(
+  request: RequestGit, head: string, baseTree: string, uploads: [string, Blob][], json: string, draft: boolean,
+): Promise<string> {
   const tree: { path: string; mode: "100644"; type: "blob"; sha: string }[] = [];
   async function add(path: string, bytes: Uint8Array) {
     const blob = await request<GitObject>("/git/blobs", "POST", { encoding: "base64", content: base64(bytes) });
@@ -131,17 +147,18 @@ export async function commitPortfolio(
 
   // Do not expose a partial upload to either deployment. Only the final ref update publishes.
   for (const [path, file] of uploads) await add(path, new Uint8Array(await file.arrayBuffer()));
-  await add(contentPath, new TextEncoder().encode(json));
+  await add(draft ? "workspace.json" : contentPath, new TextEncoder().encode(json));
   const next = await request<GitObject>("/git/trees", "POST", { base_tree: baseTree, tree });
   const nextTree = sha(next?.sha);
   if (nextTree === baseTree) {
+    if (draft && await currentHead(request, "main") === head) return head;
     throw new Error("案例与仓库内容一致，无需重复发布。");
   }
   const commit = await request<GitObject>("/git/commits", "POST", {
-    message: "更新作品网站案例和首页编排", tree: nextTree, parents: [head],
+    message: draft ? "保存案例草稿" : "更新作品网站案例和首页编排", tree: nextTree, parents: [head],
   });
   const revision = sha(commit?.sha);
-  const result = await request<GitRef>("/git/refs/heads/" + branch, "PATCH", { sha: revision, force: false });
-  if (result?.object?.sha !== revision) throw new Error(unknownResult);
+  const result = await request<GitRef>("/git/refs/heads/" + (draft ? "main" : branch), "PATCH", { sha: revision, force: false });
+  if (result?.object?.sha !== revision) throw new Error(draft ? "未确认草稿同步结果，请重新登录核对。" : unknownResult);
   return revision;
 }
