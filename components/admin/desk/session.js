@@ -31,7 +31,7 @@ export function validateDesk(d, cat) {
     if (
       !active(i) ||
       !c ||
-      !["b", "p", "h", "v", "d"].every((k) => typeof c[k] === "string") ||
+      !["b", "p", "h", "v", "d", "year"].every((k) => typeof c[k] === "string") ||
       typeof c.pub !== "boolean"
     )
       fail();
@@ -97,6 +97,7 @@ function makeCatalog(content, asset, media) {
     const stars = (screen.stars[i] || []).map((m) => mid.indexOf(m) + 1).filter(Boolean);
     cat[i] = {
       b: item.brandName,
+      year: String(item.year ?? ""),
       p: item.projectName,
       d: item.intro,
       v: item.deliverables || [],
@@ -195,7 +196,7 @@ function publication(data, draft, order, cat) {
     offline.length ? "下线　" + names(offline) : "",
     changed.length ? "更新　" + names(changed) : "",
     draft.orderEdited ? "作品列表顺序将更新。" : "",
-    !same(data.featuredIds, next.content.featuredIds) ? "首页精选顺序或名单将更新。" : "",
+    !same(data.featuredIds, next.content.featuredIds) ? "首页精选和关于页项目将同步更新。" : "",
   ];
   return { ...next, localOnly, summary: summary.filter(Boolean).join("\n\n") };
 }

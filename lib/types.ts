@@ -67,6 +67,7 @@ export type PortfolioCase = {
   heroAnimated?: boolean;
   keepCurrentCoverPoster?: boolean;
   keepCurrentHeroPoster?: boolean;
+  year?: number;
   libraryRank?: number;
   published: boolean;
   includeInPortfolioPdf: boolean;

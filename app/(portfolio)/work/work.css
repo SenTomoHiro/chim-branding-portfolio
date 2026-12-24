@@ -23,7 +23,7 @@
 .ed-related h3 { font-size: 20px; margin-top: 12px; }
 .ed-related p { color: var(--ed-muted); font-size: 14px; margin-top: 5px; }
 .ed-zoom { border: 0; padding: 0; background: #111; color: #fff; max-width: 96vw; max-height: 94dvh; overflow: auto; }
-.ed-zoom button { display: block; color: #111; position: sticky; top: 0; z-index: 1; margin-left: auto; }
+.ed-zoom button { display: block; color: var(--bl-ink); position: sticky; top: 0; z-index: 1; margin-left: auto; }
 .ed-zoom img { width: auto; max-width: 96vw; max-height: calc(94dvh - 44px); object-fit: contain; margin-inline: auto; }
 
 @media (max-width: 767px) {

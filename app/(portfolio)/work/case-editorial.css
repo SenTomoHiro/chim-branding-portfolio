@@ -36,7 +36,7 @@
   position: relative;
   z-index: 1;
   padding-top: clamp(48px, 6vw, 86px);
-  background: #fff;
+  background: var(--bl-paper);
 }
 .ed-work-hero + .ed-case-paper {
   margin-top: calc(-1 * var(--ed-case-overlap));
@@ -195,7 +195,7 @@
 .ed-work-hero:has(video[data-motion]) img { animation: none; object-fit: contain; }
 .ed-work .ed-work-hero:has(video[data-motion]) .ed-enlarge {
   height: calc(100% - var(--ed-case-overlap));
-  background: #f5f3f0;
+  background: var(--bl-warm);
 }
 .ed-work .ed-work-hero:has(video[data-motion]) {
   height: calc(var(--ed-case-hero-height) + var(--ed-case-overlap));

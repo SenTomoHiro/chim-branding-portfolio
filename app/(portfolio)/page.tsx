@@ -60,7 +60,7 @@ export default function HomePage() {
         <p>从一张菜单，<br />到一家店。</p>
       </header>
       {featuredProjects.map(project => <ProjectRow key={project.id} project={project} />)}
-      <ProjectArchive view="home" />
+      <ProjectArchive />
       <a className="bl-home-more ed-link" href={assetPath("/works/")}>全部作品 <span aria-hidden="true">↗</span></a>
     </section>
     <ContactPrompt />

@@ -55,7 +55,7 @@ describe("portfolio GitHub login", () => {
     expect(calls[3].accept).toBe("application/vnd.github.raw+json");
   });
 
-  it("limits requests to the two configured repositories", () => {
+  it("limits requests to the website repository", () => {
     const calls = responses();
     expect(() => github(randomUUID(), "https://example.invalid")).toThrow(/未授权/);
     expect(calls).toHaveLength(0);

@@ -2,12 +2,10 @@ import { randomUUID, createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import type { Timeline } from "../../lib/timeline";
 import type { ContentData } from "../../lib/types";
 
 const base = "/chim-branding-portfolio/admin/";
 const content: ContentData = JSON.parse(readFileSync(new URL("../../data/content.json", import.meta.url), "utf8"));
-const timeline: Timeline = JSON.parse(readFileSync(new URL("../../data/corridor.json", import.meta.url), "utf8"));
 const id = () => randomUUID().replaceAll("-", "") + "00000000";
 const sitePath = "/repos/SenTomoHiro/chim-branding-portfolio";
 const json = (value: unknown) => Buffer.from(JSON.stringify(value));
@@ -31,10 +29,6 @@ function repository() {
 async function mockGitHub(page: Page) {
   const site = repository();
   const state = { site, unauthorized: false, writes: [] as string[] };
-  const legacy = structuredClone(timeline);
-  delete legacy.aboutStartYear;
-  let corridor = { content: json(legacy).toString("base64"), sha: id() };
-  const timelineWrites: Timeline[] = [];
   // Even malformed requests never leave the machine. All fixtures come from this checkout.
   await page.route(/^https?:\/\//, async route => {
     const request = route.request();
@@ -57,7 +51,6 @@ async function mockGitHub(page: Page) {
         const tree = Array.from(repo.files, ([path, data]) => ({ path, mode: "100644", type: "blob", sha: id(), size: data.length }));
         return reply({ tree, truncated: false });
       }
-      if (path === "/contents/data/corridor.json" && searchParams.get("ref") === "main") return reply(corridor);
       if (path.startsWith("/contents/") && searchParams.get("ref") === repo.head) {
         const file = repo.files.get(path.slice("/contents/".length));
         expect(request.headers().accept).toBe("application/vnd.github.raw+json");
@@ -67,14 +60,6 @@ async function mockGitHub(page: Page) {
     }
     if (!repo.push) return reply({}, 403);
     const body = request.postDataJSON();
-    if (method === "PUT" && path === "/contents/data/corridor.json") {
-      expect(body.branch).toBe("main");
-      expect(body.sha).toBe(corridor.sha);
-      timelineWrites.push(decode(Buffer.from(body.content, "base64")));
-      if (timelineWrites.length > 1) return reply({}, 409);
-      corridor = { content: body.content, sha: id() };
-      return reply({ content: { sha: corridor.sha } });
-    }
     const sha = id();
     if (method === "POST" && path === "/git/blobs") {
       expect(body.encoding).toBe("base64");
@@ -109,7 +94,7 @@ async function mockGitHub(page: Page) {
     }
     return reply({}, 405);
   });
-  return { state, timelineWrites };
+  return { state };
 }
 
 async function connect(page: Page) {
@@ -180,7 +165,7 @@ test("a single masked token grants full management, invalid grants can retry wit
   await field.fill(randomUUID());
   await field.press("Enter");
   await expect(button(page, "发布网站")).toBeVisible();
-  await expect(button(page, "时间轴")).toBeVisible();
+  await expect(button(page, "时间轴")).toHaveCount(0);
   await expect(page.getByText(/团队草稿|启动器|仅编辑|可发布/)).toHaveCount(0);
   await button(page, "发布网站").click();
   await expect(page.getByText(/没有需要发布的变更/)).toBeVisible();
@@ -364,47 +349,18 @@ test("a new website revision stops publication before a single upload", async ({
   expect(state.writes).toEqual([]);
 });
 
-test("timeline filters, legacy defaults, view switching, optimistic saves and conflict handling", async ({ page }) => {
-  const { timelineWrites } = await mockGitHub(page);
-  await page.goto(base);
-  await connect(page);
-  await button(page, "时间轴").click();
-  const search = page.getByPlaceholder("搜索品牌名、项目名或案例编号");
-  const preview = page.locator(".timelinePreview[data-view]");
-  const row = page.locator('.timelineRow[data-case="L016"]');
-  await expect(page.getByLabel("关于页起始年份")).toHaveValue("2018");
-  await expect(page.locator('.timelineRow[data-case="SL005"]')).toHaveCount(0);
-  await search.fill("n003");
-  await expect(page.locator('.timelineRow[data-case="N003"]').getByLabel("首页显示")).toBeDisabled();
-  await search.fill("l016");
-  await page.getByLabel("时间轴状态").selectOption("out");
-  await expect(row).toHaveCount(0);
-  await page.getByLabel("时间轴状态").selectOption("in");
-  const home = row.getByLabel("首页显示");
-  await expect(home).toBeChecked();
-  await home.uncheck();
-  await expect(preview.locator('[data-year="2020"]')).toHaveCount(0);
-  await expect(preview.locator('[data-year="2021"]')).toBeVisible();
-  await button(page, "关于页视图").click();
-  await expect(preview.locator('[data-year="2020"] [data-member="L016"]')).toBeVisible();
-  await expect(preview.locator('[data-year="2018"]')).toBeVisible();
-  await page.getByLabel("关于页起始年份").fill("2019");
-  await expect(preview.locator('[data-year="2018"]')).toHaveCount(0);
-  await button(page, "保存时间轴").click();
-  await expect(page.getByText("保存成功", { exact: true })).toBeVisible();
-  expect(timelineWrites[0].aboutStartYear).toBe(2019);
-  expect(timelineWrites[0].years.find(y => y.year === 2020)?.groups[0].cases[0].home).toBe(false);
-
-  await page.goto(base + "timeline/");
-  await connect(page);
-  await search.fill("l016");
-  await expect(home).not.toBeChecked();
-  await expect(page.getByLabel("关于页起始年份")).toHaveValue("2019");
-  await expect(preview.locator('[data-year="2020"]')).toHaveCount(0);
-  await home.check();
-  await button(page, "保存时间轴").click();
-  await expect(page.getByText(/内容已发生变化，未覆盖/)).toBeVisible();
-  expect(timelineWrites).toHaveLength(2);
+test("project year is optional and managed directly in a case", async ({ page }) => {
+  const state = await open(page, "cases/?id=N012");
+  const year = page.getByLabel("项目年份");
+  await expect(year).toHaveValue("2026");
+  await year.fill("20");
+  await page.locator(".actionbar").getByRole("button", { name: "保存案例" }).click();
+  await expect(page.locator("#chim-desk").getByRole("alert")).toContainText("四位数字");
+  await year.fill("2025");
+  await save(page);
+  await publish(page);
+  const saved: ContentData = decode(state.site.files.get("data/content.json")!);
+  expect(saved.cases.find(c => c.id === "N012")?.year).toBe(2025);
 });
 
 test("published removal and restoration preserve the featured position across sessions", async ({ page }) => {
@@ -440,4 +396,26 @@ test("unpublished case text and picks stay local even when publishing other chan
   page.once("dialog", dialog => dialog.dismiss());
   await button(page,"退出").click();
   await expect(button(page,"退出")).toBeVisible();
+});
+
+test("first featured case without motion prompts an about film check and follows system appearance", async ({page}) => {
+  const { state } = await mockGitHub(page);
+  const live = structuredClone(content);
+  live.featuredIds = ["N013", "N012"];
+  state.site.files.set("data/content.json", json(live));
+  await page.emulateMedia({colorScheme:"dark"});
+  await page.goto(base);
+  await expect(page.locator(".chim-login")).toHaveCSS("background-color","rgb(30, 32, 31)");
+  await connect(page);
+  await expect(page.locator("#chim-desk")).toHaveCSS("background-color","rgb(30, 32, 31)");
+  await command(page, "sheet").first().click();
+  await expect(page.locator(".task").filter({hasText:"关于页首屏"})).toContainText("N013");
+  await page.emulateMedia({colorScheme:"light"});
+  await expect(page.locator("#chim-desk")).toHaveCSS("background-color","rgb(255, 255, 255)");
+  await command(page, "home").click();
+  await command(page, "zone:featured").click();
+  await dragFirstOverSecond(page, "home");
+  await command(page, "sheet").first().click();
+  await expect(page.locator(".task").filter({hasText:"关于页首屏"})).toHaveCount(0);
+  expect(state.writes).toEqual([]);
 });

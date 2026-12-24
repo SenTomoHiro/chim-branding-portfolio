@@ -1,3 +1,4 @@
+import { ChimWordmark } from "@/components/chim-wordmark";
 import { assetPath } from "@/lib/site-path";
 import { email, questions, wechat } from "./closing/copy";
 import { CopyButton } from "./copy-button";
@@ -46,7 +47,7 @@ export function SiteFooter() {
   return <footer className="bl-footer" id="colophon">
     <div className="ed-wrap">
       <div className="bl-footer-main">
-        <a className="bl-footer-logo" href={assetPath("/")} aria-label="CHIM 晴和首页">CHIM <span>晴和</span></a>
+        <a className="bl-footer-logo" href={assetPath("/")} aria-label="CHIM 晴和首页"><ChimWordmark /></a>
         <address>
           <a href={`mailto:${email}`}>{email}</a>
           <a href={assetPath("/contact/#wechat")}>微信 {wechat}</a>

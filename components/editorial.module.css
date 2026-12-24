@@ -10,9 +10,9 @@
 .feed,
 .masthead,
 .detailRoot {
-  --ed-rule: rgba(11, 11, 11, 0.1);
-  --ed-rule-strong: rgba(11, 11, 11, 0.16);
-  --ed-secondary: rgba(11, 11, 11, 0.62);
+  --ed-rule: var(--line-light);
+  --ed-rule-strong: var(--line);
+  --ed-secondary: var(--ink-secondary);
   --ed-index-size: 11px;
   --ed-meta-size: 12px;
   --ed-tracking-wide: 0.14em;
@@ -81,9 +81,9 @@
    局部变量必须在这个根上重复声明，否则克隆上会退回到未定义值。 */
 .feed .info,
 .info.info {
-  --ed-rule: rgba(11, 11, 11, 0.1);
-  --ed-rule-strong: rgba(11, 11, 11, 0.16);
-  --ed-secondary: rgba(11, 11, 11, 0.62);
+  --ed-rule: var(--line-light);
+  --ed-rule-strong: var(--line);
+  --ed-secondary: var(--ink-secondary);
   --ed-index-size: 11px;
   --ed-meta-size: 12px;
   --ed-tracking-wide: 0.14em;

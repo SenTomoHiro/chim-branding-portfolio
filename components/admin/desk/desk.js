@@ -58,6 +58,7 @@ export function mountDesk(root, platform) {
     return x
       ? {
           b: x.b,
+          year: x.year,
           p: x.p,
           d: x.d,
           v: x.v.join(BR),
@@ -73,6 +74,7 @@ export function mountDesk(root, platform) {
       : {
           pub: false,
           b: "",
+          year: "",
           p: "",
           d: "",
           v: "",
@@ -280,6 +282,7 @@ export function mountDesk(root, platform) {
     const a = [];
     const add = (kind, i, text, detail, key, media = [], type = "") =>
       a.push({ kind, i, text, detail, key, media, type });
+    const lead = group("featured").find((i) => canEdit(i) && activeItem(i).pub);
     for (const i of state.order) {
       if (!canEdit(i)) continue;
       const c = activeItem(i);
@@ -325,6 +328,11 @@ export function mountDesk(root, platform) {
             "still",
           );
         }
+      }
+      if (i === lead && !roles.some((r) => c.dyn[r] && delivered(i, r) && !anyChanged(c, i, r))) {
+        add("check", i, "关于页首屏 · 缺少视频",
+          c.dyn.hero || c.dyn.cover ? "动效交付前显示本案静帧，交付后优先使用 Hero。" :
+            "当前使用本案静帧。需要视频时，请先勾选动态 Hero 或动态封面。", "featured");
       }
       if (areas(i).length === 1 && areas(i)[0] === "featured")
         add("check", i, "待指定影片", "此案例只进了首页精选，请指定至少一条影片。", "featured");
@@ -412,6 +420,7 @@ export function mountDesk(root, platform) {
       return {
         id: i,
         brandName: c.b,
+        year: c.year ? Number(c.year) : undefined,
         projectName: c.p,
         intro: c.d,
         primaryIndustry: c.h,
@@ -495,6 +504,8 @@ export function mountDesk(root, platform) {
   function persistCase() {
     const { id: i, c, added, zs, req } = editor;
     c.b = c.b.trim();
+    c.year = c.year.trim();
+    if (c.year && !/^[1-9][0-9]{3}$/.test(c.year)) return "项目年份请填四位数字或留空";
     c.p = c.p.trim();
     if (!c.b) return "请填写品牌名";
     if (state.order.some((j) => j !== i && exists(j) && activeItem(j).b === c.b && activeItem(j).p === c.p))
@@ -907,6 +918,7 @@ export function mountDesk(root, platform) {
       inp("h", "行业", "例如咖啡") +
       "</div>" +
       (c.t === "branding" ? '<div class="row"><span class="mini">作品分类</span>' + choices + "</div>" : "") +
+      inp("year", "项目年份", "选填，留空则不显示") +
       inp("d", "案例简介", "填写案例介绍", true) +
       "<details " +
       (c.v ? "open" : "") +
@@ -1079,7 +1091,7 @@ export function mountDesk(root, platform) {
       '</h1><div class="mini mt">' +
       list.length +
       " 案入选" +
-      (zone === "featured" ? "" : " · " + list.filter((i) => !filmMissing(i, zone)).length + " 案有分镜") +
+      (zone === "featured" ? " · 同步关于页，首位展示视频" : " · " + list.filter((i) => !filmMissing(i, zone)).length + " 案有分镜") +
       (delta.length ? ' · <span class="warning">' + delta.length + " 项差异</span>" : "") +
       "</div></div>" +
       btn("gallery", "＋ 添加案例") +

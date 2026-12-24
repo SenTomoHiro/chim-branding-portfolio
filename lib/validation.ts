@@ -83,6 +83,11 @@ function parseDisplaySettings(input: Record<string, unknown>, item: PortfolioCas
   if (input.bodyExcludedMediaIds !== undefined) {
     item.bodyExcludedMediaIds = checkedIds(input.bodyExcludedMediaIds, images, "正文排除图片");
   }
+  if (input.year !== undefined) {
+    if (typeof input.year !== "number" || !Number.isInteger(input.year) || input.year < 1000 || input.year > 9999)
+      throw new Error("项目年份需为四位数字");
+    item.year = input.year;
+  }
   const rank = input.libraryRank;
   if (rank !== undefined) {
     if (typeof rank !== "number" || !Number.isSafeInteger(rank) || rank < 1) throw new Error("案例顺序必须是正整数");

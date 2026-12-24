@@ -1,11 +1,10 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
+import { ChimWordmark } from "@/components/chim-wordmark";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { assetPath } from "@/lib/site-path";
 import { contentMediaUrl } from "@/lib/runtime-content";
-import { TimelineAdmin } from "./timeline-admin";
-import { TimelineRepository } from "./timeline-repository";
 import { connectDesk, type Connected } from "./desk/session.js";
 import { mountDesk, type DeskHandle } from "./desk/desk.js";
 import "./desk/desk.css";
@@ -20,28 +19,26 @@ function previewMedia(src: string) {
 }
 
 export function GitHubAdmin() {
-  const path = usePathname();
   const search = useSearchParams();
   const desk = useRef<DeskHandle | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const credential = useRef("");
   const [secure, setSecure] = useState<boolean>();
   const [session, setSession] = useState<Connected>();
-  const [timeline, setTimeline] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     setSecure(window.isSecureContext);
   }, []);
   useEffect(() => {
-    if (!session || !root.current || timeline) return;
+    if (!session || !root.current) return;
     const handle = mountDesk(root.current, session.platform);
     desk.current = handle;
     return () => {
       handle.dispose();
       desk.current = null;
     };
-  }, [session, timeline]);
+  }, [session]);
 
   function leave() {
     if (desk.current?.submitting()) {
@@ -65,7 +62,6 @@ export function GitHubAdmin() {
       });
       credential.current = auth;
       setSession(data);
-      setTimeline(first && /\/timeline\/?$/.test(path));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "读取失败，请检查网络和仓库权限。");
     } finally {
@@ -85,7 +81,6 @@ export function GitHubAdmin() {
     if (!leave()) return;
     credential.current = "";
     setError("");
-    setTimeline(false);
     setSession(undefined);
   }
 
@@ -93,7 +88,7 @@ export function GitHubAdmin() {
     return (
       <main className="chim-gateway">
         <section className="chim-login">
-          <div className="chim-brand">CHIM 晴和</div>
+          <div className="chim-brand"><ChimWordmark /></div>
           <h1>案例管理后台</h1>
           {secure === false ? (
             <a className="chim-action" href={pages}>
@@ -101,10 +96,11 @@ export function GitHubAdmin() {
             </a>
           ) : (
             <form className="chim-input" onSubmit={login} autoComplete="off">
+              <label htmlFor="chim-access">GitHub Token</label>
               <input
                 id="chim-access"
                 aria-label="GitHub Token"
-                placeholder="输入 GitHub Token"
+                placeholder="输入访问令牌"
                 type="password"
                 disabled={!secure || pending}
                 autoComplete="off"
@@ -142,16 +138,7 @@ export function GitHubAdmin() {
   return (
     <main className="chim-portal">
       <nav aria-label="后台导航">
-        <strong>CHIM 晴和</strong>
-        <button
-          disabled={pending}
-          onClick={() => {
-            if (timeline) void connect(credential.current);
-            else if (leave()) setTimeline(true);
-          }}
-        >
-          {timeline ? "返回案例库" : "时间轴"}
-        </button>
+        <strong><ChimWordmark /></strong>
         <button disabled={pending} onClick={() => void connect(credential.current)}>
           {pending ? "读取中…" : "读取最新版本"}
         </button>
@@ -164,13 +151,7 @@ export function GitHubAdmin() {
           {error}
         </p>
       )}
-      {timeline ? (
-        <TimelineRepository token={credential.current} cases={session.content.cases}>
-          {(initial, save) => <TimelineAdmin initial={initial} cases={session.content.cases} save={save} />}
-        </TimelineRepository>
-      ) : (
-        <div id="chim-desk" ref={root} inert={pending} />
-      )}
+      <div id="chim-desk" ref={root} inert={pending} />
     </main>
   );
 }

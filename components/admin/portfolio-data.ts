@@ -8,7 +8,7 @@ import screenings from "./desk/screenings.json";
 
 type Role = "cover" | "hero";
 export type DeskCase = {
-  b: string; p: string; d: string; v: string; t: Business; c: CaseCategory[]; h: string;
+  b: string; year?: string; p: string; d: string; v: string; t: Business; c: CaseCategory[]; h: string;
   pub: boolean; photos: string[]; cover: string; hero: string;
   dyn: Record<Role, boolean>; explicit?: Partial<Record<Role, boolean>>;
 };
@@ -100,6 +100,8 @@ export function publishedContent(data: ContentData, state: DeskState, originalOr
       media: old && equal(old.media.map(m => m.id), media.map(m => m.id)) ? old.media : renumberChapters(media),
       published: true, includeInPortfolioPdf: old?.includeInPortfolioPdf ?? false,
     };
+    if (change.year === "") delete item.year;
+    else if (change.year !== undefined) item.year = Number(change.year);
     const deliverables = change.v.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     if (deliverables.length || old?.deliverables) item.deliverables = deliverables;
     updateRoles(item, old, change);

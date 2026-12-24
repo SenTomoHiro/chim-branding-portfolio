@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ChimWordmark } from "@/components/chim-wordmark";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { assetPath } from "@/lib/site-path";
 import { SlotVideo } from "./slot-video";
 import type { Filter } from "./works/filters";
@@ -35,10 +36,11 @@ export function HomeFilm({ name }: { name: "showreel" | Filter }) {
   </>;
 }
 
-export function BrandlicHomeHero({ description }: { description: string }) {
+export function ScrollHero({ title, film, description, about = false }: {
+  title: ReactNode; film: ReactNode; description: string; about?: boolean;
+}) {
   const hero = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const [audience, setAudience] = useState(0);
 
   useEffect(() => {
     const region = hero.current;
@@ -102,6 +104,25 @@ export function BrandlicHomeHero({ description }: { description: string }) {
     };
   }, []);
 
+  return <section className={about ? "bl-hero bl-about-hero" : "bl-hero"} ref={hero} data-home-hero data-home-phase="dock" aria-labelledby="bl-home-title">
+    <div className="bl-hero-stage" ref={stage}>
+      <div className="bl-hero-axis" aria-hidden="true" />
+      {title}
+      <div className="bl-hero-film">{film}</div>
+      <a className="bl-home-mark" href={assetPath("/")} aria-label="CHIM 晴和首页"><ChimWordmark /></a>
+      <div className="bl-hero-lead">
+        <p>{description}</p>
+        <a className="bl-hero-scroll" href={about ? "#studio-history" : "#studio-facts"}>
+          <span aria-hidden="true" /> 向下滚动
+        </a>
+      </div>
+    </div>
+    <p className="bl-home-mobile-lead">{description}</p>
+  </section>;
+}
+
+export function BrandlicHomeHero({ description }: { description: string }) {
+  const [audience, setAudience] = useState(0);
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let timer = 0;
@@ -121,9 +142,7 @@ export function BrandlicHomeHero({ description }: { description: string }) {
     };
   }, []);
 
-  return <section className="bl-hero" ref={hero} data-home-hero data-home-phase="dock" aria-labelledby="bl-home-title">
-    <div className="bl-hero-stage" ref={stage}>
-      <div className="bl-hero-axis" aria-hidden="true" />
+  return <ScrollHero description={description} film={<HomeFilm name="showreel" />} title={
       <h1 id="bl-home-title" aria-label="为茶饮与餐饮做品牌设计" className="bl-hero-title">
         <span className="bl-hero-reveal" aria-hidden="true"><span>我们设计</span></span>
         <span className="bl-hero-rotator" aria-hidden="true">
@@ -131,17 +150,5 @@ export function BrandlicHomeHero({ description }: { description: string }) {
           <span className="bl-hero-reveal"><span key={audience}>{audiences[audience]}</span></span>
         </span>
       </h1>
-      <div className="bl-hero-film">
-        <HomeFilm name="showreel" />
-      </div>
-      <a className="bl-home-mark" href={assetPath("/")} aria-label="CHIM 晴和首页">CHIM <span>晴和</span></a>
-      <div className="bl-hero-lead">
-        <p>{description}</p>
-        <a className="bl-hero-scroll" href="#studio-facts">
-          <span aria-hidden="true" /> 向下滚动
-        </a>
-      </div>
-    </div>
-    <p className="bl-home-mobile-lead">{description}</p>
-  </section>;
+  } />;
 }

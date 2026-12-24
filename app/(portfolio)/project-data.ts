@@ -1,4 +1,3 @@
-import timeline from "@/data/corridor.json";
 import images from "@/public/site-next/images/manifest.json";
 import thumbnails from "@/public/site-next/works/thumbs.json";
 import { getCaseCover } from "@/lib/case-media";
@@ -7,9 +6,6 @@ import { caseMotion } from "./motion/revision";
 import { featuredOrder } from "./works/filters";
 import type { WorkImage } from "./work/picture";
 import type { ProjectSummary } from "./project-row";
-
-export const years = new Map(timeline.years.flatMap(row =>
-  row.groups.flatMap(group => group.cases.map(item => [item.id, row.year] as const))));
 
 export function imageFor(src: string): WorkImage {
   const image = (images as Record<string, WorkImage>)[src.replace(/^\//, "")];
@@ -27,7 +23,7 @@ export const projects: ProjectSummary[] = works.map(item => {
   return {
     id: item.id, brandName: item.brandName, projectName: item.projectName,
     business: item.business, categories: item.categories, primaryIndustry: item.primaryIndustry, intro: item.intro,
-    deliverables: item.deliverables, year: years.get(item.id),
+    deliverables: item.deliverables, year: item.year,
     libraryRank: item.libraryRank, motion: caseMotion(item, "cover"),
     thumbnail: thumbnail?.source === cover?.src && thumbnail?.cover === cover?.src ? thumbnail : undefined,
     image: cover ? imageFor(cover.src) : undefined,

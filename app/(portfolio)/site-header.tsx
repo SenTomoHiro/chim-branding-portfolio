@@ -1,5 +1,6 @@
 "use client";
 
+import { ChimWordmark } from "@/components/chim-wordmark";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/site-path";
@@ -35,7 +36,7 @@ export function SiteHeader() {
       const caseHero = element.parentElement?.querySelector<HTMLElement>("[data-case-hero]");
       const heroBottom = caseHero ? caseHero.offsetHeight - 40 : 40;
       element.dataset.surface = y > heroBottom ? "paper" : "top";
-      if (y < 80 || (home && y < window.innerHeight * 1.2)) {
+      if (y < 80 || ((home || segment === "about") && y < window.innerHeight * 1.2)) {
         element.dataset.direction = "up";
         previousY = y;
       } else if (Math.abs(y - previousY) >= 5) {
@@ -66,7 +67,7 @@ export function SiteHeader() {
 
   return <header ref={header} className="ed-header bl-header" data-ready={ready} data-menu-open={open}>
     <div className="bl-header-bar">
-      <a className="ed-brand bl-header-mark" href={assetPath("/")} aria-current={home ? "page" : undefined}>CHIM 晴和</a>
+      <a className="ed-brand bl-header-mark" href={assetPath("/")} aria-current={home ? "page" : undefined} aria-label="CHIM 晴和首页"><ChimWordmark /></a>
       <nav className="ed-nav bl-header-nav" aria-label="主导航">
         {links}
         <a className="bl-header-contact" href={assetPath("/contact/#wechat")}>加微信</a>
@@ -79,7 +80,7 @@ export function SiteHeader() {
     <dialog className="ed-menu bl-menu" id="ed-menu" aria-label="网站菜单" ref={menu}
       onClose={() => { setOpen(false); toggle.current?.focus(); }}>
       <div className="bl-menu-top">
-        <a href={assetPath("/")} className="ed-brand" onClick={() => menu.current?.close()}>CHIM 晴和</a>
+        <a href={assetPath("/")} className="ed-brand" onClick={() => menu.current?.close()} aria-label="CHIM 晴和首页"><ChimWordmark /></a>
         <button type="button" autoFocus onClick={() => menu.current?.close()}>关闭 <span aria-hidden="true">×</span></button>
       </div>
       <nav aria-label="移动端主导航">{links}</nav>

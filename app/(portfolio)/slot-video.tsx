@@ -65,12 +65,13 @@ function releasePlayback(video: HTMLVideoElement) {
   if (activeVideos.delete(video)) queueMicrotask(() => playback.dispatchEvent(new Event("available")));
 }
 
-export function SlotVideo({ slot, fallback, poster, language, serviceRow = false }: {
+export function SlotVideo({ slot, fallback, poster, language, serviceRow = false, resolved = false }: {
   slot: VideoSlot;
   fallback?: VideoSlot;
   poster?: string;
   language?: "zh" | "en";
   serviceRow?: boolean;
+  resolved?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const toggle = useRef<() => void>(null);
@@ -132,6 +133,7 @@ export function SlotVideo({ slot, fallback, poster, language, serviceRow = false
       needsSource = false;
       autoplayDenied = false;
       const source = candidates[next++];
+      setHeld(!source);
       if (!source) {
         video.removeAttribute("src");
         video.load();
@@ -139,7 +141,7 @@ export function SlotVideo({ slot, fallback, poster, language, serviceRow = false
       }
       current = source.slot;
       video.loop = current.loop;
-      video.src = assetPath(source.path);
+      video.src = resolved ? source.path : assetPath(source.path);
     }
 
     function sync() {
@@ -245,7 +247,7 @@ export function SlotVideo({ slot, fallback, poster, language, serviceRow = false
         video.load();
       }
     };
-  }, [slot, fallback, poster, serviceRow]);
+  }, [slot, fallback, poster, serviceRow, resolved]);
 
   if (slot.pending || (slot.fallbackOnly && !serviceRow)) return null;
   const label = language === "en" ? (playing ? "Pause film" : "Play film") : (playing ? "暂停短片" : "播放短片");
