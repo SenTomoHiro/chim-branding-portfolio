@@ -21,7 +21,7 @@
   box-sizing: border-box;
 }
 .chim-login {
-  max-width: 532px;
+  max-width: 408px;
   width: 100%;
   padding: clamp(22px, 4vw, 40px);
   background: white;
@@ -30,109 +30,51 @@
   box-shadow: 0 16px 60px #20302808;
 }
 .chim-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #154534;
+  color: #164634;
   font-weight: 650;
-}
-.chim-brand span,
-.chim-login label {
-  font-size: 13px;
-  color: #68716a;
-  font-weight: 450;
 }
 .chim-login h1 {
   font-size: 26px;
   letter-spacing: -0.7px;
   font-weight: 640;
-  margin: 24px 0 6px;
+  margin: 12px 0 26px;
   line-height: 1.35;
 }
-.chim-login h2 {
+.chim-input {
+  display: grid;
+  gap: 14px;
+}
+.chim-input input,
+.chim-login .chim-action,
+.chim-input button {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font: inherit;
   font-size: 16px;
-  font-weight: 620;
-  margin: 0 0 5px;
-  letter-spacing: 0;
+  line-height: 1.5;
+  min-width: 0;
 }
-.chim-login p {
-  font-size: 14px;
-  color: #565e58;
-  line-height: 1.65;
-  margin: 4px 0 0;
-  letter-spacing: 0;
-  overflow-wrap: anywhere;
+.chim-input input {
+  color: inherit;
+  background: #fff;
+  border: 1px solid #bdc9c0;
 }
-.chim-login a,
-.chim-login summary {
-  color: #15563c;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.chim-option {
-  margin: 22px 0 0;
-  border-top: 1px solid #e1e6df;
-  padding-top: 20px;
+.chim-input input:focus-visible {
+  outline: 2px solid #164634;
+  outline-offset: 2px;
 }
 .chim-login .chim-action,
 .chim-input button {
-  display: inline-flex;
-  justify-content: center;
-  text-decoration: none;
+  text-align: center;
   background: #164634;
   color: white;
-  font: inherit;
-  line-height: 1.5;
-  padding: 10px 16px;
-  border-radius: 8px;
   cursor: pointer;
-  white-space: nowrap;
   border: 0;
 }
-.chim-login .chim-action {
-  margin-top: 14px;
-}
-.chim-login details {
-  margin-top: 12px;
-  font-size: 13px;
-}
-.chim-login summary {
-  display: list-item;
-  text-decoration: none;
-}
-.chim-login ol {
-  padding-left: 20px;
-  list-style: decimal;
-  margin: 12px 0 0;
-}
-.chim-login li {
-  margin: 8px 0;
-}
-.chim-login code {
-  font: 12px/1.6 monospace;
-  background: #eef3ef;
-  padding: 3px;
-  overflow-wrap: anywhere;
-}
-.chim-input {
-  display: flex;
-  gap: 8px;
-  margin: 6px 0 10px;
-}
-.chim-input input {
-  min-width: 0;
-  flex: 1;
-  padding: 8px 10px;
-  border-radius: 8px;
-  color: inherit;
-  background: #fff;
-  font: inherit;
-  border: 1px solid #ccd5cd;
-}
-.chim-input button {
-  color: #164634;
-  background: #e2f1e6;
+.chim-input button:hover {
+  background: #0f3728;
 }
 .chim-gateway button:disabled,
 .chim-portal nav button:disabled {
@@ -170,18 +112,4 @@
 }
 .chim-portal > nav button:hover {
   text-decoration: underline;
-}
-@media (max-width: 480px) {
-  .chim-gateway {
-    padding: 12px;
-  }
-  .chim-input input {
-    font-size: 16px;
-  }
-  .chim-login {
-    padding: 20px;
-  }
-  .chim-input button {
-    padding: 8px 12px;
-  }
 }

@@ -2,15 +2,14 @@ import { pack } from "./pack.js";
 
 // All state is isolated to this mount. Credentials stay in the host's request closures.
 export function mountDesk(root, platform) {
-  const { sel, seen, cat, shots, order, base, old, canPublish, teamEnabled } = platform;
+  const { sel, seen, cat, shots, order, base, old } = platform;
   const BR = String.fromCharCode(10),
     roles = ["cover", "hero"];
   const lifecycle = new AbortController();
   let changed = false,
-    teamBusy = false,
+    submitting = false,
     submitted = false,
-    lastMessage = platform.message || "",
-    conflict = platform.conflict;
+    lastMessage = "";
   const on = (node, name, handler) => node.addEventListener(name, handler, { signal: lifecycle.signal });
   const delivered = (i, r) => !!cat[i]?.dyn[r];
   const labels = {
@@ -69,7 +68,7 @@ export function mountDesk(root, platform) {
           pub: x.pub,
           cover: x.initial.cover,
           hero: x.initial.hero,
-          dyn: { ...x.dyn },
+          dyn: { ...x.dyn, ...x.requests },
         }
       : {
           pub: false,
@@ -91,13 +90,14 @@ export function mountDesk(root, platform) {
     base,
     orderEdited: false,
     changes: {},
-    removed: [],
+    removed: Object.keys(platform.restore),
+    restore: cp(platform.restore),
     order: [...order],
     groups: cp(sel),
-    picks: {},
+    picks: cp(platform.picks),
     uploads: {},
   };
-  let files = { ...platform.files },
+  let files = {},
     urls = {},
     history = [],
     editor = null,
@@ -139,7 +139,7 @@ export function mountDesk(root, platform) {
   const anyChanged = (c, i, r) => c[r] !== record(i)[r] || !!c.explicit?.[r];
   const poster = (i, c, r) => !!cat[i]?.posters[r] && !anyChanged(c, i, r) && !!c.dyn[r];
   const unsaved = () => editor && editor.initial !== JSON.stringify([editor.c, editor.zs, editor.req]);
-  // A launcher can outlive the cached responsive image filenames from its build.
+  // A cached page can outlive its responsive image filenames.
   root.addEventListener(
     "error",
     (e) => {
@@ -192,15 +192,15 @@ export function mountDesk(root, platform) {
   function storageText() {
     const n = root.querySelector("[data-storage]");
     if (n)
-      n.textContent = teamBusy
+      n.textContent = submitting
         ? "正在提交…"
         : unsaved()
           ? "编辑中 · 未保存"
           : changed
-            ? "当前页 · 未同步"
-            : teamEnabled
-              ? "团队草稿"
-              : "个人工作区";
+            ? "本页有未发布内容"
+            : submitted
+              ? "已提交"
+              : "";
   }
   function bundle() {
     const draft = cp(state),
@@ -215,42 +215,39 @@ export function mountDesk(root, platform) {
       }
     return { draft, files: attachedFiles };
   }
-  async function submit(kind) {
-    if (teamBusy || busy || editor || conflict || submitted) return;
+  async function submit() {
+    if (submitting || busy || editor || submitted) return;
     const { draft, files } = bundle();
     try {
-      if (kind === "publish") {
-        if (!canPublish) return;
-        const pending = tasks().filter((t) => t.kind === "motion" || t.kind === "film" || t.kind === "check");
-        // Surface missing cases before optional reorders or image substitutions.
-        const priority = (t) => t.text.includes("成片漏镜") ? 0 : t.kind === "check" || t.text.includes("新增入镜") ? 1 : 2;
-        pending.sort((a, b) => priority(a) - priority(b));
-        const note = pending.length
-          ? "\n\nAgent 清单仍有 " +
-            pending.length +
-            " 项影片或动效待处理。本次发布不会生成视频。\n" +
-            pending
-              .slice(0, 4)
-              .map((t) => t.text + " · " + name(t.i))
-              .join("\n") +
-            (pending.length > 4 ? "\n其余请查看清单。" : "")
-          : "";
-        const plan = platform.preview(draft) + note;
-        if (!window.confirm(plan)) return;
-      }
-      teamBusy = true;
-      lastMessage = kind === "publish" ? "正在提交网站变更…" : "正在同步到团队私有仓库…";
+      const pending = tasks().filter((t) => t.kind === "motion" || t.kind === "film" || t.kind === "check");
+      // Surface missing cases before optional reorders or image substitutions.
+      const priority = (t) =>
+        t.text.includes("成片漏镜") ? 0 : t.kind === "check" || t.text.includes("新增入镜") ? 1 : 2;
+      pending.sort((a, b) => priority(a) - priority(b));
+      const note = pending.length
+        ? "\n\nAgent 清单仍有 " +
+          pending.length +
+          " 项影片或动效待处理。本次发布不会生成视频。\n" +
+          pending
+            .slice(0, 4)
+            .map((t) => t.text + " · " + name(t.i))
+            .join("\n") +
+          (pending.length > 4 ? "\n其余请查看清单。" : "")
+        : "";
+      const plan = platform.preview(draft) + note;
+      if (!window.confirm(plan)) return;
+      submitting = true;
+      lastMessage = "正在提交网站变更…";
       errors = "";
       render();
-      const result = await platform.submit(kind, draft, files);
+      const result = await platform.submit(draft, files);
       lastMessage = result.message;
-      if (kind === "sync") platform.draft = cp(draft);
-      submitted = kind === "publish";
-      changed = false;
+      submitted = true;
+      changed = result.localOnly;
     } catch (e) {
       errors = e instanceof Error ? e.message : "未能完成提交，请导出交接包后重试。";
     } finally {
-      teamBusy = false;
+      submitting = false;
       render();
     }
   }
@@ -535,6 +532,7 @@ export function mountDesk(root, platform) {
     locationId = i;
     const count = tasks().filter((x) => x.i === i && x.kind === "motion").length;
     notice = "本页已保存「" + c.b + "」" + (count ? " · " + count + " 项动效待制作" : "");
+    if (!c.pub) notice += " · 未勾选展示的修改仅留在本页，离开前请导出交接包";
     save();
     render();
     return "";
@@ -625,7 +623,6 @@ export function mountDesk(root, platform) {
       '">' +
       esc(msg) +
       "</div></div>" +
-      (lib ? btn(command, trash ? "恢复" : can ? "编辑" : "查看", "line") : "") +
       "</div>" +
       (lib
         ? '<div class="buttons row"><span class="tiny">' +
@@ -639,6 +636,8 @@ export function mountDesk(root, platform) {
               (pending.length ? " 待制" : " 动态") +
               "</span>"
             : '<span class="tiny">静态</span>') +
+          '</div><div class="card-actions row">' +
+          btn(command, trash ? "恢复" : can ? "编辑" : "查看", "line") +
           (dragOK ? btn("pos:cases:" + i, "移位", "line right", 'aria-label="移动到指定位置"') : "") +
           "</div>"
         : "") +
@@ -662,13 +661,13 @@ export function mountDesk(root, platform) {
       '<div class="pad"><div class="row between"><div><h1>案例管理</h1><div class="mini" style="margin-top:4px">点缩略图编辑，直接拖动排序，跨页可用「移位」</div></div>' +
       btn("new", "＋ 新建案例", "main") +
       "</div>" +
-      '<div class="row between mt"><div class="segment">' +
+      '<div class="row between mt"><div class="segment library-filters">' +
       tabs.map(([k, t, n]) => btn("filter:" + k, t + " " + n, "flat", press(k === filter))).join("") +
       '</div><input type="search" class="search" placeholder="搜索品牌、项目或编号" id="cm-find" aria-label="搜索案例" value="' +
       esc(query) +
       '"></div>' +
       (query.trim() ? '<p class="mini mt">找到 ' + a.length + " 个案例，清空搜索后可排序。</p>" : "") +
-      '<div class="grid space">' +
+      '<div class="grid space library-cards">' +
       a
         .slice(start, start + 12)
         .map((i, j) => card(i, j + start, "cases"))
@@ -915,7 +914,7 @@ export function mountDesk(root, platform) {
       inp("v", "每行一项", "如品牌设计、包装设计", true) +
       '</div></details><label class="check"><input type="checkbox" data-publish-case' +
       checked(c.pub) +
-      '>发布时在网站展示此案例</label><span class="mini">不勾选时保留草稿，已上线的案例将下线。保存案例不会直接改动网站。</span></section>' +
+      '>发布时在网站展示此案例</label><span class="mini">不勾选时修改仅留在本页，发布后已上线的案例将下线。</span></section>' +
       '<section class="mediafields stack"><div class="row between"><h2>封面与 Hero</h2><span class="mini">可分别勾选，保存后更新清单</span></div>' +
       '<div class="drop" id="cm-drop"><input type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple id="cm-files" class="vis">' +
       btn("upload", "＋ 上传图片", "deep", off(busy)) +
@@ -931,7 +930,7 @@ export function mountDesk(root, platform) {
       mediaEditor() +
       '<div class="space sep row between">' +
       (editor.new
-        ? '<span class="mini">先保存草稿，再确认发布</span>'
+        ? '<span class="mini">先保存案例，再确认发布</span>'
         : btn("delete:" + i, "删除案例", "danger", off(busy))) +
       '<div class="row">' +
       controls +
@@ -1101,7 +1100,7 @@ export function mountDesk(root, platform) {
     return (
       '<div class="pad"><div class="row between"><div><h1>Agent 清单 <span class="mini">' +
       a.length +
-      ' 项</span></h1><div class="mini mt">按案例和用途分别核对 · 草稿未发布</div></div><div class="row">' +
+      ' 项</span></h1><div class="mini mt">按案例和用途核对入选名单与实际成片</div></div><div class="row">' +
       btn("copy", "复制清单", "") +
       btn("pack", "导出交接包", "main") +
       "</div></div>" +
@@ -1232,6 +1231,7 @@ export function mountDesk(root, platform) {
       '<span class="storage right" data-storage></span>' +
       btn("undo", "撤销", "flat", off(!history.length || editing || modal)) +
       btn("sheet", 'Agent 清单 <span class="count">' + a.length + "</span>", "main", off(busy)) +
+      (!editing && !modal && !submitted ? btn("publish", "发布网站", "deep", off(busy || submitting)) : "") +
       "</header>";
     const body = modal
       ? confirmBox()
@@ -1246,46 +1246,27 @@ export function mountDesk(root, platform) {
       editor || modal
         ? ""
         : '<footer class="row between bottom"><span class="mini" role="status">' +
-          esc(notice || "保存案例后同步团队草稿，确认发布才会更新网站。") +
+          esc(notice || "保存案例后，点「发布网站」更新网站和动画清单。") +
           "</span>" +
           (view === "sheet" ? "" : btn("sheet", "查看差异 →", "line")) +
           "</footer>";
-    const controls =
-      !editor && !modal && !submitted && !conflict
-        ? '<div class="row session"><span class="mini">' +
-          esc(platform.login) +
-          " · " +
-          (canPublish ? "可发布" : "仅编辑") +
-          '</span><span class="mini right">' +
-          (teamEnabled ? "同步仅团队可见" : "未连接共享库") +
-          "</span>" +
-          (teamEnabled ? btn("sync", "同步团队草稿", "deep", off((!changed && !!platform.draft) || teamBusy)) : "") +
-          (canPublish ? btn("publish", "发布网站", "publish", off(teamBusy)) : "") +
-          "</div>"
-        : "";
-    const message =
-      errors ||
-      lastMessage ||
-      conflict ||
-      (!teamEnabled ? "当前修改仅留在本页。团队同步需授权草稿库，请先导出交接包。" : "");
-    const resolve = conflict && !editor && !modal ? btn("resolve", "核对网站变更", "line") : "";
+    const message = errors || lastMessage;
     const info = message
       ? '<div class="tip ' +
-        (errors || conflict ? "warn" : "") +
+        (errors ? "warn" : "") +
         '" role="status">' +
         esc(message) +
-        resolve +
         (submitted ? btn("reload", "读取最新版本", "line") : "") +
         "</div>"
       : "";
-    root.innerHTML = top + info + controls + body + footer;
+    root.innerHTML = top + info + body + footer;
     if (submitted) {
       for (const el of root.querySelectorAll(
         "button:not([data-cmd=reload],[data-cmd=sheet],[data-cmd=pack],[data-cmd=copy])",
       ))
         el.disabled = true;
     }
-    root.inert = teamBusy;
+    root.inert = submitting;
     storageText();
   }
   function assignSource(r, m) {
@@ -1465,7 +1446,7 @@ export function mountDesk(root, platform) {
     }
   });
   on(root, "change", (e) => {
-    if (submitted || teamBusy) return;
+    if (submitted || submitting) return;
     const el = e.target;
     if (el.id === "cm-files") {
       void readImages(el.files);
@@ -1505,19 +1486,11 @@ export function mountDesk(root, platform) {
   });
   on(root, "click", async (e) => {
     const el = e.target.closest("[data-cmd]");
-    if (!el || el.disabled || busy || blocked || teamBusy) return;
+    if (!el || el.disabled || busy || blocked || submitting) return;
     const [cmd, v, w] = el.dataset.cmd.split(":");
-    if (cmd === "sync" || cmd === "publish") return submit(cmd);
+    if (cmd === "publish") return submit();
     if (cmd === "reload") {
       platform.reload();
-      return;
-    }
-    if (cmd === "resolve" && conflict) {
-      if (!platform.reconcile()) return;
-      conflict = "";
-      save();
-      notice = "已按最新网站版本核对，先同步草稿，再按需发布。";
-      render();
       return;
     }
     if (cmd === "dismiss") {
@@ -1787,7 +1760,7 @@ export function mountDesk(root, platform) {
     if (
       !el ||
       busy ||
-      teamBusy ||
+      submitting ||
       submitted ||
       e.button !== 0 ||
       !e.isPrimary ||
@@ -1881,14 +1854,10 @@ export function mountDesk(root, platform) {
     }
   });
 
-  if (platform.draft) state = cp(platform.draft);
-  if (platform.rebased) changed = true;
-  for (const [id, file] of Object.entries(files)) urls[id] = URL.createObjectURL(file);
-  if (submitted || conflict) changed = false;
   if (platform.newCase) startEdit("");
   else if (platform.edit && canEdit(platform.edit)) startEdit(platform.edit);
   else render();
-  const dirty = () => !!(unsaved() || changed || teamBusy || busy);
+  const dirty = () => !!(unsaved() || changed || submitting || busy);
   on(window, "beforeunload", (e) => {
     if (dirty()) {
       e.preventDefault();
@@ -1897,7 +1866,7 @@ export function mountDesk(root, platform) {
   });
   return {
     dirty,
-    submitting: () => teamBusy,
+    submitting: () => submitting,
     dispose() {
       lifecycle.abort();
       stopDrag();

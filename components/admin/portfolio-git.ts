@@ -101,24 +101,20 @@ export async function teamGit(token: string) {
   return request;
 }
 
-export async function openPortfolio(token: string, allowEditor = false): Promise<{
-  head: string; content: ContentData; login: string; canPublish: boolean;
+export async function openPortfolio(token: string): Promise<{
+  head: string; content: ContentData;
 }> {
   const request = github(token);
   // A public repo is readable without a valid identity. Verify the account separately.
   const user = await request<{ login: string }>("/user");
   if (!user?.login) throw new Error("GitHub 未确认登录账号，请重新连接。");
   const repo = await request<{ permissions?: { push?: boolean } }>("");
-  const canPublish = repo?.permissions?.push === true;
-  if (!canPublish) {
-    if (!allowEditor) throw new Error("当前 GitHub 账号没有此仓库的写入权限，请切换账号或检查授权。");
-    await teamGit(token);
-  }
+  if (repo?.permissions?.push !== true) throw new Error("此 Token 没有网站仓库的写入权限，请检查 Contents 读写授权。");
   const head = await currentHead(request);
   // Request raw JSON at an immutable revision. The default Contents envelope omits large files.
   const content = await request<ContentData>("/contents/" + contentPath + "?ref=" + head);
   checkContent(content);
-  return { head, content, login: user.login, canPublish };
+  return { head, content };
 }
 
 function validateUploads(content: ContentData, files: Record<string, Blob>) {

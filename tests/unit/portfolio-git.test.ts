@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { commitPortfolio, github, openPortfolio, teamRepositoryApi } from "../../components/admin/portfolio-git";
+import { commitPortfolio, github, openPortfolio } from "../../components/admin/portfolio-git";
 import { adminBranch, repositoryApi } from "../../components/admin/repository-file";
 import type { ContentData } from "../../lib/types";
 
@@ -46,8 +46,6 @@ describe("portfolio GitHub login", () => {
     const calls = responses(person, repo, ref, content);
     const snapshot = await openPortfolio(randomUUID());
     expect(snapshot.head).toBe(head);
-    expect(snapshot.login).toBe(person.login);
-    expect(snapshot.canPublish).toBe(true);
     expect(snapshot.content.cases[0].intro.length).toBe(400000);
     expect(calls.map(c => c.url.split("?v=")[0])).toEqual([
       "https://api.github.com/user", repositoryApi, repositoryApi + "/git/ref/heads/" + adminBranch,
@@ -63,18 +61,10 @@ describe("portfolio GitHub login", () => {
     expect(calls).toHaveLength(0);
   });
 
-  it("permits a verified team editor to open the public catalog without granting publication", async () => {
-    const calls = responses(person, { permissions: { push: false } }, { ...repo, private: true }, ref, data());
-    const result = await openPortfolio(randomUUID(), true);
-    expect(calls[2].url).toBe(teamRepositoryApi);
-    expect(result).toMatchObject({ head, login: person.login, canPublish: false, content: data() });
-  });
-
-  it("refuses public read-only access without a write grant to a private team repo", async () => {
-    const calls = responses(person, {}, { ...repo, private: false }, person, {}, { private: true, permissions: { push: false } });
-    await expect(openPortfolio(randomUUID(), true)).rejects.toThrow(/私有/);
-    await expect(openPortfolio(randomUUID(), true)).rejects.toThrow(/写入权限/);
-    expect(calls.every(c => !c.url.includes("/contents/"))).toBe(true);
+  it("never falls back to another repository for an absent or read-only grant", async () => {
+    const calls = responses(person, {}, person, { permissions: { push: false } });
+    for (let i = 0; i < 2; i++) await expect(openPortfolio(randomUUID())).rejects.toThrow(/写入权限/);
+    expect(calls.map(c => c.url)).toEqual(["https://api.github.com/user", repositoryApi, "https://api.github.com/user", repositoryApi]);
   });
 
   it("rejects missing credentials and insecure admin origins before any request", async () => {

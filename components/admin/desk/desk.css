@@ -748,9 +748,6 @@
   #chim-desk .wordmark {
     font-size: 16px;
   }
-  #chim-desk .storage {
-    display: none;
-  }
   #chim-desk .search {
     max-width: 100% !important;
   }
@@ -850,66 +847,68 @@
   }
 }
 
-#chim-desk .session {
-  padding: 10px 20px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-#chim-desk .session button {
-  font-size: 12px;
-}
 #chim-desk .tip button {
+  color: var(--ink);
   margin-left: 8px;
 }
 #chim-desk > .tip {
   padding: 12px 20px;
   overflow-wrap: anywhere;
 }
-#chim-desk .session .mini {
-  overflow-wrap: anywhere;
-}
 #chim-desk button:disabled {
   cursor: default;
 }
-@media (max-width: 670px) {
-  #chim-desk .session {
-    padding: 10px;
-  }
-  #chim-desk .session .right {
-    margin-left: 0;
-  }
-  #chim-desk .storage {
-    display: block;
-    order: 4;
-  }
-}
-#chim-desk .top .storage {
-  margin-left: auto;
-}
-#chim-desk .tip button {
-  color: var(--ink);
-}
-#chim-desk .top .storage:empty {
-  display: none;
-}
-
-#chim-desk button.publish {
-  color: var(--ink);
-  font-weight: 600;
-  border-color: var(--sub);
-  margin-left: 12px;
-}
-@media (max-width: 670px) {
-  #chim-desk .session {
+@container (max-width: 670px) {
+  #chim-desk .top {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 20px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
   }
-  #chim-desk .session .mini.right {
-    text-align: right;
+  #chim-desk .top button {
+    grid-column: span 2;
+    min-height: 40px;
   }
-  #chim-desk .session button {
+  #chim-desk .top button:is(.main, .deep) {
+    grid-column: span 3;
+  }
+  #chim-desk .top button.main:last-child {
+    grid-column: 1 / -1;
+  }
+  #chim-desk .top .storage {
+    grid-column: 1 / -1;
+    order: 4;
     margin: 0;
-    min-height: 42px;
+  }
+  #chim-desk .top .storage:empty {
+    display: none;
+  }
+}
+#chim-desk .library-cards .tile {
+  display: flex;
+  flex-direction: column;
+}
+#chim-desk .library-cards .media {
+  flex: none;
+  min-height: 0;
+}
+#chim-desk .library-cards .buttons {
+  margin-bottom: 9px;
+}
+#chim-desk .card-actions {
+  margin-top: auto;
+  gap: 6px;
+}
+#chim-desk .card-actions button {
+  flex: 1;
+  min-height: 32px;
+}
+@container (max-width: 670px) {
+  #chim-desk .library-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #chim-desk .card-actions button {
+    min-height: 38px;
   }
 }

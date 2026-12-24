@@ -1,5 +1,5 @@
 import type { ContentData } from "../../../lib/types";
-export type Connected = { platform: object; content: ContentData; login: string; canPublish: boolean };
+export type Connected = { platform: object; content: ContentData };
 export function connectDesk(
   auth: string,
   options: {

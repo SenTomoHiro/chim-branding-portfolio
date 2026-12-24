@@ -10,7 +10,6 @@ const content: ContentData = JSON.parse(readFileSync(new URL("../../data/content
 const timeline: Timeline = JSON.parse(readFileSync(new URL("../../data/corridor.json", import.meta.url), "utf8"));
 const id = () => randomUUID().replaceAll("-", "") + "00000000";
 const sitePath = "/repos/SenTomoHiro/chim-branding-portfolio";
-const teamPath = "/repos/SenTomoHiro/chim-portfolio-drafts";
 const json = (value: unknown) => Buffer.from(JSON.stringify(value));
 const decode = (value: Buffer) => JSON.parse(value.toString("utf8"));
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -20,18 +19,18 @@ test.use({ serviceWorkers: "block" });
 
 // Model immutable Git objects separately from the mutable branch. A blob or commit
 // on its own must never change what a second editor reads.
-function repository(privateRepo: boolean) {
+function repository() {
   const files = new Map<string, Buffer>();
-  if (!privateRepo) files.set("data/content.json", json(content));
+  files.set("data/content.json", json(content));
   return {
-    head: id(), tree: id(), push: true, private: privateRepo, files, updates: 0,
+    head: id(), tree: id(), push: true, files, updates: 0,
     blobs: new Map<string, Buffer>(), trees: new Map<string, Map<string, Buffer>>(), commits: new Map<string, string>(),
   };
 }
 
 async function mockGitHub(page: Page) {
-  const site = repository(false), team = repository(true);
-  const state = { site, team, unauthorized: false, writes: [] as string[] };
+  const site = repository();
+  const state = { site, unauthorized: false, writes: [] as string[] };
   const legacy = structuredClone(timeline);
   delete legacy.aboutStartYear;
   let corridor = { content: json(legacy).toString("base64"), sha: id() };
@@ -47,20 +46,18 @@ async function mockGitHub(page: Page) {
     if (method !== "GET") state.writes.push(method + " " + pathname);
     if (state.unauthorized) return reply({}, 401);
     if (method === "GET" && pathname === "/user") return reply({ login: "fixture" });
-    const teamRequest = pathname === teamPath || pathname.startsWith(teamPath + "/");
-    const prefix = teamRequest ? teamPath : sitePath;
-    const repo = teamRequest ? team : site;
-    const path = pathname.slice(prefix.length);
-    if (!pathname.startsWith(prefix)) return reply({}, 404);
+    expect(pathname.startsWith(sitePath)).toBe(true);
+    const repo = site;
+    const path = pathname.slice(sitePath.length);
     if (method === "GET") {
-      if (!path) return reply({ private: repo.private, permissions: { push: repo.push } });
+      if (!path) return reply({ permissions: { push: repo.push } });
       if (path === "/git/ref/heads/main") return reply({ object: { sha: repo.head } });
       if (path === "/git/commits/" + repo.head) return reply({ tree: { sha: repo.tree } });
       if (path === "/git/trees/" + repo.tree && searchParams.get("recursive") === "1") {
         const tree = Array.from(repo.files, ([path, data]) => ({ path, mode: "100644", type: "blob", sha: id(), size: data.length }));
         return reply({ tree, truncated: false });
       }
-      if (!teamRequest && path === "/contents/data/corridor.json" && searchParams.get("ref") === "main") return reply(corridor);
+      if (path === "/contents/data/corridor.json" && searchParams.get("ref") === "main") return reply(corridor);
       if (path.startsWith("/contents/") && searchParams.get("ref") === repo.head) {
         const file = repo.files.get(path.slice("/contents/".length));
         expect(request.headers().accept).toBe("application/vnd.github.raw+json");
@@ -70,7 +67,7 @@ async function mockGitHub(page: Page) {
     }
     if (!repo.push) return reply({}, 403);
     const body = request.postDataJSON();
-    if (!teamRequest && method === "PUT" && path === "/contents/data/corridor.json") {
+    if (method === "PUT" && path === "/contents/data/corridor.json") {
       expect(body.branch).toBe("main");
       expect(body.sha).toBe(corridor.sha);
       timelineWrites.push(decode(Buffer.from(body.content, "base64")));
@@ -117,7 +114,7 @@ async function mockGitHub(page: Page) {
 
 async function connect(page: Page) {
   await page.getByLabel("GitHub Token").fill(randomUUID());
-  await button(page, "连接后台").click();
+  await button(page, "登录").click();
 }
 
 async function open(page: Page, path = "") {
@@ -156,23 +153,39 @@ async function dragFirstOverSecond(page: Page, mode: "cases" | "media" | "home")
   await expect(tiles.nth(1).locator(".media img")).toHaveAttribute("src", image!);
 }
 
-test("invalid login and an unsafe draft repository stop before any write", async ({ page }) => {
+async function publish(page: Page) {
+  page.once("dialog", dialog => dialog.accept());
+  await button(page, "发布网站").click();
+  await expect(page.getByText(/已提交 .*正在部署/)).toBeVisible();
+}
+
+test("a single masked token grants full management, invalid grants can retry without writes", async ({ page }) => {
   const { state } = await mockGitHub(page);
   state.unauthorized = true;
   await page.goto(base);
-  await expect(page.getByRole("link", { name: "下载团队启动器" })).toHaveAttribute("href", "/chim-branding-portfolio/CHIM-team.mjs");
+  await expect(page.locator("input")).toHaveCount(1);
+  await expect(page.locator("input")).toHaveAttribute("type", "password");
+  await expect(page.locator(".chim-login a, .chim-login details")).toHaveCount(0);
   await connect(page);
   await expect(page.locator("form").getByRole("alert")).toContainText("已过期");
+  await expect(page.getByRole("link", {name:"创建新 Token"})).toHaveAttribute("href", /contents=write/);
   await expect(page.getByLabel("GitHub Token")).toHaveValue("");
   state.unauthorized = false;
-  state.team.private = false;
+  state.site.push = false;
   await connect(page);
-  await expect(page.locator("form").getByRole("alert")).toContainText("必须为私有");
-  state.team.private = true;
-  state.team.push = false;
-  await connect(page);
-  await expect(page.locator("form").getByRole("alert")).toContainText("没有团队草稿仓库的写入权限");
+  await expect(page.locator("form").getByRole("alert")).toContainText("写入权限");
   await expect(page.locator("#chim-desk")).toHaveCount(0);
+  state.site.push = true;
+  const field = page.getByLabel("GitHub Token");
+  await field.fill(randomUUID());
+  await field.press("Enter");
+  await expect(button(page, "发布网站")).toBeVisible();
+  await expect(button(page, "时间轴")).toBeVisible();
+  await expect(page.getByText(/团队草稿|启动器|仅编辑|可发布/)).toHaveCount(0);
+  await button(page, "发布网站").click();
+  await expect(page.getByText(/没有需要发布的变更/)).toBeVisible();
+  await button(page,"退出").click();
+  await expect(field).toHaveValue("");
   expect(state.writes).toEqual([]);
 });
 
@@ -224,21 +237,14 @@ test("thumbnail movement follows the pointer, preserves unrelated order and supp
   expect(await order()).toEqual([featured[1], featured[0], ...featured.slice(2)]);
   await button(page, "案例管理").click();
   expect(await order()).toEqual(before);
-  await button(page, "同步团队草稿").click();
-  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
-  expect(decode(state.team.files.get("desk.json")!).groups.featured.slice(0, featured.length)).toEqual([featured[1], featured[0], ...featured.slice(2)]);
-  expect(state.site.updates).toBe(0);
+  await publish(page);
+  expect(decode(state.site.files.get("data/content.json")!).featuredIds.slice(0, featured.length)).toEqual([featured[1], featured[0], ...featured.slice(2)]);
+  expect(state.site.updates).toBe(1);
 });
 
-test("an editor syncs originals and animation requests, then a publisher reviews and publishes once", async ({ page }) => {
-  const { state } = await mockGitHub(page);
-  const { site, team } = state;
-  site.push = false;
-  await page.goto(base);
-  await connect(page);
-  await expect(page.locator(".session")).toContainText("仅编辑");
-  await expect(button(page, "发布网站")).toHaveCount(0);
-  await expect(button(page, "时间轴")).toHaveCount(0);
+test("one token publishes originals and preserves animation requests across logins", async ({ page }) => {
+  const state = await open(page);
+  const { site } = state;
   await command(page, "new").click();
   const brand = "团队试验案例";
   await page.getByLabel("品牌名").fill(brand);
@@ -279,42 +285,25 @@ test("an editor syncs originals and animation requests, then a publisher reviews
   for (const entry of ["Agent清单.md", "manifest.json", "uploads.json"]) expect(zip.includes(entry)).toBe(true);
   for (const file of images) expect(zip.includes(file.buffer)).toBe(true);
   expect(state.writes).toEqual([]);
-  await button(page, "同步团队草稿").click();
-  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
-  expect(team.updates).toBe(1);
-  expect(state.writes.every(write => write.includes(teamPath + "/git/"))).toBe(true);
-  expect(site.updates).toBe(0);
-  const draft = decode(team.files.get("desk.json")!);
-  const { hero, cover } = draft.changes[caseId];
-  expect(draft.changes[caseId].photos).toEqual([hero, cover]);
-  expect(draft.picks[caseId].showreel).toEqual([hero]);
-  expect(team.files.get("files/" + cover)).toEqual(images[0].buffer);
-  expect(team.files.get("files/" + hero)).toEqual(images[1].buffer);
-
-  await button(page, "退出").click();
-  await expect(page.getByLabel("GitHub Token")).toHaveValue("");
-  site.push = true;
-  await connect(page);
-  await expect(page.locator(".session")).toContainText("可发布");
-  await expect(cases(page).first()).toContainText(brand);
-  await expect.poll(() => cases(page).first().locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(144);
-
   page.once("dialog", dialog => dialog.dismiss());
   await button(page, "发布网站").click();
   expect(site.updates).toBe(0);
   let confirmation = "";
   page.once("dialog", async dialog => { confirmation = dialog.message(); await dialog.accept(); });
   await button(page, "发布网站").click();
-  await expect(page.getByText(/已提交.*团队草稿已同步/)).toBeVisible();
+  await expect(page.getByText(/已提交 .*正在部署/)).toBeVisible();
   expect(confirmation).toContain("GitHub Pages 和阿里云");
   expect(confirmation).toContain(brand);
   expect(confirmation).toContain("成片漏镜");
   expect(confirmation).toContain("本次发布不会生成视频");
   expect(site.updates).toBe(1);
-  expect(team.updates).toBe(2);
   const published: ContentData = decode(site.files.get("data/content.json")!);
   const item = published.cases.find(c => c.id === caseId)!;
+  const [hero, cover] = item.media.map(m => m.id);
   expect(item).toMatchObject({ brandName: brand, published: true, coverMediaId: cover, heroMediaId: hero });
+  const saved = decode(site.files.get("data/content.json")!).curation;
+  expect(saved.motion[caseId]).toEqual({ hero, cover });
+  expect(saved.picks[caseId].showreel).toEqual([hero]);
   expect(published.featuredIds).toContain(caseId);
   for (const [index, mid] of [cover, hero].entries()) {
     const media = item.media.find(m => m.id === mid)!;
@@ -325,14 +314,24 @@ test("an editor syncs originals and animation requests, then a publisher reviews
     });
   }
   await expect(button(page, "发布网站")).toHaveCount(0);
-  await page.getByRole("navigation", { name: "后台导航" }).getByText("读取最新版本").click();
+  await button(page, "退出").click();
+  await expect(page.getByLabel("GitHub Token")).toHaveValue("");
+  await page.reload();
+  await connect(page);
   await expect(button(page, "发布网站")).toBeVisible();
   await page.getByRole("button", { name: /^Agent 清单/ }).click();
   await expect(jobs.filter({ hasText: "制作动态" })).toHaveCount(2);
   await expect(jobs.filter({ hasText: "新增入镜" })).toHaveCount(2);
+  await command(page,"cases").click();
+  await cases(page).first().locator(".media").click();
+  await expect(page.getByLabel("动态封面")).toBeChecked();
+  await page.getByLabel("动态封面").uncheck();
+  await save(page);
+  await publish(page);
+  expect(decode(site.files.get("data/content.json")!).curation.motion[caseId]).toEqual({ hero });
 });
 
-test("a missing case stays on the checklist and a newer team revision blocks overwriting", async ({ page }) => {
+test("a missing case and required image survive publication of the checklist alone", async ({ page }) => {
   const state = await open(page);
   await command(page, "home").click();
   await command(page, "zone:drinks").click();
@@ -343,11 +342,14 @@ test("a missing case stays on the checklist and a newer team revision blocks ove
   await page.getByRole("button", { name: /^Agent 清单/ }).click();
   const task = page.locator(".task").filter({ hasText: "N011" }).filter({ hasText: "成片漏镜" });
   await expect(task).toContainText("必用 #3");
-  state.team.head = id();
-  await button(page, "同步团队草稿").click();
-  await expect(page.getByText(/仓库已有更新，未覆盖/)).toBeVisible();
-  await expect(task).toBeVisible();
-  expect(state.writes).toEqual([]);
+  await publish(page);
+  await command(page, "reload").click();
+  await expect(button(page, "发布网站")).toBeVisible();
+  await command(page,"sheet").first().click();
+  await expect(task).toContainText("必用 #3");
+  await button(page,"发布网站").click();
+  await expect(page.getByText(/没有需要发布的变更/)).toBeVisible();
+  expect(state.site.updates).toBe(1);
 });
 
 test("a new website revision stops publication before a single upload", async ({ page }) => {
@@ -405,34 +407,37 @@ test("timeline filters, legacy defaults, view switching, optimistic saves and co
   expect(timelineWrites).toHaveLength(2);
 });
 
-test("reloading another website edit preserves private work and flags overlapping cases", async ({ page }) => {
+test("published removal and restoration preserve the featured position across sessions", async ({ page }) => {
+  const state = await open(page, "cases/?id=N014");
+  await button(page, "删除案例").click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "移入回收站" }).click();
+  await publish(page);
+  const live = () => decode(state.site.files.get("data/content.json")!);
+  expect(live().featuredIds).not.toContain("N014");
+  const position = live().curation.restore.N014.idx.featured;
+  await command(page,"reload").click();
+  await expect(button(page,"发布网站")).toBeVisible();
+  await command(page,"filter:trash").click();
+  await command(page,"restore:N014").first().click();
+  await publish(page);
+  expect(live().featuredIds[position]).toBe("N014");
+  expect(live().curation).toBeUndefined();
+});
+
+test("unpublished case text and picks stay local even when publishing other changes", async ({ page }) => {
   const state = await open(page);
-  const row = cases(page).first();
-  const first = await row.getAttribute("data-id");
-  await row.locator(".media").click();
-  await page.locator('[data-field="b"]').fill("草稿中的品牌名");
+  await command(page,"new").click();
+  await page.getByLabel("品牌名").fill("本地未公开案例");
+  await page.getByLabel("茶饮", { exact: true }).check();
   await save(page);
-  await button(page, "同步团队草稿").click();
-  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
-  const live = structuredClone(content);
-  live.cases.find(c => c.id !== first && c.published)!.brandName = "同事的独立修改";
-  state.site.files.set("data/content.json", json(live));
-  state.site.head = id();
-  await button(page, "读取最新版本").click();
-  await expect(page.getByText(/已合并网站新版本/)).toBeVisible();
-  await expect(row).toContainText("草稿中的品牌名");
-  await button(page, "同步团队草稿").click();
-  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
-  live.cases.find(c => c.id === first)!.brandName = "同事修改了同一案例";
-  state.site.files.set("data/content.json", json(live));
-  state.site.head = id();
-  await button(page, "读取最新版本").click();
-  await expect(page.getByText(/网站和团队草稿都改动了/)).toContainText(first!);
-  await expect(button(page, "发布网站")).toHaveCount(0);
-  await expect(button(page, "同步团队草稿")).toHaveCount(0);
-  page.once("dialog", d => d.dismiss());
-  await button(page,"核对网站变更").click();
-  await expect(button(page,"核对网站变更")).toBeVisible();
-  expect(state.site.updates).toBe(0);
-  expect(state.team.updates).toBe(2);
+  await expect(page.locator("footer")).toContainText("仅留在本页");
+  await button(page,"首页编排").click();
+  await command(page,"zone:featured").click();
+  await dragFirstOverSecond(page,"home");
+  await publish(page);
+  expect(state.site.files.get("data/content.json")!.toString()).not.toContain("本地未公开案例");
+  await expect(page.getByText(/已提交 .*离开前请导出/)).toBeVisible();
+  page.once("dialog", dialog => dialog.dismiss());
+  await button(page,"退出").click();
+  await expect(button(page,"退出")).toBeVisible();
 });

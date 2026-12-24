@@ -154,8 +154,8 @@ try {
     if (error.code !== "ENOENT") throw error;
   });
   await addCompatibilityPages();
-  await run(process.execPath, [path.join(root, "scripts/team-admin/build.mjs"), path.join(output, "CHIM-team.mjs"),
-    path.join(output, "admin-version.json"), buildTarget]);
+  await writeFile(path.join(output, "admin-version.json"),
+    JSON.stringify({ revision: process.env.GITHUB_SHA || "local", target: buildTarget }) + "\n");
   await rm(path.join(root, "out"), { recursive: true, force: true });
   await mkdir(path.join(root, "out"), { recursive: true });
   await cp(output, path.join(root, "out"), { recursive: true });

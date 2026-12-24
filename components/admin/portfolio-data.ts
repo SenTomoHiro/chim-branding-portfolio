@@ -41,7 +41,7 @@ function updateRoles(item: PortfolioCase, old: PortfolioCase | undefined, c: Des
     const keep = old?.[poster] ?? !old?.[media];
     const active = old?.[animated] ?? (keep && screenings.delivered.includes(item.id));
     const replaced = c[r] !== source?.id || Boolean(c.explicit?.[r]);
-    // Animation requests stay private until a matching movie is delivered.
+    // Requests are recorded separately until a matching movie is delivered.
     // A gallery reorder alone keeps the old source and its independent poster.
     if (replaced || reordered) {
       item[media] = c[r];
