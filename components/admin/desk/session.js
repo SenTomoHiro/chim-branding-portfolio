@@ -1,3 +1,4 @@
+import { motionLocked } from "./motion.js";
 import original from "../../../app/(portfolio)/selection.json";
 import screen from "./screenings.json";
 import retired from "../../../data/retired-works.json";
@@ -78,6 +79,7 @@ function makeCatalog(content, asset, media) {
       originals = Object.create(null),
       posters = {},
       dyn = {},
+      available = {},
       initial = {};
     const mid = item.media
       .filter((m) => m.type === "image")
@@ -91,7 +93,9 @@ function makeCatalog(content, asset, media) {
       initial[r] = item[r + "MediaId"] || mid[n] || "";
       const keep = item[n ? "keepCurrentHeroPoster" : "keepCurrentCoverPoster"] ?? !item[r + "MediaId"];
       dyn[r] = item[r + "Animated"] ?? (keep && screen.delivered.includes(i));
-      if (keep && dyn[r] && screen.posters.includes(i))
+      available[r] = dyn[r] || (keep && screen.delivered.includes(i)) ||
+        (!!initial[r] && content.curation?.paused?.[i]?.[r] === initial[r]);
+      if (keep && available[r] && screen.posters.includes(i))
         posters[r] = asset("/motion/cases-r282/" + i + "-" + r + ".webp");
     }
     const stars = (screen.stars[i] || []).map((m) => mid.indexOf(m) + 1).filter(Boolean);
@@ -110,6 +114,8 @@ function makeCatalog(content, asset, media) {
       stars,
       initial,
       dyn,
+      available,
+      preferences: Object.fromEntries(roles.filter((r) => content.curation?.automatic?.[i]?.includes(r)).map((r) => [r, false])),
       requests: Object.fromEntries(
         roles
           .filter((r) => !dyn[r] && initial[r] && content.curation?.motion?.[i]?.[r] === initial[r])
@@ -124,11 +130,17 @@ function makeCatalog(content, asset, media) {
 }
 // The site repository is public. Only save references to existing cases and
 // images here. Never copy editor state, unpublished uploads or notes.
+const lockedIn = (groups, i) => motionLocked(ids.filter((k) => groups[k].includes(i)));
+const manualRole = (draft, cat, i, r) =>
+  draft.changes[i]?.dyn[r] ?? cat[i]?.preferences[r] ?? cat[i]?.requests[r] ?? cat[i]?.dyn[r] ?? false;
+
 function curation(content, draft, cat) {
   const live = new Set(content.cases.filter((c) => c.published).map((c) => c.id));
   const groups = {},
     picks = {},
     motion = {},
+    automatic = {},
+    paused = {},
     restore = {};
   for (const k of ids) {
     if (k === "featured") continue;
@@ -159,23 +171,54 @@ function curation(content, draft, cat) {
     if (!item.published) continue;
     const chosen = required(draft.picks[i]);
     if (Object.keys(chosen).length) picks[i] = chosen;
+    const locked = lockedIn(draft.groups, i);
     for (const [n, r] of roles.entries()) {
-      const requested = draft.changes[i]?.dyn[r] ?? cat[i]?.requests[r];
+      const manual = manualRole(draft, cat, i, r);
+      const requested = locked || manual;
       const keep = item[n ? "keepCurrentHeroPoster" : "keepCurrentCoverPoster"] ?? !item[r + "MediaId"];
       const active = item[r + "Animated"] ?? (keep && screen.delivered.includes(i));
+      if (!requested && !keep && cat[i]?.available[r] && !draft.changes[i]?.explicit?.[r] &&
+          cat[i].initial[r] === (item[r + "MediaId"] || images[n])) {
+        (paused[i] ??= {})[r] = cat[i].initial[r];
+      }
+      // The original selection already implies these requests. Don't manufacture
+      // a repository change just because the editor opened the existing site.
+      const implicit = !manual && !active && !draft.changes[i] && !content.curation?.automatic?.[i] &&
+        lockedIn(original, i);
+      if (implicit) continue;
+      if (locked && !manual) (automatic[i] ??= []).push(r);
       if (requested && !active) {
         motion[i] ??= {};
         motion[i][r] = item[r + "MediaId"] || images[n];
       }
     }
   }
-  if ([groups, picks, motion, restore].some((part) => Object.keys(part).length))
-    content.curation = { groups, picks, motion, restore };
+  if ([groups, picks, motion, automatic, paused, restore].some((part) => Object.keys(part).length))
+    content.curation = { groups, picks, motion, restore, ...(Object.keys(automatic).length ? { automatic } : {}),
+      ...(Object.keys(paused).length ? { paused } : {}) };
   else delete content.curation;
 }
 function publication(data, draft, order, cat) {
   validateDesk(draft, cat);
-  const next = publishedContent(data, draft, order);
+  const changes = { ...draft.changes };
+  for (const [i, c] of Object.entries(changes)) {
+    if (lockedIn(draft.groups, i))
+      changes[i] = { ...c, dyn: { cover: true, hero: true } };
+  }
+  const next = publishedContent(data, { ...draft, changes }, order);
+  // A placement alone can start or stop an existing film. Never reactivate
+  // a movie for a changed image, including an explicit poster replacement.
+  for (const [index, item] of next.content.cases.entries()) {
+    const i = item.id;
+    if (!item.published || !cat[i]) continue;
+    for (const r of roles) {
+      if (!cat[i].available[r] || changes[i]?.explicit?.[r] ||
+          (changes[i] && changes[i][r] !== cat[i].initial[r])) continue;
+      const wanted = lockedIn(draft.groups, i) || manualRole(draft, cat, i, r);
+      if (wanted !== cat[i].dyn[r])
+        next.content.cases[index] = { ...next.content.cases[index], [r + "Animated"]: wanted };
+    }
+  }
   curation(next.content, draft, cat);
   const localOnly = Object.entries(draft.changes).some(([i, c]) => !c.pub && !draft.removed.includes(i));
   const old = new Map(data.cases.map((c) => [c.id, c]));

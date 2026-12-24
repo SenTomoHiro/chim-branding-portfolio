@@ -1,3 +1,5 @@
+import { createBatch } from "./batch.js";
+import { motionLocked, motionWanted } from "./motion.js";
 import { pack } from "./pack.js";
 
 // All state is isolated to this mount. Credentials stay in the host's request closures.
@@ -11,7 +13,7 @@ export function mountDesk(root, platform) {
     submitted = false,
     lastMessage = "";
   const on = (node, name, handler) => node.addEventListener(name, handler, { signal: lifecycle.signal });
-  const delivered = (i, r) => !!cat[i]?.dyn[r];
+  const delivered = (i, r) => !!cat[i]?.available[r];
   const labels = {
     featured: "首页精选",
     showreel: "首屏影片",
@@ -69,7 +71,7 @@ export function mountDesk(root, platform) {
           pub: x.pub,
           cover: x.initial.cover,
           hero: x.initial.hero,
-          dyn: { ...x.dyn, ...x.requests },
+          dyn: { ...x.dyn, ...x.requests, ...x.preferences },
         }
       : {
           pub: false,
@@ -128,6 +130,8 @@ export function mountDesk(root, platform) {
   const exists = (i) => state.order.includes(i) && !state.removed.includes(i);
   const group = (k) => state.groups[k];
   const areas = (i) => zones.filter((k) => group(k).includes(i));
+  const desired = (i, c, r) => motionWanted(c, editor?.c === c ? editor.zs : areas(i), r);
+  const pendingRole = (i, c, r) => desired(i, c, r) && (!delivered(i, r) || anyChanged(c, i, r));
   const title = (c) => [c.b, c.p !== c.b ? c.p : ""].filter(Boolean).join(" · ") || "未命名案例";
   const name = (i) => title(activeItem(i));
   const statusOf = (i) =>
@@ -139,7 +143,7 @@ export function mountDesk(root, platform) {
   const allPhotos = (k, i) => shots[k]?.[i] || [];
   const filmMissing = (i, k) => !seen[k].includes(i) || (k === "showreel" && !seen.compact.includes(i));
   const anyChanged = (c, i, r) => c[r] !== record(i)[r] || !!c.explicit?.[r];
-  const poster = (i, c, r) => !!cat[i]?.posters[r] && !anyChanged(c, i, r) && !!c.dyn[r];
+  const poster = (i, c, r) => !!cat[i]?.posters[r] && !anyChanged(c, i, r) && desired(i, c, r);
   const unsaved = () => editor && editor.initial !== JSON.stringify([editor.c, editor.zs, editor.req]);
   // A cached page can outlive its responsive image filenames.
   root.addEventListener(
@@ -271,7 +275,7 @@ export function mountDesk(root, platform) {
     if (!Object.keys(state.picks[i]).length) delete state.picks[i];
   }
   function switchArea(i, k) {
-    if (!canEdit(i) || !validZone(activeItem(i), k)) return;
+    if (!canEdit(i) || (!group(k).includes(i) && !validZone(activeItem(i), k))) return;
     let a = group(k);
     if (a.includes(i)) {
       a.splice(a.indexOf(i), 1);
@@ -290,7 +294,7 @@ export function mountDesk(root, platform) {
         const orig = delivered(i, r),
           changed = anyChanged(c, i, r),
           source = c[r];
-        if (c.dyn[r] && (!orig || changed)) {
+        if (pendingRole(i, c, r)) {
           const action = !source ? "待选图" : orig ? "重做动态" : "制作动态";
           add(
             "motion",
@@ -307,7 +311,9 @@ export function mountDesk(root, platform) {
             source ? [source] : [],
             !source ? "blocked" : orig ? "remake" : "make",
           );
-        } else if (!c.dyn[r] && orig) {
+        } else if (desired(i, c, r) && !cat[i]?.dyn[r]) {
+          add("display", i, "恢复动态" + lab(r), "沿用原视频，无需重新制作。", r, [source], "resume");
+        } else if (!desired(i, c, r) && cat[i]?.dyn[r]) {
           add(
             "display",
             i,
@@ -317,7 +323,7 @@ export function mountDesk(root, platform) {
             source ? [source] : [],
             "disable",
           );
-        } else if (!c.dyn[r] && changed && cat[i]) {
+        } else if (!desired(i, c, r) && changed && cat[i]) {
           add(
             "display",
             i,
@@ -329,10 +335,9 @@ export function mountDesk(root, platform) {
           );
         }
       }
-      if (i === lead && !roles.some((r) => c.dyn[r] && delivered(i, r) && !anyChanged(c, i, r))) {
+      if (i === lead && !roles.some((r) => desired(i, c, r) && delivered(i, r) && !anyChanged(c, i, r))) {
         add("check", i, "关于页首屏 · 缺少视频",
-          c.dyn.hero || c.dyn.cover ? "动效交付前显示本案静帧，交付后优先使用 Hero。" :
-            "当前使用本案静帧。需要视频时，请先勾选动态 Hero 或动态封面。", "featured");
+          "动效交付前显示本案静帧，交付后优先使用 Hero。", "featured");
       }
       if (areas(i).length === 1 && areas(i)[0] === "featured")
         add("check", i, "待指定影片", "此案例只进了首页精选，请指定至少一条影片。", "featured");
@@ -430,8 +435,8 @@ export function mountDesk(root, platform) {
         orderedMediaIds: c.photos,
         coverMediaId: c.cover,
         heroMediaId: c.hero,
-        coverAnimated: c.dyn.cover,
-        heroAnimated: c.dyn.hero,
+        coverAnimated: desired(i, c, "cover"),
+        heroAnimated: desired(i, c, "hero"),
         keepCurrentCoverPoster: poster(i, c, "cover"),
         keepCurrentHeroPoster: poster(i, c, "hero"),
         status: statusOf(i),
@@ -449,6 +454,10 @@ export function mountDesk(root, platform) {
       removedFromLocalDraft: state.removed.filter((i) => cat[i]),
       libraryOrder: state.order.filter(exists),
       targets: state.groups,
+      motionTargets: Object.fromEntries(state.order.filter(canEdit).map((i) => {
+        const c = activeItem(i);
+        return [i, { cover: desired(i, c, "cover"), hero: desired(i, c, "hero"), locked: motionLocked(areas(i)) }];
+      })),
       requiredImages: state.picks,
       uploaded: Object.fromEntries(Object.keys(attached()).map((k) => [k, state.uploads[k]])),
       tasks: items.map((x) => ({ ...x, caseName: name(x.i) })),
@@ -530,7 +539,8 @@ export function mountDesk(root, platform) {
     editor = null;
     modal = null;
     imagePage = 0;
-    if (fresh || backPage !== "home") {
+    if (!fresh && backPage === "batch") view = "batch";
+    else if (fresh || backPage !== "home") {
       view = "cases";
       filter = "active";
       query = "";
@@ -563,7 +573,7 @@ export function mountDesk(root, platform) {
                 (filter === "active" ||
                   (filter === "live" && activeItem(i).pub) ||
                   (filter === "draft" && !activeItem(i).pub) ||
-                  (filter === "motion" && (c.dyn.hero || c.dyn.cover))))) &&
+                  (filter === "motion" && roles.some((r) => desired(i, c, r)))))) &&
         (!q || [i, c.b, c.p, c.h].join(" ").toLowerCase().includes(q))
       );
     });
@@ -603,8 +613,8 @@ export function mountDesk(root, platform) {
               ? "已选 · 漏镜"
               : "新增 · 待入镜"
           : c.p || i;
-    const pending = roles.filter((r) => c.dyn[r] && (!delivered(i, r) || anyChanged(c, i, r)));
-    const s = roles.filter((r) => c.dyn[r]).map(lab);
+    const pending = roles.filter((r) => pendingRole(i, c, r));
+    const s = roles.filter((r) => desired(i, c, r)).map(lab);
     const command = trash ? "restore:" + i : add ? "add:" + i : lib ? (can ? "open:" : "look:") + i : "pick:" + i;
     const imageLabel = trash ? "恢复" : add ? "加入" : lib ? (can ? "编辑" : "查看归档") : "查看编排";
     return (
@@ -662,7 +672,7 @@ export function mountDesk(root, platform) {
       ["active", "案例库", all.filter(canEdit).length],
       ["live", "展示", all.filter((i) => activeItem(i).pub).length],
       ["draft", "草稿", all.filter((i) => canEdit(i) && !activeItem(i).pub).length],
-      ["motion", "动态", all.filter((i) => canEdit(i) && roles.some((r) => activeItem(i).dyn[r])).length],
+      ["motion", "动态", all.filter((i) => canEdit(i) && roles.some((r) => desired(i, activeItem(i), r))).length],
       ["archived", "归档", all.filter((i) => cat[i]?.ret).length],
       ["trash", "回收站", state.removed.length],
     ];
@@ -692,7 +702,7 @@ export function mountDesk(root, platform) {
     );
   }
   function dual(i, c, r, inline = false) {
-    const dyn = c.dyn[r],
+    const dyn = desired(i, c, r),
       m = c[r],
       pos = c.photos.indexOf(m) + 1,
       existsMotion = delivered(i, r),
@@ -705,7 +715,7 @@ export function mountDesk(root, platform) {
           : changed
             ? "保存后重做"
             : "已有动效"
-      : existsMotion
+      : cat[i]?.dyn[r]
         ? "转为静态"
         : "静态展示";
     return (
@@ -724,7 +734,7 @@ export function mountDesk(root, platform) {
       '<label class="check"><input type="checkbox" data-motion="' +
       r +
       '"' +
-      checked(dyn) +
+      checked(dyn) + off(motionLocked(editor.zs)) +
       ">动态" +
       (r === "hero" ? " Hero" : "封面") +
       '</label><div class="mini ' +
@@ -809,7 +819,7 @@ export function mountDesk(root, platform) {
   function startEdit(i) {
     const c = record(i);
     const item = i ? cp(activeItem(i)) : c;
-    backPage = view === "home" ? "home" : view === "sheet" ? "sheet" : "cases";
+    backPage = ["home", "sheet", "batch"].includes(view) ? view : "cases";
     const q = i || idgen("C");
     editor = {
       id: q,
@@ -927,7 +937,7 @@ export function mountDesk(root, platform) {
       '</div></details><label class="check"><input type="checkbox" data-publish-case' +
       checked(c.pub) +
       '>发布时在网站展示此案例</label><span class="mini">不勾选时修改仅留在本页，发布后已上线的案例将下线。</span></section>' +
-      '<section class="mediafields stack"><div class="row between"><h2>封面与 Hero</h2><span class="mini">可分别勾选，保存后更新清单</span></div>' +
+      '<section class="mediafields stack"><div class="row between"><h2>封面与 Hero</h2><span class="mini">' + (motionLocked(zs) ? "首页已锁定两项动效" : "可分别勾选，保存后更新清单") + '</span></div>' +
       '<div class="drop" id="cm-drop"><input type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple id="cm-files" class="vis">' +
       btn("upload", "＋ 上传图片", "deep", off(busy)) +
       '<span class="mini">' +
@@ -936,7 +946,7 @@ export function mountDesk(root, platform) {
       '<div class="pair roles">' +
       roles.map((r) => dual(i, c, r)).join("") +
       "</div>" +
-      '<div><div class="row between"><h3>首页展示位置</h3><span class="mini">可选 · 与案例动效分开设置</span></div><div class="row mt">' +
+      '<div><div class="row between"><h3>首页展示位置</h3><span class="mini">移出全部位置后恢复原动效设置</span></div><div class="row mt">' +
       destinations(i, c, zs, true) +
       "</div></div></section></div>" +
       mediaEditor() +
@@ -1026,14 +1036,14 @@ export function mountDesk(root, platform) {
           "</div></section>"
         : "") +
       required +
-      '<section><div class="row between"><h3>案例动效</h3><span class="mini">仅此案例 · 各页面共用</span></div><div class="row mt">' +
+      '<section><div class="row between"><h3>案例动效</h3><span class="mini">' + (motionLocked(ks) ? "首页已锁定两项动效" : "可独立设置") + '</span></div><div class="row mt">' +
       roles
         .map(
           (r) =>
             '<label class="check"><input type="checkbox" data-quick="' +
             r +
             '"' +
-            checked(c.dyn[r]) +
+            checked(desired(i, c, r)) + off(motionLocked(ks)) +
             ">动态 " +
             lab(r) +
             "</label>",
@@ -1232,13 +1242,25 @@ export function mountDesk(root, platform) {
       "</div></section></div>"
     );
   }
+  const batch = createBatch({
+    root, rows: () => state.order.filter(i => canEdit(i) && activeItem(i).pub),
+    item: activeItem, areas, group, validZone, pending: pendingRole, toggle: switchArea,
+    changeItem, apply, render, labels, zones, roles, lab, title, btn, esc, off, press,
+    thumb: (i, c) => image(i, c.cover, "", poster(i, c, "cover") ? "cover" : "").replace("<img ", '<img loading="lazy" '),
+  });
+  let batchTop = 0;
   function render() {
+    const panel = root.querySelector(".batch-scroll");
+    if (panel) batchTop = panel.scrollTop;
+    const focused = view === "batch" ? document.activeElement : null;
+    const focusCmd = focused?.dataset?.cmd;
     if (drag) stopDrag();
     const a = tasks(),
       editing = !!editor;
     const top =
       '<header class="row top">' +
       btn("cases", "案例管理", "flat", press(view === "cases" || editing)) +
+      btn("batch", "批量编排", "flat", press(view === "batch")) +
       btn("home", "首页编排", "flat", press(view === "home")) +
       '<span class="storage right" data-storage></span>' +
       btn("undo", "撤销", "flat", off(!history.length || editing || modal)) +
@@ -1253,7 +1275,7 @@ export function mountDesk(root, platform) {
           ? library()
           : view === "home"
             ? home(a)
-            : sheet();
+            : view === "batch" ? batch.draw(a) : sheet();
     const footer =
       editor || modal
         ? ""
@@ -1272,6 +1294,12 @@ export function mountDesk(root, platform) {
         "</div>"
       : "";
     root.innerHTML = top + info + body + footer;
+    const scroll = root.querySelector(".batch-scroll");
+    if (scroll) {
+      scroll.scrollTop = batchTop;
+      if (focusCmd) root.querySelector('[data-cmd="' + CSS.escape(focusCmd) + '"]')?.focus({ preventScroll: true });
+      else if (focused?.id?.startsWith("batch-")) root.querySelector("#" + CSS.escape(focused.id))?.focus({ preventScroll: true });
+    }
     if (submitted) {
       for (const el of root.querySelectorAll(
         "button:not([data-cmd=reload],[data-cmd=sheet],[data-cmd=pack],[data-cmd=copy])",
@@ -1417,9 +1445,10 @@ export function mountDesk(root, platform) {
     editor = null;
     notice = "";
     if (cmd === "sheet") {
-      lastView = view === "home" ? "home" : "cases";
+      if (view !== "sheet") lastView = ["home", "batch"].includes(view) ? view : "cases";
       view = "sheet";
-    } else if (cmd === "home") selectCase(exists(focus) && group(zone).includes(focus) ? focus : group(zone)[0]);
+    } else if (cmd === "batch") view = "batch";
+    else if (cmd === "home") selectCase(exists(focus) && group(zone).includes(focus) ? focus : group(zone)[0]);
     else {
       view = "cases";
       gallery = false;
@@ -1444,7 +1473,11 @@ export function mountDesk(root, platform) {
   }
   on(root, "input", (e) => {
     const el = e.target;
-    if (el.id === "cm-find") {
+    if (el.id === "batch-search") {
+      const cursor = el.selectionStart;
+      batch.update(el.id, el.value);
+      root.querySelector("#batch-search")?.setSelectionRange(cursor, cursor);
+    } else if (el.id === "cm-find") {
       query = el.value;
       page = 0;
       const cursor = el.selectionStart;
@@ -1460,6 +1493,7 @@ export function mountDesk(root, platform) {
   on(root, "change", (e) => {
     if (submitted || submitting) return;
     const el = e.target;
+    if (el.tagName === "SELECT" && batch.update(el.id, el.value)) return;
     if (el.id === "cm-files") {
       void readImages(el.files);
       return;
@@ -1471,6 +1505,7 @@ export function mountDesk(root, platform) {
       render();
     }
     if (el.dataset.quick) {
+      if (motionLocked(areas(focus))) return render();
       const c = cp(activeItem(focus)),
         r = el.dataset.quick;
       if (!c[r]) {
@@ -1485,7 +1520,9 @@ export function mountDesk(root, platform) {
     if (!editor) return;
     const c = editor.c;
     if (el.hasAttribute("data-publish-case")) c.pub = el.checked;
-    else if (el.dataset.motion) c.dyn[el.dataset.motion] = el.checked;
+    else if (el.dataset.motion) {
+      if (!motionLocked(editor.zs)) c.dyn[el.dataset.motion] = el.checked;
+    }
     else if (el.dataset.field === "t") {
       c.t = el.value;
       c.c = c.t === "photography" ? [] : [...record(editor.id).c];
@@ -1541,7 +1578,8 @@ export function mountDesk(root, platform) {
       }
       return;
     }
-    if (["cases", "home", "sheet"].includes(cmd)) return guard(cmd);
+    if (["cases", "home", "batch", "sheet"].includes(cmd)) return guard(cmd);
+    if (view === "batch" && !modal && batch.command(cmd, v, w, e.shiftKey)) return;
     if (cmd === "cancel") return guard(backPage);
     if (cmd === "back") return goto(lastView);
     if (cmd === "copy") {
@@ -1575,6 +1613,7 @@ export function mountDesk(root, platform) {
     }
     if (cmd === "undo" && history.length) {
       state = history.pop();
+      batch.reset();
       locationId = "";
       notice = "已撤销上一步";
       gallery = false;

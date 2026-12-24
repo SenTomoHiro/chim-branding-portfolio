@@ -245,8 +245,10 @@ test("one token publishes originals and preserves animation requests across logi
   })));
   await page.locator("#cm-files").setInputFiles(images);
   await expect(page.locator('[data-sort="media"]')).toHaveCount(2);
-  await page.getByLabel("动态封面").check();
-  await page.getByLabel("动态 Hero").check();
+  for (const name of ["动态封面", "动态 Hero"]) {
+    await expect(page.getByLabel(name)).toBeChecked();
+    await expect(page.getByLabel(name)).toBeDisabled();
+  }
   await dragFirstOverSecond(page, "media");
   await expect(command(page, "source:cover")).toContainText("图 2");
   await expect(command(page, "source:hero")).toContainText("图 1");
@@ -310,7 +312,12 @@ test("one token publishes originals and preserves animation requests across logi
   await command(page,"cases").click();
   await cases(page).first().locator(".media").click();
   await expect(page.getByLabel("动态封面")).toBeChecked();
-  await page.getByLabel("动态封面").uncheck();
+  await expect(page.getByLabel("动态封面")).toBeDisabled();
+  await command(page, "assign:featured").click();
+  await expect(page.getByLabel("动态 Hero")).toBeDisabled();
+  await command(page, "assign:showreel").click();
+  await expect(page.getByLabel("动态封面")).not.toBeChecked();
+  await page.getByLabel("动态 Hero").check();
   await save(page);
   await publish(page);
   expect(decode(site.files.get("data/content.json")!).curation.motion[caseId]).toEqual({ hero });
@@ -418,4 +425,131 @@ test("first featured case without motion prompts an about film check and follows
   await command(page, "sheet").first().click();
   await expect(page.locator(".task").filter({hasText:"关于页首屏"})).toHaveCount(0);
   expect(state.writes).toEqual([]);
+});
+
+test("batch positions lock both roles, skip mismatches, preserve order and undo as a unit", async ({page}) => {
+  const state = await open(page);
+  const click = (name:string) => command(page,name).first().click();
+  await click("batch");
+  await expect(page.locator("[data-batch-id]")).toHaveCount(61);
+  await expect(command(page,"cell:N011:cover")).toBeDisabled();
+  await expect(command(page,"cell:N013:drinks")).toHaveCount(0);
+  await click("choose:N013");
+  await click("choose:N005");
+  await click("target:featured");
+  await click("target:drinks");
+  await expect(command(page,"apply-batch")).toHaveText("应用到 2 案");
+  await expect(page.locator(".batch-actions")).toContainText("跳过 1");
+  await click("apply-batch");
+  await expect(command(page,"cell:N013:featured")).toHaveText(/27$/);
+  await expect(command(page,"cell:N005:featured")).toHaveText(/28$/);
+  await expect(command(page,"cell:N005:drinks")).toHaveText(/12$/);
+  for (const id of ["N013","N005"]) for (const role of ["cover","hero"]) {
+    await expect(command(page,"cell:"+id+":"+role)).toBeDisabled();
+    await expect(command(page,"cell:"+id+":"+role)).toHaveAttribute("aria-pressed","true");
+  }
+  await click("sheet");
+  await expect(page.locator(".task").filter({hasText:"制作动态"}).filter({hasText:"N013"})).toHaveCount(2);
+  await expect(page.locator(".task").filter({hasText:"制作动态"}).filter({hasText:"N005"})).toHaveCount(2);
+  await click("back");
+  await click("undo");
+  for (const cmd of ["cell:N013:featured","cell:N005:featured","cell:N005:drinks","cell:N005:hero"])
+    await expect(command(page,cmd)).toHaveAttribute("aria-pressed","false");
+  expect(state.writes).toEqual([]);
+});
+
+test("manual role preferences survive adding and removing the last category across logins", async ({page}) => {
+  const state = await open(page);
+  const click = (c:string) => command(page,c).first().click();
+  const live = () => decode(state.site.files.get("data/content.json")!);
+  await click("batch");
+  await click("cell:N013:hero");
+  await click("cell:N013:food");
+  await expect(command(page,"cell:N013:cover")).toBeDisabled();
+  await publish(page);
+  expect(Object.keys(live().curation.motion.N013).sort()).toEqual(["cover","hero"]);
+  expect(live().curation.groups.food.at(-1)).toBe("N013");
+  expect(live().featuredIds).toBeUndefined();
+  await click("reload");
+  await click("home");
+  await click("zone:food");
+  await click("pick:N013");
+  await expect(page.locator('[data-quick="cover"]')).toBeDisabled();
+  await click("toggle:food");
+  await expect(page.locator('[data-quick="cover"]')).not.toBeChecked();
+  await expect(page.locator('[data-quick="hero"]')).toBeChecked();
+  await publish(page);
+  expect(Object.keys(live().curation.motion.N013)).toEqual(["hero"]);
+  await click("reload");
+  await click("batch");
+  await click("open:N013");
+  await expect(page.getByLabel("动态封面")).not.toBeChecked();
+  await expect(page.getByLabel("动态 Hero")).toBeChecked();
+  await page.getByLabel("动态封面").check();
+  await page.getByLabel("动态 Hero").uncheck();
+  await save(page);
+  await expect(command(page, "cell:N013:cover")).toHaveAttribute("aria-pressed","true");
+  await expect(command(page, "cell:N013:hero")).toHaveAttribute("aria-pressed","false");
+});
+
+test("mobile filters, selection and batch motion preserve locked roles and support undo", async ({page}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const state = await open(page);
+  const click = (c:string) => command(page,c).first().click();
+  await click("batch");
+  for (const key of ["category","filter"]) {
+    expect((await page.locator("#batch-"+key).boundingBox())!.width).toBeGreaterThan(85);
+  }
+  await page.locator("#batch-category").selectOption("drinks");
+  await page.locator("#batch-filter").selectOption("motion");
+  await expect(page.locator("[data-batch-id]")).toHaveCount(0);
+  await page.locator("#batch-filter").selectOption("");
+  await page.locator("#batch-search").fill("N005");
+  await click("choose-all");
+  await page.locator("#batch-search").fill("N014");
+  await click("choose:N014");
+  await page.locator("#batch-mode").selectOption("on");
+  await click("target:cover");
+  await expect(command(page,"apply-batch")).toContainText("1 案");
+  await click("apply-batch");
+  await expect(command(page,"cell:N014:cover")).toBeDisabled();
+  await page.locator("#batch-search").fill("N005");
+  await expect(command(page,"cell:N005:cover")).toHaveAttribute("aria-pressed","true");
+  await expect(command(page,"cell:N005:hero")).toHaveAttribute("aria-pressed","false");
+  await click("undo");
+  await expect(command(page,"cell:N005:cover")).toHaveAttribute("aria-pressed","false");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+  expect(state.writes).toEqual([]);
+});
+
+test("a disabled film can resume across sessions but replacing its picture queues a remake", async ({page}) => {
+  const state = await open(page);
+  const click = (c:string) => command(page,c).first().click();
+  const live = () => decode(state.site.files.get("data/content.json")!);
+  const tone = () => live().cases.find((c:{id:string})=>c.id==="N011");
+  await click("batch");
+  await click("cell:N011:drinks");
+  await click("cell:N011:cover");
+  await publish(page);
+  expect(tone().coverAnimated).toBe(false);
+  await click("reload");
+  await click("batch");
+  await click("cell:N011:drinks");
+  await click("sheet");
+  const jobs = page.locator(".task").filter({hasText:"N011"});
+  await expect(jobs.filter({hasText:"恢复动态封面"})).toHaveCount(1);
+  await publish(page);
+  expect(tone().coverAnimated).toBe(true);
+  await click("reload");
+  await click("batch");
+  await click("open:N011");
+  await click("source:cover");
+  await click("photo:3");
+  await save(page);
+  await click("sheet");
+  await expect(jobs.filter({hasText:"重做动态封面"})).toHaveCount(1);
+  await publish(page);
+  expect(tone().coverAnimated).toBe(false);
+  expect(live().curation.motion.N011.cover).toBe(tone().coverMediaId);
+  expect(live().curation.paused?.N011).toBeUndefined();
 });
