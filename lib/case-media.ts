@@ -6,21 +6,28 @@ export function getRoleImages(media: CaseMedia[]) {
 }
 
 export function getCaseCover(item: PortfolioCase) {
-  return getRoleImages(item.media).cover;
+  return item.media.find(asset => asset.type === "image" && asset.id === item.coverMediaId)
+    ?? getRoleImages(item.media).cover;
 }
 
 export function getCaseHero(item: PortfolioCase) {
-  return getRoleImages(item.media).hero;
+  return item.media.find(asset => asset.type === "image" && asset.id === item.heroMediaId)
+    ?? getRoleImages(item.media).hero;
+}
+
+function bodyExclusions(item: PortfolioCase) {
+  if (item.bodyExcludedMediaIds) return new Set(item.bodyExcludedMediaIds);
+  const { cover, hero } = getRoleImages(item.media);
+  return new Set([cover?.id, hero?.id]);
 }
 
 export function getCaseBodyMedia(item: PortfolioCase): CaseMedia[] {
-  const { cover, hero } = getRoleImages(item.media);
-  return item.media.filter((asset) => asset.id !== cover?.id && asset.id !== hero?.id);
+  const excluded = bodyExclusions(item);
+  return item.media.filter(asset => !excluded.has(asset.id));
 }
 
 export function replaceCaseBodyMedia(item: PortfolioCase, bodyMedia: CaseMedia[]): CaseMedia[] {
-  const { cover, hero } = getRoleImages(item.media);
-  const roleIds = new Set([cover?.id, hero?.id].filter((id): id is string => Boolean(id)));
+  const roleIds = bodyExclusions(item);
   const remaining = [...bodyMedia];
   const merged = item.media.flatMap((asset) => roleIds.has(asset.id) ? [asset] : remaining.length ? [remaining.shift()!] : []);
   return [...merged, ...remaining];

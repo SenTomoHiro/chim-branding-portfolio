@@ -1,6 +1,6 @@
 import { assetPath, canonicalUrl } from "@/lib/site-path";
-import { works } from "../catalog";
-import { workPath, workRedirects } from "./paths";
+import { works, workRedirects } from "../catalog";
+import { workPath } from "./paths";
 import { WorkUnavailable } from "./unavailable";
 
 export const metadata = {

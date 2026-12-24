@@ -2,11 +2,29 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import content from "../../data/content.json";
 import cues from "../../app/(portfolio)/motion/cues.json";
+import { caseMotion } from "../../app/(portfolio)/motion/revision";
+import type { ContentData } from "../../lib/types";
 
 describe("portfolio motion", () => {
-  it("covers both slots of each live work and excludes retired cases", () => {
-    const expected = content.cases.filter(item => item.published).flatMap(({ id }) => [id + "-0", id + "-1"]);
-    expect(Object.keys(cues).sort()).toEqual(expected.sort());
+  it("keeps both legacy cues together independently of publication status", () => {
+    const ids = new Set(Object.keys(cues).map(key => key.slice(0, -2)));
+    expect(ids.size).toBeGreaterThan(0);
+    for (const id of ids) {
+      expect(content.cases.some(item => item.id === id), id).toBe(true);
+      expect(cues).toHaveProperty(id + "-0");
+      expect(cues).toHaveProperty(id + "-1");
+    }
+  });
+
+  it("publishes only the delivered roles of each public work", () => {
+    for (const item of (content as ContentData).cases.filter(item => item.published)) {
+      for (const role of ["cover", "hero"] as const) {
+        const motion = caseMotion(item, role);
+        const active = item[`${role}Animated`];
+        if (active !== undefined) expect(!!motion, item.id + "/" + role).toBe(active);
+        if (motion) expect(existsSync(`public/motion/cases-r282/${item.id}-${role}.mp4`)).toBe(true);
+      }
+    }
   });
 
   it("keeps cutout coordinates inside the corresponding source", () => {

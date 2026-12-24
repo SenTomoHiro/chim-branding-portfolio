@@ -33,7 +33,8 @@ const cases = content.cases.filter(item => item.published);
 const result = {};
 const targetBytes = 14500;
 async function bake(item) {
-  const images = item.media.filter(image => image.type === "image");
+  const selectedCover = item.media.find(image => image.type === "image" && image.id === item.coverMediaId);
+  const images = selectedCover ? [selectedCover] : item.media.filter(image => image.type === "image");
   const cover = images[0].src;
   const old = previous[item.id];
   const portrait = item.id === "L013" || item.id === "L014";

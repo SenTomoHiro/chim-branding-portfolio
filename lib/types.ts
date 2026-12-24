@@ -59,12 +59,22 @@ export type PortfolioCase = {
   categories: CaseCategory[];
   primaryIndustry: string;
   media: CaseMedia[];
+  coverMediaId?: string;
+  heroMediaId?: string;
+  // Pin the original non-body artwork independently from the current display roles.
+  bodyExcludedMediaIds?: string[];
+  coverAnimated?: boolean;
+  heroAnimated?: boolean;
+  keepCurrentCoverPoster?: boolean;
+  keepCurrentHeroPoster?: boolean;
+  libraryRank?: number;
   published: boolean;
   includeInPortfolioPdf: boolean;
 };
 
 export type ContentData = {
   cases: PortfolioCase[];
+  featuredIds?: string[];
   defaultOrder: string[];
   photographyCaseOrder: string[];
 };

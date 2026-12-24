@@ -1,0 +1,915 @@
+#chim-desk {
+  --paper: light-dark(#fff, #1e201f);
+  --ink: light-dark(#1b201d, #f3f4ee);
+  --sub: light-dark(#666c65, #b2b8b1);
+  --bg: light-dark(#f5f6f3, #282b28);
+  --line: light-dark(#e2e5df, #42463f);
+  --red: light-dark(#ab371a, #ffb591);
+  --soft: light-dark(#fff1e8, #482c20);
+  --green: light-dark(#116241, #a3ebca);
+  --mint: light-dark(#e1f3e8, #204937);
+  --deep: light-dark(#164634, #d2ffde);
+  --light: light-dark(#fff, #133521);
+  --shade: light-dark(#1c2d2229, #0009);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: clip;
+  position: relative;
+  font:
+    13px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+  letter-spacing: 0;
+  container-type: inline-size;
+  min-width: 0;
+}
+#chim-desk * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#chim-desk :is(h1, h2, h3, p, small, form, figure, fieldset) {
+  margin: 0;
+  color: inherit;
+  letter-spacing: normal;
+}
+#chim-desk h1 {
+  font-size: 22px;
+  font-weight: 640;
+  letter-spacing: -0.6px;
+  line-height: 1.35;
+}
+#chim-desk h2 {
+  font-size: 15px;
+  font-weight: 620;
+}
+#chim-desk h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+#chim-desk :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+#chim-desk :is(input:not([type="checkbox"], [type="file"]), select, textarea) {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  max-width: 100%;
+  background: var(--paper);
+}
+#chim-desk input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--deep);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  appearance: auto;
+}
+#chim-desk button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+  padding: 7px 12px;
+  min-height: 33px;
+  border-radius: 7px;
+  background: var(--paper);
+  max-width: 100%;
+  border: 1px solid var(--line);
+  white-space: normal;
+}
+#chim-desk :is(button, select, label:has(input[type="checkbox"])):not(:disabled) {
+  cursor: var(--cm-cursor, pointer);
+}
+#chim-desk button:disabled {
+  opacity: 0.4;
+}
+#chim-desk button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+#chim-desk :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+#chim-desk button.flat {
+  background: transparent;
+  border-color: transparent;
+  padding: 6px 9px;
+}
+#chim-desk button.on,
+#chim-desk button[aria-pressed="true"] {
+  background: var(--bg);
+  font-weight: 600;
+  border-color: var(--line);
+  color: var(--ink);
+}
+#chim-desk button.main {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  font-weight: 550;
+}
+#chim-desk button.deep {
+  color: var(--light);
+  background: var(--deep);
+  border-color: var(--deep);
+}
+#chim-desk button.line {
+  min-height: 26px;
+  padding: 3px 7px;
+  font-size: 12px;
+}
+#chim-desk button.danger {
+  color: var(--red);
+}
+#chim-desk button.alert {
+  background: var(--soft);
+  border-color: var(--soft);
+  color: var(--red);
+}
+#chim-desk .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#chim-desk .between {
+  justify-content: space-between;
+}
+#chim-desk .right {
+  margin-left: auto;
+}
+#chim-desk .top {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+#chim-desk .wordmark {
+  display: none;
+}
+#chim-desk .mini {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 400;
+}
+#chim-desk .tiny {
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 400;
+}
+#chim-desk .count {
+  padding: 0 6px;
+  min-width: 18px;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 560;
+}
+#chim-desk .warning {
+  color: var(--red);
+}
+#chim-desk .success {
+  color: var(--green);
+}
+#chim-desk .pipe {
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 5px;
+}
+#chim-desk .pad {
+  padding: 20px;
+}
+#chim-desk .stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+#chim-desk .mt {
+  margin-top: 12px;
+}
+#chim-desk .space {
+  margin-top: 18px;
+}
+#chim-desk .bottom {
+  min-height: 0;
+  margin: 0;
+  color: var(--ink);
+  padding: 11px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+#chim-desk .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+#chim-desk .tile {
+  position: relative;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-wrap: anywhere;
+}
+#chim-desk .tile .media {
+  width: 100%;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  border: 0;
+  border-radius: 8px;
+  aspect-ratio: 1.59;
+  background: var(--bg);
+  touch-action: pan-y;
+  cursor: grab;
+}
+#chim-desk .tile button.media:hover,
+#chim-desk .tile.selected button.media {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+#chim-desk .tile.issue .media {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+#chim-desk .thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--bg);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+#chim-desk .thumb.fit {
+  object-fit: contain;
+}
+#chim-desk .blank {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--sub);
+  font-size: 12px;
+  background: var(--bg);
+}
+#chim-desk .pin {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 11px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+#chim-desk .flag {
+  font-size: 11px;
+  background: var(--mint);
+  color: var(--green);
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+  font-weight: 500;
+}
+#chim-desk .warn {
+  background: var(--soft);
+  color: var(--red);
+}
+#chim-desk .tile .meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 8px;
+}
+#chim-desk .tile .title {
+  font-size: 14px;
+  font-weight: 610;
+  line-height: 1.35;
+  display: block;
+}
+#chim-desk .tile .cap {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 4px;
+  line-height: 1.44;
+}
+#chim-desk .tile .cap.warn {
+  background: transparent;
+  color: var(--red);
+}
+#chim-desk .tile .meta button {
+  flex-shrink: 0;
+}
+#chim-desk .tile .buttons {
+  gap: 5px;
+  margin-top: 6px;
+}
+#chim-desk .segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#chim-desk .segment button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#chim-desk .search {
+  flex: 1 1 140px;
+  max-width: 250px !important;
+}
+#chim-desk .bottom button {
+  background: var(--paper);
+}
+#chim-desk .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  align-items: stretch;
+}
+#chim-desk .split .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+#chim-desk .split aside {
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+#chim-desk .split aside section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#chim-desk .split .title {
+  font-size: 13px;
+}
+#chim-desk .panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+  background: var(--paper);
+}
+#chim-desk .editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  gap: 22px;
+}
+#chim-desk .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+}
+#chim-desk label.field {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--sub);
+}
+#chim-desk .field :is(input, select, textarea) {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+#chim-desk textarea {
+  resize: vertical;
+  min-height: 61px;
+}
+#chim-desk .check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.45;
+  min-height: 29px;
+}
+#chim-desk .roles {
+  gap: 11px;
+}
+#chim-desk .rolebox {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: hidden;
+  padding: 8px;
+}
+#chim-desk .rolebox.active {
+  border-color: var(--deep);
+}
+#chim-desk .rolebox .picture {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg);
+  display: block;
+}
+#chim-desk .rolebox .check {
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 4px;
+}
+#chim-desk .rolebox .mini {
+  font-size: 11px;
+}
+#chim-desk .tag {
+  border-radius: 20px;
+  padding: 5px 10px;
+  min-height: 30px;
+  font-size: 12px;
+}
+#chim-desk .tag[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--light);
+}
+#chim-desk .zone {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 5px;
+}
+#chim-desk .zone button {
+  font-size: 12px;
+}
+#chim-desk .tip {
+  font-size: 12px;
+  padding: 10px;
+  border-radius: 7px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#chim-desk .old {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+  margin: 10px 0 6px;
+}
+#chim-desk .photos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+#chim-desk .photos .tile button.media {
+  aspect-ratio: 1.36;
+  background: var(--paper);
+}
+#chim-desk .photos .tile button.media span.thumb {
+  background-size: var(--atlas-size);
+}
+#chim-desk .photos .pin {
+  left: 4px;
+  top: 4px;
+  font-size: 10px;
+  padding: 1px 4px;
+}
+#chim-desk .photos .checked {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: var(--deep);
+  color: var(--light);
+  border-radius: 5px;
+  font-size: 11px;
+  padding: 1px 5px;
+}
+#chim-desk .photos .tile .cap {
+  font-size: 11px;
+  margin-top: 4px;
+}
+#chim-desk .photos .tile .mark {
+  background: var(--mint);
+  color: var(--green);
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+#chim-desk .photos.picker {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#chim-desk .photos.picker .media {
+  cursor: var(--cm-cursor, pointer);
+}
+#chim-desk .drop {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 8px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  border-radius: 8px;
+}
+#chim-desk .drop.over {
+  outline: 2px solid var(--green);
+  background: var(--mint);
+}
+#chim-desk .task {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+#chim-desk .task .preview {
+  overflow: hidden;
+  border-radius: 7px;
+  aspect-ratio: 1.6;
+  background: var(--bg);
+}
+#chim-desk .task .preview .thumb {
+  object-fit: contain;
+}
+#chim-desk .task .body {
+  margin-top: 6px;
+  font-size: 13px;
+}
+#chim-desk .brief {
+  width: 100%;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+#chim-desk .pending {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 5px;
+  background: var(--soft);
+  color: var(--red);
+  border-radius: 4px;
+}
+#chim-desk .flying {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0.97;
+  box-shadow:
+    0 13px 32px var(--shade),
+    0 2px 6px var(--shade);
+  overflow: hidden;
+  border-radius: 9px;
+  outline: 3px solid var(--paper);
+  will-change: transform;
+  background: var(--paper);
+  left: 0;
+  top: 0;
+}
+#chim-desk .flying .pin {
+  left: auto;
+  right: 7px;
+  top: auto;
+  bottom: 7px;
+  background: var(--deep);
+  color: var(--light);
+  font-weight: 600;
+}
+#chim-desk .ghost {
+  opacity: 0.26;
+}
+#chim-desk .drop-target .media:after {
+  content: attr(data-landing);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--mint);
+  color: var(--green);
+  border: 2px dashed var(--green);
+  border-radius: 7px;
+}
+#chim-desk .drop-target .media:before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--deep);
+  z-index: 1;
+}
+#chim-desk .drop-target.forward .media:before {
+  left: auto;
+  right: 1px;
+}
+#chim-desk.dragging,
+#chim-desk.dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+#chim-desk .grip {
+  touch-action: none;
+  cursor: grab;
+  display: inline-block;
+}
+#chim-desk .confirm {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 18px;
+  border-radius: 10px;
+  max-width: 530px;
+  margin: 20px auto;
+  overflow-wrap: anywhere;
+}
+#chim-desk .empty {
+  padding: 28px 10px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+}
+#chim-desk .actionbar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+#chim-desk .vis {
+  display: none !important;
+}
+#chim-desk .minis {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+#chim-desk .minis .thumb {
+  width: 45px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+#chim-desk .sep {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#chim-desk .stretch {
+  width: 100%;
+}
+#chim-desk .nowrap {
+  flex-wrap: nowrap;
+}
+#chim-desk .storage {
+  font-size: 11px;
+  color: var(--sub);
+}
+#chim-desk .storage.error {
+  color: var(--red);
+}
+#chim-desk details summary {
+  cursor: var(--cm-cursor, pointer);
+  font-size: 12px;
+  color: var(--sub);
+}
+#chim-desk summary + div {
+  margin-top: 10px;
+}
+@container (min-width:1120px) {
+  #chim-desk .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #chim-desk .split .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width:850px) {
+  #chim-desk .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #chim-desk .pad {
+    padding: 15px;
+  }
+  #chim-desk .split {
+    grid-template-columns: minmax(0, 1fr) 286px;
+  }
+  #chim-desk .split aside {
+    padding: 13px;
+  }
+  #chim-desk .editor {
+    gap: 14px;
+  }
+  #chim-desk .top {
+    padding: 12px 14px;
+  }
+  #chim-desk .photos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #chim-desk .split .grid {
+    gap: 13px 9px;
+  }
+  #chim-desk .split .title {
+    font-size: 12px;
+  }
+  #chim-desk .wordmark {
+    margin-right: 5px;
+  }
+}
+@container (max-width:670px) {
+  #chim-desk .split,
+  #chim-desk .editor {
+    grid-template-columns: 1fr;
+  }
+  #chim-desk .split aside {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  #chim-desk .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+  #chim-desk .photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #chim-desk .task {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 10px;
+  }
+  #chim-desk .task button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  #chim-desk .wordmark {
+    font-size: 16px;
+  }
+  #chim-desk .storage {
+    display: none;
+  }
+  #chim-desk .search {
+    max-width: 100% !important;
+  }
+  #chim-desk .pad,
+  #chim-desk .actionbar,
+  #chim-desk .bottom {
+    min-height: 0;
+    margin: 0;
+    color: var(--ink);
+    padding: 13px;
+  }
+  #chim-desk .tile .title {
+    font-size: 13px;
+  }
+  #chim-desk .pin {
+    left: 4px;
+    top: 5px;
+  }
+  #chim-desk .top {
+    gap: 4px;
+  }
+  #chim-desk .top button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  #chim-desk .zone {
+    padding: 10px;
+  }
+  #chim-desk .top .pipe {
+    display: none;
+  }
+  #chim-desk .panel {
+    padding: 12px;
+  }
+  #chim-desk .old {
+    max-width: 320px;
+  }
+  #chim-desk .grid .tile .meta {
+    flex-wrap: wrap;
+  }
+  #chim-desk .tile .cap {
+    font-size: 11px;
+  }
+  #chim-desk .rolebox .check {
+    font-size: 12px;
+  }
+  #chim-desk .rolebox {
+    padding: 6px;
+  }
+  #chim-desk .editor .fields {
+    order: 0;
+  }
+  #chim-desk .editor .mediafields {
+    order: 1;
+  }
+  #chim-desk h1 {
+    font-size: 19px;
+  }
+}
+@container (max-width:410px) {
+  #chim-desk .wordmark {
+    width: 100%;
+  }
+  #chim-desk .top .right {
+    margin-left: 0;
+  }
+  #chim-desk .photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #chim-desk .segment button {
+    padding: 5px;
+  }
+  #chim-desk .tile .buttons {
+    gap: 3px;
+  }
+  #chim-desk .split .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #chim-desk .rolebox .mini {
+    font-size: 10px;
+  }
+}
+@media (pointer: coarse) {
+  #chim-desk button,
+  #chim-desk button.line,
+  #chim-desk .check,
+  #chim-desk .tag {
+    min-height: 43px;
+  }
+  #chim-desk .grip {
+    padding: 9px;
+  }
+  #chim-desk input,
+  #chim-desk .field :is(input, select, textarea),
+  #chim-desk select {
+    font-size: 16px;
+  }
+}
+
+#chim-desk .session {
+  padding: 10px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+#chim-desk .session button {
+  font-size: 12px;
+}
+#chim-desk .tip button {
+  margin-left: 8px;
+}
+#chim-desk > .tip {
+  padding: 12px 20px;
+  overflow-wrap: anywhere;
+}
+#chim-desk .session .mini {
+  overflow-wrap: anywhere;
+}
+#chim-desk button:disabled {
+  cursor: default;
+}
+@media (max-width: 670px) {
+  #chim-desk .session {
+    padding: 10px;
+  }
+  #chim-desk .session .right {
+    margin-left: 0;
+  }
+  #chim-desk .storage {
+    display: block;
+    order: 4;
+  }
+}
+#chim-desk .top .storage {
+  margin-left: auto;
+}
+#chim-desk .tip button {
+  color: var(--ink);
+}
+#chim-desk .top .storage:empty {
+  display: none;
+}
+
+#chim-desk button.publish {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--sub);
+  margin-left: 12px;
+}
+@media (max-width: 670px) {
+  #chim-desk .session {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+  #chim-desk .session .mini.right {
+    text-align: right;
+  }
+  #chim-desk .session button {
+    margin: 0;
+    min-height: 42px;
+  }
+}

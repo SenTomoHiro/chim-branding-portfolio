@@ -60,7 +60,8 @@ async function addCompatibilityPages() {
     const html = await readFile(path.join(output, route, "index.html"), "utf8");
     if (!html.includes("<html")) throw new Error(`Missing exported page: /${route}`);
     const id = /^work\/([^/]+)\/$/.exec(route)?.[1];
-    const destination = retired.get(id) ?? `/${route}`;
+    const redirect = retired.get(id);
+    const destination = redirect && !routes.includes(redirect.slice(1)) ? "/works/" : (redirect ?? `/${route}`);
     const target = `${basePath}${destination}`;
     const canonical = `${siteURL}${destination}`;
     const directory = path.join(output, "site-next", route);
@@ -153,6 +154,8 @@ try {
     if (error.code !== "ENOENT") throw error;
   });
   await addCompatibilityPages();
+  await run(process.execPath, [path.join(root, "scripts/team-admin/build.mjs"), path.join(output, "CHIM-team.mjs"),
+    path.join(output, "admin-version.json"), buildTarget]);
   await rm(path.join(root, "out"), { recursive: true, force: true });
   await mkdir(path.join(root, "out"), { recursive: true });
   await cp(output, path.join(root, "out"), { recursive: true });

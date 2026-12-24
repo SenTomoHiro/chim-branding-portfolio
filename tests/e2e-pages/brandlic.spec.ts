@@ -1,16 +1,22 @@
 import { expect, test } from "@playwright/test";
+import { projectsForFilter } from "../../app/(portfolio)/works/filters";
+import { getPublishedCases } from "../../lib/sort-cases";
+import type { ContentData } from "../../lib/types";
 
 const base = "/chim-branding-portfolio";
 
-test("works filters, pagination and return from a detail keep the same project in view", async ({ page }) => {
+test("works filters, pagination and return from a detail keep the same project in view", async ({ page, request }) => {
+  const feed: ContentData = await (await request.get(`${base}/data/content.json`)).json();
+  const projects = (["branding", "photography"] as const).flatMap(business =>
+    getPublishedCases(feed.cases, feed, { business }));
   await page.goto(`${base}/works/`);
   const cards = page.locator(".ed-project");
   await expect(cards).toHaveCount(24);
-  await expect(cards.first()).toHaveAttribute("data-case-id", "N012");
+  await expect(cards.first()).toHaveAttribute("data-case-id", projectsForFilter(projects, "all")[0].id);
   const filterToggle = page.getByRole("button", { name: /筛选作品，当前分类/ });
   await filterToggle.click();
   await page.getByRole("button", { name: "茶饮", exact: true }).click();
-  await expect(cards.first()).toHaveAttribute("data-case-id", "N012");
+  await expect(cards.first()).toHaveAttribute("data-case-id", projectsForFilter(projects, "drinks")[0].id);
   await page.getByRole("button", { name: "全部", exact: true }).click();
   await filterToggle.click();
   await page.getByRole("button", { name: "加载更多" }).click();

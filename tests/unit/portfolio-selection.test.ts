@@ -4,7 +4,9 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import selection from "../../app/(portfolio)/selection.json";
 import content from "../../data/content.json";
-import { parseCase } from "../../lib/validation";
+import { parseCase, parseFeaturedIds } from "../../lib/validation";
+import { featuredOrder } from "../../app/(portfolio)/works/filters";
+import type { ContentData } from "../../lib/types";
 import { formatCaseMetadata } from "../../lib/taxonomy";
 
 const live = content.cases.filter(item => item.published);
@@ -14,8 +16,12 @@ describe("portfolio selection and case data", () => {
   it("keeps featured projects independent from category films", () => {
     for (const ids of Object.values(selection)) {
       expect(new Set(ids).size).toBe(ids.length);
-      for (const id of ids) expect(live.some(item => item.id === id), id).toBe(true);
+      for (const id of ids) expect(content.cases.some(item => item.id === id), id).toBe(true);
     }
+    const data = content as ContentData;
+    const featured = parseFeaturedIds(data.featuredIds, data.cases);
+    const expected = (featured ?? selection.featured).filter(id => live.some(item => item.id === id));
+    expect(featuredOrder(live, featured).map(item => item.id)).toEqual(expected);
     expect(Object.entries(selection).filter(([, ids]) => ids.includes("N011")).map(([name]) => name)).toEqual(["drinks"]);
     expect(selected.has("N011")).toBe(true);
   });

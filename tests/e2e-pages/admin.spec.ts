@@ -1,400 +1,438 @@
+import { randomUUID, createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { pdfSourceHash, type PdfCacheManifest, type PdfTarget } from "../../lib/pdf-cache";
+import type { Timeline } from "../../lib/timeline";
 import type { ContentData } from "../../lib/types";
-import { fetchOfficialContent } from "../helpers/official-content";
 
-// All mutation requests must be handled by an explicit fixture; never reach GitHub.
-test.beforeEach(async ({ page }) => {
-  await page.route("https://api.github.com/**", route =>
-    ["GET", "HEAD"].includes(route.request().method()) ? route.fallback() : route.abort("blockedbyclient"));
-});
+const base = "/chim-branding-portfolio/admin/";
+const content: ContentData = JSON.parse(readFileSync(new URL("../../data/content.json", import.meta.url), "utf8"));
+const timeline: Timeline = JSON.parse(readFileSync(new URL("../../data/corridor.json", import.meta.url), "utf8"));
+const id = () => randomUUID().replaceAll("-", "") + "00000000";
+const sitePath = "/repos/SenTomoHiro/chim-branding-portfolio";
+const teamPath = "/repos/SenTomoHiro/chim-portfolio-drafts";
+const json = (value: unknown) => Buffer.from(JSON.stringify(value));
+const decode = (value: Buffer) => JSON.parse(value.toString("utf8"));
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const command = (page: Page, name: string) => page.locator('[data-cmd="' + name + '"]');
+const cases = (page: Page) => page.locator("#chim-desk article[data-id]");
+test.use({ serviceWorkers: "block" });
 
-const base = "/chim-branding-portfolio";
-const repoApi = "https://api.github.com/repos/SenTomoHiro/chim-branding-portfolio";
-const release = "https://github.com/SenTomoHiro/chim-branding-portfolio/releases/download/pdf-cache";
-const content = await fetchOfficialContent();
-const timeline = JSON.parse(readFileSync(new URL("../../data/corridor.json", import.meta.url), "utf8"));
-const emptyCache: PdfCacheManifest = { version: 1, targets: {} };
-const remote = (value: unknown, sha = "fixture-sha") => ({ content: Buffer.from(JSON.stringify(value)).toString("base64"), sha });
-
-async function mockConnection(page: Page, cache: PdfCacheManifest = emptyCache) {
-  await page.route(repoApi, (route) => route.fulfill({ json: { id: 1 } }));
-  await page.route(new RegExp(`${repoApi}/git/ref/heads/main\\?v=`), (route) => route.fulfill({ json: { object: { sha: "main-revision" } } }));
-  await page.route(`${repoApi}/contents/data/content.json?ref=main`, (route) => route.fulfill({ json: remote(content) }));
-  await page.route(`${repoApi}/contents/data/corridor.json?ref=main`, (route) => route.fulfill({ json: remote(timeline) }));
-  await page.route(`${repoApi}/contents/data/pdf-cache.json?ref=main`, (route) => route.fulfill({ json: remote(cache, "cache-sha") }));
-}
-
-async function connect(page: Page) {
-  await page.getByLabel("Fine-grained personal access token").fill("fixture-token");
-  await page.getByRole("button", { name: "连接 GitHub" }).click();
-}
-
-async function startDeterministicDrag(page: Page, source: Locator, target: Locator) {
-  const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
-  await source.dispatchEvent("dragstart", { dataTransfer });
-  await target.dispatchEvent("dragenter", { dataTransfer });
-  return async () => {
-    await target.dispatchEvent("drop", { dataTransfer });
-    await source.dispatchEvent("dragend", { dataTransfer });
-    await dataTransfer.dispose();
+// Model immutable Git objects separately from the mutable branch. A blob or commit
+// on its own must never change what a second editor reads.
+function repository(privateRepo: boolean) {
+  const files = new Map<string, Buffer>();
+  if (!privateRepo) files.set("data/content.json", json(content));
+  return {
+    head: id(), tree: id(), push: true, private: privateRepo, files, updates: 0,
+    blobs: new Map<string, Buffer>(), trees: new Map<string, Map<string, Buffer>>(), commits: new Map<string, string>(),
   };
 }
 
-test("Pages admin keeps Contents-only auth and uses one generic case editor", async ({ page }) => {
-  await mockConnection(page);
-  await page.goto(`${base}/admin/`);
-  await expect(page.locator(".fieldHint")).toContainText("Contents: Read and write");
-  await expect(page.locator(".fieldHint")).not.toContainText("Actions");
-  await connect(page);
-  await expect(page.locator(".adminCaseList article")).toHaveCount(content.cases.length);
-  await page.getByRole("link", { name: "新建案例" }).click();
-  await expect(page).toHaveURL(`${base}/admin/cases/?new=1`);
-  await expect(page.getByRole("heading", { name: "新建案例" })).toBeVisible();
-  await page.getByRole("link", { name: "返回后台" }).click();
-  const item = content.cases.find((entry) => entry.id === "N014")!;
-  await page.locator(".adminCaseList article").filter({ hasText: item.brandName }).getByRole("link", { name: "编辑" }).click();
-  await expect(page.getByLabel("品牌名")).toHaveValue(item.brandName);
-  expect(new URL(page.url()).pathname.replace(/\/$/, "")).toBe(`${base}/admin/cases`);
-  expect(new URL(page.url()).searchParams.get("id")).toBe(item.id);
-});
-
-test("Pages admin uploads case media without calling the Pages or Actions API", async ({ page }) => {
-  const uploads: Buffer[] = [];
-  const uploadedAt = "2026-11-29T07:00:00.000Z";
-  const image = await sharp({ create: { width: 32, height: 24, channels: 3, background: "#b0662f" } }).webp().toBuffer();
-  let saved: ContentData | undefined;
-  let actionsCalls = 0;
-  page.on("request", (request) => { if (new URL(request.url()).pathname.includes("/actions/")) actionsCalls += 1; });
-  await mockConnection(page);
-  await page.route(new RegExp(`${repoApi}/contents/public/media/cases/`), async (route) => {
-    uploads.push(Buffer.from((route.request().postDataJSON() as { content: string }).content, "base64"));
-    await route.fulfill({ json: { content: { sha: `upload-${uploads.length}` }, commit: { committer: { date: uploadedAt } } } });
-  });
-  await page.route(`${repoApi}/contents/data/content.json`, async route => {
-    saved = JSON.parse(Buffer.from(route.request().postDataJSON().content, "base64").toString("utf8")) as ContentData;
-    await route.fulfill({ json: { content: { sha: "saved-content" } } });
-  });
-  await page.goto(`${base}/admin/cases/?new=1`);
-  await connect(page);
-  const videoBase64 = await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 48;
-    canvas.height = 32;
-    const ink = canvas.getContext("2d")!;
-    const stream = canvas.captureStream(20);
-    const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
-    const chunks: Blob[] = [];
-    recorder.ondataavailable = event => chunks.push(event.data);
-    const done = new Promise<void>(resolve => { recorder.onstop = () => resolve(); });
-    recorder.start();
-    for (let i = 0; i < 4; i++) {
-      ink.fillStyle = i % 2 ? "#b0662f" : "#12203a";
-      ink.fillRect(0, 0, 48, 32);
-      await new Promise(resolve => setTimeout(resolve, 60));
-    }
-    recorder.stop();
-    await done;
-    stream.getTracks().forEach(track => track.stop());
-    const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());
-    return btoa(String.fromCharCode(...bytes));
-  });
-  const video = Buffer.from(videoBase64, "base64");
-  await page.locator('.bodyMediaActions input[type="file"]').setInputFiles([
-    { name: "first.webp", mimeType: "image/webp", buffer: image },
-    { name: "second.webp", mimeType: "image/webp", buffer: image },
-    { name: "clip.webm", mimeType: "video/webm", buffer: video },
-  ]);
-  await expect(page.locator(".caseEditor [data-media-id]")).toHaveCount(3);
-  expect(uploads).toEqual([image, image, video]);
-  await expect(page.locator('[data-media-role="cover"]')).toContainText("封面");
-  await expect(page.locator('[data-media-role="hero"]')).toContainText("详情页首图");
-  await page.getByLabel("品牌名").fill("Provenance fixture");
-  await page.getByRole("checkbox", { name: "饮品", exact: true }).check();
-  await page.getByRole("button", { name: "保存案例" }).click();
-  await expect(page.getByText("保存成功", { exact: true })).toBeVisible();
-  expect(saved?.cases.at(-1)?.media.map(asset => asset.provenance)).toEqual(
-    uploads.map((bytes, index) => ({
-      sourceType: "admin-upload", uploadedAt, sha256: createHash("sha256").update(bytes).digest("hex"),
-      width: index === 2 ? 48 : 32, height: index === 2 ? 32 : 24,
-    })),
-  );
-  expect(actionsCalls).toBe(0);
-});
-
-test("Pages admin detects fresh and stale PDF cache entries before generation", async ({ page }) => {
-  const cache: PdfCacheManifest = { version: 1, targets: {
-    design: { sourceHash: pdfSourceHash(content, "design"), filename: "portfolio-design.pdf", generatedAt: "2026-09-20T00:00:00.000Z" },
-    photography: { sourceHash: "stale", filename: "portfolio-photography.pdf", generatedAt: "2026-09-20T00:00:00.000Z" },
-  } };
-  await mockConnection(page, cache);
-  await page.goto(`${base}/admin/pdf/`); await connect(page);
-  const design = page.locator(".pdfAdminActions .pdfGenerateAction").nth(0);
-  await expect(design.getByRole("button", { name: "重新生成", exact: true })).toBeVisible();
-  await expect(design.getByRole("link", { name: "打开 PDF" })).toHaveAttribute("href", `${release}/portfolio-design.pdf`);
-  const photography = page.locator(".pdfAdminActions .pdfGenerateAction").nth(1);
-  await expect(photography.getByText("PDF 已过期")).toBeVisible();
-  await expect(photography.getByRole("button", { name: "重新生成 PDF" })).toBeVisible();
-  await expect(photography.getByRole("link", { name: "打开 PDF" })).toHaveCount(0);
-});
-
-test("Pages admin correlates each dispatch to an immutable-revision manifest and updates the current UI", async ({ page }) => {
-  const dispatches: Array<{ event_type: string; client_payload: { request_id: string; target: PdfTarget } }> = [];
-  const attempts = new Map<PdfTarget, number>();
-  let actionsCalls = 0;
-  page.on("request", (request) => { if (new URL(request.url()).pathname.includes("/actions/")) actionsCalls += 1; });
-  await mockConnection(page);
-  await page.route(`${repoApi}/dispatches`, async (route) => { dispatches.push(route.request().postDataJSON() as typeof dispatches[number]); await route.fulfill({ status: 204 }); });
-  await page.route(`${repoApi}/contents/data/pdf-cache.json?ref=main-revision`, async (route) => {
-    const target = dispatches.at(-1)!.client_payload.target;
-    const attempt = (attempts.get(target) || 0) + 1; attempts.set(target, attempt);
-    if (attempt === 1) return route.abort("connectionreset");
-    const requestId = attempt < 4 ? "older-request" : dispatches.at(-1)!.client_payload.request_id;
-    await route.fulfill({ json: remote({ version: 1, targets: { [target]: { sourceHash: attempt === 2 ? "old-source" : pdfSourceHash(content, target), requestId, filename: target.startsWith("case:") ? `${target.slice(5).toLowerCase()}.pdf` : target.startsWith("category:") ? `portfolio-design-${target.slice(9)}.pdf` : `portfolio-${target}.pdf`, generatedAt: "2026-09-21T00:00:00.000Z" } } }) });
-  });
-  await page.clock.install();
-  await page.goto(`${base}/admin/pdf/`); await connect(page);
-  const actions = [
-    { locator: page.locator(".pdfAdminActions .pdfGenerateAction").nth(0), target: "design" as PdfTarget, href: `${release}/portfolio-design.pdf` },
-    { locator: page.locator(".pdfAdminActions .pdfGenerateAction").nth(1), target: "photography" as PdfTarget, href: `${release}/portfolio-photography.pdf` },
-    { locator: page.locator(".pdfCategoryGrid article").filter({ hasText: "餐饮" }).locator(".pdfGenerateAction"), target: "category:food" as PdfTarget, href: `${release}/portfolio-design-food.pdf` },
-    { locator: page.locator(".pdfCaseManagement article").filter({ hasText: content.cases.find((item) => item.id === "N014")!.brandName }).locator(".pdfGenerateAction"), target: "case:N014" as PdfTarget, href: `${release}/n014.pdf` },
-  ];
-  for (const action of actions) {
-    await action.locator.getByRole("button").click();
-    await expect.poll(() => attempts.get(action.target)).toBe(1);
-    await expect(action.locator.getByRole("status")).toHaveText("正在生成…");
-    for (let attempt = 2; attempt <= 4; attempt += 1) { await page.clock.fastForward(7500); await expect.poll(() => attempts.get(action.target)).toBe(attempt); }
-    await expect(action.locator.getByRole("status")).toHaveText("生成成功");
-    await expect(action.locator.getByRole("link", { name: "打开 PDF" })).toHaveAttribute("href", action.href);
-  }
-  expect(dispatches.map((entry) => entry.event_type)).toEqual(actions.map(() => "admin_pdf_generate"));
-  expect(dispatches.map((entry) => entry.client_payload.target)).toEqual(actions.map((entry) => entry.target));
-  expect(new Set(dispatches.map((entry) => entry.client_payload.request_id)).size).toBe(actions.length);
-  expect(actionsCalls).toBe(0);
-});
-
-test("N011 fresh cache is reused and both admin surfaces show links without a refresh", async ({ page }) => {
-  const target = "case:N011" as const;
-  const fresh: PdfCacheManifest = { version: 1, targets: { [target]: { sourceHash: pdfSourceHash(content, target), filename: "n011.pdf", generatedAt: "2026-09-21T09:27:49.436Z" } } };
-  await mockConnection(page, fresh);
-  await page.goto(`${base}/admin/cases/?id=N011`); await connect(page);
-  await expect(page.getByRole("button", { name: "重新生成", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "打开 PDF" })).toHaveAttribute("href", `${release}/n011.pdf`);
-  await page.getByRole("link", { name: "PDF 生成" }).click();
-  const row = page.locator(".pdfCaseManagement article").filter({ has: page.getByRole("button", { name: "重新生成", exact: true }) }).filter({ hasText: content.cases.find((item) => item.id === "N011")!.brandName });
-  await expect(row.getByRole("link", { name: "下载" })).toBeVisible();
-});
-
-test("case ordering is handle-only, moves one id, isolates sections and persists existing fields", async ({ page }) => {
-  let saved: ContentData | undefined;
-  await mockConnection(page);
-  await page.route(`${repoApi}/contents/data/content.json`, async (route) => { saved = JSON.parse(Buffer.from((route.request().postDataJSON() as { content: string }).content, "base64").toString()) as ContentData; await route.fulfill({ json: { content: { sha: "saved-sha" } } }); });
-  await page.goto(`${base}/admin/`); await connect(page);
-  const branding = page.locator('[data-order-type="branding"]');
-  const rows = branding.locator("article");
-  await expect(rows.first()).toBeVisible();
-  const photographyBefore = await page.locator('[data-order-type="photography"] article').evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")));
-  const initial = await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")!));
-  expect(initial.length).toBeGreaterThan(4);
-  await expect(rows.first()).not.toHaveAttribute("draggable", "true");
-  await expect(rows.first().locator(".dragHandle")).toHaveAttribute("draggable", "true");
-  for (const selector of [".adminThumb", ".adminCaseName", ".status", "a", ".dangerText"]) await rows.nth(1).locator(selector).dragTo(rows.nth(3));
-  expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")))).toEqual(initial);
-
-  const activeId = initial[1];
-  const targetId = initial[3];
-  const finishDrag = await startDeterministicDrag(page, branding.locator(`[data-case-id="${activeId}"] .dragHandle`), branding.locator(`[data-case-id="${targetId}"]`));
-  const expected = [initial[0], initial[2], initial[3], initial[1], ...initial.slice(4)];
-  await expect.poll(() => rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")!))).toEqual(expected);
-  await finishDrag();
-  const moved = await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")!));
-  expect(moved).toEqual(expected); expect(new Set(moved)).toEqual(new Set(initial)); expect(moved).toHaveLength(initial.length);
-  const finalOrder = await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")!));
-  await branding.getByRole("button", { name: "保存排序" }).click();
-  await expect.poll(() => saved?.defaultOrder).toEqual(finalOrder);
-  expect(saved?.photographyCaseOrder).toEqual(content.photographyCaseOrder);
-  expect(await page.locator('[data-order-type="photography"] article').evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-case-id")))).toEqual(photographyBefore);
-});
-
-test("Pages admin reports the repository dispatch error", async ({ page }) => {
-  await mockConnection(page);
-  await page.route(`${repoApi}/dispatches`, (route) => route.fulfill({ status: 403, json: { message: "Resource not accessible by personal access token" } }));
-  await page.goto(`${base}/admin/pdf/`); await connect(page);
-  await page.getByRole("button", { name: "生成 Design Portfolio" }).click();
-  await expect(page.locator(".pdfAdminActions").getByRole("status")).toContainText("HTTP 403：Resource not accessible by personal access token");
-});
-
-test("PDF generation resumes a persisted request after refresh without a second dispatch", async ({ page }) => {
-  const target = "design" as const;
-  let requestId = "";
-  let complete = false;
-  let dispatchCount = 0;
-  await mockConnection(page);
-  await page.route(`${repoApi}/dispatches`, async (route) => {
-    dispatchCount += 1;
-    requestId = (route.request().postDataJSON() as { client_payload: { request_id: string } }).client_payload.request_id;
-    await route.fulfill({ status: 204 });
-  });
-  await page.route(`${repoApi}/contents/data/pdf-cache.json?ref=main-revision`, async (route) => {
-    const cache: PdfCacheManifest = complete ? { version: 1, targets: { [target]: { requestId, sourceHash: pdfSourceHash(content, target), filename: "portfolio-design.pdf", generatedAt: "2026-10-06T00:00:00.000Z" } } } : emptyCache;
-    await route.fulfill({ json: remote(cache) });
-  });
-  await page.goto(`${base}/admin/pdf/`); await connect(page);
-  const action = page.locator(".pdfAdminActions .pdfGenerateAction").nth(0);
-  await action.getByRole("button").click();
-  await expect.poll(() => dispatchCount).toBe(1);
-  // The status appears before the dispatch response has been persisted.
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("chim.pdf.pending.v1") ?? "{}").design?.requestId)).toBe(requestId);
-  await expect(action.getByRole("status")).toHaveText("正在生成…");
-  await page.reload(); await connect(page);
-  await expect(action.getByRole("status")).toHaveText("正在生成…");
-  expect(dispatchCount).toBe(1);
-  complete = true;
-  await expect(action.getByRole("status")).toHaveText("生成成功", { timeout: 15_000 });
-  await expect(action.getByRole("link", { name: "打开 PDF" })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("chim.pdf.pending.v1"))).toBe("{}");
-});
-
-test("PDF generation prevents duplicate dispatch and unlocks an expired pending request", async ({ page }) => {
-  const target = "design" as const;
-  let dispatchCount = 0;
-  await page.addInitScript(() => localStorage.setItem("chim.pdf.pending.v1", JSON.stringify({ design: { target: "design", requestId: "expired", sourceHash: "old", startedAt: Date.now() - 10 * 60 * 1000 } })));
-  await mockConnection(page);
-  await page.route(`${repoApi}/dispatches`, async (route) => { dispatchCount += 1; await route.fulfill({ status: 204 }); });
-  await page.goto(`${base}/admin/pdf/`); await connect(page);
-  const action = page.locator(".pdfAdminActions .pdfGenerateAction").nth(0);
-  await expect(action.getByRole("status")).toContainText("已超时");
-  await expect(action.getByRole("button")).toBeEnabled();
-  expect(dispatchCount).toBe(0);
-  await action.getByRole("button").dblclick();
-  await expect.poll(() => dispatchCount).toBe(1);
-});
-
-test("case, timeline and PDF searches match names and IDs and combine with existing filters", async ({ page }) => {
-  await mockConnection(page);
-  const search = page.getByPlaceholder("搜索品牌名、项目名或案例编号");
-  const emptyText = "没有符合条件的案例。";
-  const sample = content.cases.find(item => item.id === "N003")!;
-  await page.goto(`${base}/admin/`);
-  await connect(page);
-  await search.fill(sample.brandName);
-  const caseRows = page.locator(".adminCaseList article");
-  await expect(caseRows.filter({ hasText: sample.brandName }).first()).toBeVisible();
-  await search.fill("n003");
-  await expect(caseRows).toHaveCount(1);
-  await expect(caseRows.locator(".dragHandle")).toBeDisabled();
-  await expect(caseRows.locator("[draggable=true]")).toHaveCount(0);
-  await expect(page.getByText("搜索中不可排序")).toBeVisible();
-  await search.fill("没有这家品牌987");
-  await expect(caseRows).toHaveCount(0);
-  await expect(page.getByText(emptyText, { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "清空搜索" }).click();
-  await expect(caseRows).toHaveCount(content.cases.length);
-
-  await page.getByRole("link", { name: "时间轴" }).click();
-  const timelineRows = page.locator(".timelineRow");
-  const member = content.cases.find(item => item.id === "L016")!;
-  await search.fill(member.brandName);
-  await expect(timelineRows.filter({ hasText: member.brandName }).first()).toBeVisible();
-  await search.fill("l016");
-  await expect(timelineRows).toHaveCount(1);
-  await page.getByLabel("时间轴状态").selectOption("out");
-  await expect(timelineRows).toHaveCount(0);
-  await expect(page.getByText(emptyText, { exact: true })).toBeVisible();
-  await page.getByLabel("时间轴状态").selectOption("in");
-  await expect(timelineRows).toHaveCount(1);
-
-  await page.getByRole("link", { name: "PDF 生成" }).click();
-  const pdfRows = page.locator(".pdfCaseManagement article");
-  await search.fill(sample.brandName);
-  await expect(pdfRows.filter({ hasText: sample.brandName }).first()).toBeVisible();
-  await search.fill("n003");
-  await expect(pdfRows).toHaveCount(1);
-  await page.getByLabel("业务", { exact: true }).selectOption("photography");
-  await expect(pdfRows).toHaveCount(0);
-  await expect(page.getByText(emptyText, { exact: true })).toBeVisible();
-  await page.getByLabel("业务", { exact: true }).selectOption("branding");
-  await expect(pdfRows).toHaveCount(1);
-  const project = content.cases.find(item => item.id === "N016")!;
-  await search.fill(project.projectName);
-  await expect(pdfRows.filter({ hasText: project.projectName }).first()).toBeVisible();
-});
-
-test("legacy timeline defaults, empty-year filtering, view switch and SHA save survive reload", async ({ page }) => {
-  await mockConnection(page);
+async function mockGitHub(page: Page) {
+  const site = repository(false), team = repository(true);
+  const state = { site, team, unauthorized: false, writes: [] as string[] };
   const legacy = structuredClone(timeline);
   delete legacy.aboutStartYear;
-  let file = remote(legacy, "old-timeline-sha");
-  let saveCount = 0;
-  await page.route(`${repoApi}/contents/data/corridor.json?ref=main`, route => route.fulfill({ json: file }));
-  await page.route(`${repoApi}/contents/data/corridor.json`, async route => {
-    const request = route.request().postDataJSON();
-    expect(request.sha).toBe(saveCount ? "edited-timeline-sha" : "old-timeline-sha");
-    expect(request.branch).toBe("main");
-    const data = JSON.parse(Buffer.from(request.content, "base64").toString("utf8"));
-    expect(data.aboutStartYear).toBe(2019);
-    expect(data.years.find((year: { year: number }) => year.year === 2020).groups[0].cases[0].home).toBe(saveCount > 0);
-    if (saveCount++) return route.fulfill({ status: 409, json: { message: "SHA mismatch" } });
-    file = remote(data, "edited-timeline-sha");
-    await route.fulfill({ json: { content: { sha: file.sha } } });
+  let corridor = { content: json(legacy).toString("base64"), sha: id() };
+  const timelineWrites: Timeline[] = [];
+  // Even malformed requests never leave the machine. All fixtures come from this checkout.
+  await page.route(/^https?:\/\//, async route => {
+    const request = route.request();
+    const { hostname, pathname, searchParams } = new URL(request.url());
+    if (["localhost", "127.0.0.1"].includes(hostname)) return route.continue();
+    if (hostname !== "api.github.com") return route.abort("blockedbyclient");
+    const method = request.method();
+    const reply = (value: unknown, status = 200) => route.fulfill({ json: value, status });
+    if (method !== "GET") state.writes.push(method + " " + pathname);
+    if (state.unauthorized) return reply({}, 401);
+    if (method === "GET" && pathname === "/user") return reply({ login: "fixture" });
+    const teamRequest = pathname === teamPath || pathname.startsWith(teamPath + "/");
+    const prefix = teamRequest ? teamPath : sitePath;
+    const repo = teamRequest ? team : site;
+    const path = pathname.slice(prefix.length);
+    if (!pathname.startsWith(prefix)) return reply({}, 404);
+    if (method === "GET") {
+      if (!path) return reply({ private: repo.private, permissions: { push: repo.push } });
+      if (path === "/git/ref/heads/main") return reply({ object: { sha: repo.head } });
+      if (path === "/git/commits/" + repo.head) return reply({ tree: { sha: repo.tree } });
+      if (path === "/git/trees/" + repo.tree && searchParams.get("recursive") === "1") {
+        const tree = Array.from(repo.files, ([path, data]) => ({ path, mode: "100644", type: "blob", sha: id(), size: data.length }));
+        return reply({ tree, truncated: false });
+      }
+      if (!teamRequest && path === "/contents/data/corridor.json" && searchParams.get("ref") === "main") return reply(corridor);
+      if (path.startsWith("/contents/") && searchParams.get("ref") === repo.head) {
+        const file = repo.files.get(path.slice("/contents/".length));
+        expect(request.headers().accept).toBe("application/vnd.github.raw+json");
+        if (file) return route.fulfill({ body: file, contentType: "application/octet-stream" });
+      }
+      return reply({}, 404);
+    }
+    if (!repo.push) return reply({}, 403);
+    const body = request.postDataJSON();
+    if (!teamRequest && method === "PUT" && path === "/contents/data/corridor.json") {
+      expect(body.branch).toBe("main");
+      expect(body.sha).toBe(corridor.sha);
+      timelineWrites.push(decode(Buffer.from(body.content, "base64")));
+      if (timelineWrites.length > 1) return reply({}, 409);
+      corridor = { content: body.content, sha: id() };
+      return reply({ content: { sha: corridor.sha } });
+    }
+    const sha = id();
+    if (method === "POST" && path === "/git/blobs") {
+      expect(body.encoding).toBe("base64");
+      repo.blobs.set(sha, Buffer.from(body.content, "base64"));
+      return reply({ sha }, 201);
+    }
+    if (method === "POST" && path === "/git/trees") {
+      expect(body.base_tree).toBe(repo.tree);
+      const next = new Map(repo.files);
+      for (const entry of body.tree) {
+        expect(entry).toMatchObject({ type: "blob", mode: "100644" });
+        expect(repo.blobs.has(entry.sha)).toBe(true);
+        next.set(entry.path, repo.blobs.get(entry.sha)!);
+      }
+      repo.trees.set(sha, next);
+      return reply({ sha }, 201);
+    }
+    if (method === "POST" && path === "/git/commits") {
+      expect(body.parents).toEqual([repo.head]);
+      expect(repo.trees.has(body.tree)).toBe(true);
+      repo.commits.set(sha, body.tree);
+      return reply({ sha }, 201);
+    }
+    if (method === "PATCH" && path === "/git/refs/heads/main") {
+      expect(body.force).toBe(false);
+      expect(repo.commits.has(body.sha)).toBe(true);
+      repo.head = body.sha;
+      repo.tree = repo.commits.get(body.sha)!;
+      repo.files = repo.trees.get(repo.tree)!;
+      repo.updates++;
+      return reply({ object: { sha: repo.head } });
+    }
+    return reply({}, 405);
   });
-  await page.goto(`${base}/admin/timeline/`);
+  return { state, timelineWrites };
+}
+
+async function connect(page: Page) {
+  await page.getByLabel("GitHub Token").fill(randomUUID());
+  await button(page, "连接后台").click();
+}
+
+async function open(page: Page, path = "") {
+  const fixtures = await mockGitHub(page);
+  await page.goto(base + path);
   await connect(page);
+  await expect(button(page, "退出")).toBeVisible();
+  return fixtures.state;
+}
+
+async function save(page: Page) {
+  await page.locator(".actionbar").getByRole("button", { name: "保存案例" }).click();
+  await expect(page.locator("footer [role=status]")).toContainText("本页已保存");
+}
+
+async function dragFirstOverSecond(page: Page, mode: "cases" | "media" | "home") {
+  const tiles = page.locator('[data-sort="' + mode + '"]');
+  const from = tiles.first().locator(".media"), to = tiles.nth(1).locator(".media");
+  await from.scrollIntoViewIfNeeded();
+  const image = await from.locator("img").getAttribute("src");
+  const a = (await from.boundingBox())!, b = (await to.boundingBox())!;
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  const preview = page.locator("#chim-desk .flying");
+  for (const ratio of [0.3, 1]) {
+    const left = a.x + (b.x - a.x) * ratio, top = a.y + (b.y - a.y) * ratio;
+    await page.mouse.move(left + a.width / 2, top + a.height / 2, { steps: 5 });
+    await expect(preview.locator("img")).toHaveAttribute("src", image!);
+    const box = (await preview.boundingBox())!;
+    expect(Math.abs(left - box.x)).toBeLessThan(2);
+    expect(Math.abs(top - box.y)).toBeLessThan(2);
+  }
+  await expect(tiles.nth(1)).toHaveClass(/drop-target/);
+  await page.mouse.up();
+  await expect(preview).toHaveCount(0);
+  await expect(tiles.nth(1).locator(".media img")).toHaveAttribute("src", image!);
+}
+
+test("invalid login and an unsafe draft repository stop before any write", async ({ page }) => {
+  const { state } = await mockGitHub(page);
+  state.unauthorized = true;
+  await page.goto(base);
+  await expect(page.getByRole("link", { name: "下载团队启动器" })).toHaveAttribute("href", "/chim-branding-portfolio/CHIM-team.mjs");
+  await connect(page);
+  await expect(page.locator("form").getByRole("alert")).toContainText("已过期");
+  await expect(page.getByLabel("GitHub Token")).toHaveValue("");
+  state.unauthorized = false;
+  state.team.private = false;
+  await connect(page);
+  await expect(page.locator("form").getByRole("alert")).toContainText("必须为私有");
+  state.team.private = true;
+  state.team.push = false;
+  await connect(page);
+  await expect(page.locator("form").getByRole("alert")).toContainText("没有团队草稿仓库的写入权限");
+  await expect(page.locator("#chim-desk")).toHaveCount(0);
+  expect(state.writes).toEqual([]);
+});
+
+test("edit, remove and restore an existing case without changing the live repository", async ({ page }) => {
+  const state = await open(page);
+  const search = page.getByLabel("搜索案例");
+  const target = content.cases.find(item => item.id === "N014")!;
+  await expect(page.getByText(/PDF/)).toHaveCount(0);
+  await search.fill(target.brandName);
+  await expect(cases(page).first()).toContainText(target.brandName);
+  await search.fill("n014");
+  await expect(cases(page)).toHaveCount(1);
+  await expect(page.locator("[data-sort]")).toHaveCount(0);
+  await cases(page).locator(".media").click();
+  await expect(page.getByLabel("品牌名")).toHaveValue(target.brandName);
+  await page.getByLabel("项目名").fill("修订项目");
+  await save(page);
+  const card = page.locator('[data-id="N014"]');
+  await expect(card).toContainText("修订项目");
+  await card.locator(".media").click();
+  await button(page, "删除案例").click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "移入回收站" }).click();
+  await expect(card).toHaveCount(0);
+  await command(page, "filter:trash").click();
+  await card.getByRole("button", { name: "恢复", exact: true }).click();
+  await expect(card).toContainText("修订项目");
+  await command(page, "filter:archived").click();
+  const archived = page.locator('[data-id="SL005"]');
+  await expect(archived.getByRole("button", { name: "编辑", exact: true })).toHaveCount(0);
+  await archived.locator(".media").click();
+  await expect(page.getByRole("heading", { name: /已归档/ })).toBeVisible();
+  await expect(page.locator(".photos img").first()).toBeVisible();
+  expect(state.writes).toEqual([]);
+});
+
+test("thumbnail movement follows the pointer, preserves unrelated order and supports undo", async ({ page }) => {
+  const state = await open(page);
+  const order = () => cases(page).evaluateAll(rows => rows.map(row => row.getAttribute("data-id")));
+  const before = await order();
+  expect(before.length).toBeGreaterThan(2);
+  await dragFirstOverSecond(page, "cases");
+  expect(await order()).toEqual([before[1], before[0], ...before.slice(2)]);
+  await button(page, "撤销").click();
+  expect(await order()).toEqual(before);
+  await button(page, "首页编排").click();
+  await command(page, "zone:featured").click();
+  const featured = await order();
+  await dragFirstOverSecond(page, "home");
+  expect(await order()).toEqual([featured[1], featured[0], ...featured.slice(2)]);
+  await button(page, "案例管理").click();
+  expect(await order()).toEqual(before);
+  await button(page, "同步团队草稿").click();
+  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
+  expect(decode(state.team.files.get("desk.json")!).groups.featured.slice(0, featured.length)).toEqual([featured[1], featured[0], ...featured.slice(2)]);
+  expect(state.site.updates).toBe(0);
+});
+
+test("an editor syncs originals and animation requests, then a publisher reviews and publishes once", async ({ page }) => {
+  const { state } = await mockGitHub(page);
+  const { site, team } = state;
+  site.push = false;
+  await page.goto(base);
+  await connect(page);
+  await expect(page.locator(".session")).toContainText("仅编辑");
+  await expect(button(page, "发布网站")).toHaveCount(0);
+  await expect(button(page, "时间轴")).toHaveCount(0);
+  await command(page, "new").click();
+  const brand = "团队试验案例";
+  await page.getByLabel("品牌名").fill(brand);
+  await page.getByLabel("行业").fill("茶饮");
+  await page.getByLabel("案例简介").fill("手动上传两张原图并分别指定动效");
+  await page.getByLabel("茶饮", { exact: true }).check();
+  await page.getByLabel("发布时在网站展示此案例").check();
+  await command(page, "assign:featured").click();
+  await command(page, "assign:showreel").click();
+  const images = await Promise.all(["#339955", "#585399"].map(async (background, index) => ({
+    name: index === 0 ? "封面.webp" : "详情.webp", mimeType: "image/webp",
+    buffer: await sharp({ create: { width: 144, height: 96, channels: 3, background } }).webp().toBuffer(),
+  })));
+  await page.locator("#cm-files").setInputFiles(images);
+  await expect(page.locator('[data-sort="media"]')).toHaveCount(2);
+  await page.getByLabel("动态封面").check();
+  await page.getByLabel("动态 Hero").check();
+  await dragFirstOverSecond(page, "media");
+  await expect(command(page, "source:cover")).toContainText("图 2");
+  await expect(command(page, "source:hero")).toContainText("图 1");
+  await save(page);
+  const caseId = (await cases(page).first().getAttribute("data-id"))!;
+  await expect(cases(page).first()).toContainText(brand);
+  await page.getByRole("button", { name: /^Agent 清单/ }).click();
+  const jobs = page.locator(".task").filter({ hasText: brand });
+  await expect(jobs.filter({ hasText: "制作动态封面" })).toContainText("封面.webp");
+  await expect(jobs.filter({ hasText: "制作动态Hero" })).toContainText("详情.webp");
+  await expect(jobs.filter({ hasText: "首屏电脑 · 新增入镜" })).toHaveCount(1);
+  await expect(jobs.filter({ hasText: "首屏手机 · 新增入镜" })).toHaveCount(1);
+  await command(page, "jump:" + caseId + ":showreel").first().click();
+  await command(page, "picker").click();
+  await button(page, "指定必用图 1").click();
+  await page.getByRole("button", { name: /^Agent 清单/ }).click();
+  await expect(jobs.filter({ hasText: "必用 详情.webp" })).toHaveCount(2);
+  const download = page.waitForEvent("download");
+  await button(page, "导出交接包").click();
+  const zip = readFileSync(await (await download).path());
+  for (const entry of ["Agent清单.md", "manifest.json", "uploads.json"]) expect(zip.includes(entry)).toBe(true);
+  for (const file of images) expect(zip.includes(file.buffer)).toBe(true);
+  expect(state.writes).toEqual([]);
+  await button(page, "同步团队草稿").click();
+  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
+  expect(team.updates).toBe(1);
+  expect(state.writes.every(write => write.includes(teamPath + "/git/"))).toBe(true);
+  expect(site.updates).toBe(0);
+  const draft = decode(team.files.get("desk.json")!);
+  const { hero, cover } = draft.changes[caseId];
+  expect(draft.changes[caseId].photos).toEqual([hero, cover]);
+  expect(draft.picks[caseId].showreel).toEqual([hero]);
+  expect(team.files.get("files/" + cover)).toEqual(images[0].buffer);
+  expect(team.files.get("files/" + hero)).toEqual(images[1].buffer);
+
+  await button(page, "退出").click();
+  await expect(page.getByLabel("GitHub Token")).toHaveValue("");
+  site.push = true;
+  await connect(page);
+  await expect(page.locator(".session")).toContainText("可发布");
+  await expect(cases(page).first()).toContainText(brand);
+  await expect.poll(() => cases(page).first().locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(144);
+
+  page.once("dialog", dialog => dialog.dismiss());
+  await button(page, "发布网站").click();
+  expect(site.updates).toBe(0);
+  let confirmation = "";
+  page.once("dialog", async dialog => { confirmation = dialog.message(); await dialog.accept(); });
+  await button(page, "发布网站").click();
+  await expect(page.getByText(/已提交.*团队草稿已同步/)).toBeVisible();
+  expect(confirmation).toContain("GitHub Pages 和阿里云");
+  expect(confirmation).toContain(brand);
+  expect(confirmation).toContain("成片漏镜");
+  expect(confirmation).toContain("本次发布不会生成视频");
+  expect(site.updates).toBe(1);
+  expect(team.updates).toBe(2);
+  const published: ContentData = decode(site.files.get("data/content.json")!);
+  const item = published.cases.find(c => c.id === caseId)!;
+  expect(item).toMatchObject({ brandName: brand, published: true, coverMediaId: cover, heroMediaId: hero });
+  expect(published.featuredIds).toContain(caseId);
+  for (const [index, mid] of [cover, hero].entries()) {
+    const media = item.media.find(m => m.id === mid)!;
+    expect(site.files.get("public" + media.src)).toEqual(images[index].buffer);
+    expect(media.provenance).toMatchObject({
+      sourceType: "admin-upload", width: 144, height: 96,
+      sha256: createHash("sha256").update(images[index].buffer).digest("hex"),
+    });
+  }
+  await expect(button(page, "发布网站")).toHaveCount(0);
+  await page.getByRole("navigation", { name: "后台导航" }).getByText("读取最新版本").click();
+  await expect(button(page, "发布网站")).toBeVisible();
+  await page.getByRole("button", { name: /^Agent 清单/ }).click();
+  await expect(jobs.filter({ hasText: "制作动态" })).toHaveCount(2);
+  await expect(jobs.filter({ hasText: "新增入镜" })).toHaveCount(2);
+});
+
+test("a missing case stays on the checklist and a newer team revision blocks overwriting", async ({ page }) => {
+  const state = await open(page);
+  await command(page, "home").click();
+  await command(page, "zone:drinks").click();
+  await command(page, "pick:N011").click();
+  await expect(page.locator("#cm-aside")).toContainText("茶饮片缺少此案");
+  await command(page, "picker").click();
+  await button(page, "指定必用图 3").click();
+  await page.getByRole("button", { name: /^Agent 清单/ }).click();
+  const task = page.locator(".task").filter({ hasText: "N011" }).filter({ hasText: "成片漏镜" });
+  await expect(task).toContainText("必用 #3");
+  state.team.head = id();
+  await button(page, "同步团队草稿").click();
+  await expect(page.getByText(/仓库已有更新，未覆盖/)).toBeVisible();
+  await expect(task).toBeVisible();
+  expect(state.writes).toEqual([]);
+});
+
+test("a new website revision stops publication before a single upload", async ({ page }) => {
+  const state = await open(page, "cases/?id=N014");
+  await expect(page.getByRole("heading", { name: "编辑案例" })).toBeVisible();
+  await page.getByLabel("案例简介").fill("避免覆盖同事的修改");
+  await save(page);
+  state.site.head = id();
+  page.once("dialog", dialog => dialog.accept());
+  await button(page, "发布网站").click();
+  await expect(page.getByText(/仓库已有更新，未覆盖/)).toBeVisible();
+  expect(state.writes).toEqual([]);
+});
+
+test("timeline filters, legacy defaults, view switching, optimistic saves and conflict handling", async ({ page }) => {
+  const { timelineWrites } = await mockGitHub(page);
+  await page.goto(base);
+  await connect(page);
+  await button(page, "时间轴").click();
   const search = page.getByPlaceholder("搜索品牌名、项目名或案例编号");
   const preview = page.locator(".timelinePreview[data-view]");
   const row = page.locator('.timelineRow[data-case="L016"]');
   await expect(page.getByLabel("关于页起始年份")).toHaveValue("2018");
+  await expect(page.locator('.timelineRow[data-case="SL005"]')).toHaveCount(0);
   await search.fill("n003");
   await expect(page.locator('.timelineRow[data-case="N003"]').getByLabel("首页显示")).toBeDisabled();
   await search.fill("l016");
+  await page.getByLabel("时间轴状态").selectOption("out");
+  await expect(row).toHaveCount(0);
+  await page.getByLabel("时间轴状态").selectOption("in");
   const home = row.getByLabel("首页显示");
   await expect(home).toBeChecked();
   await home.uncheck();
   await expect(preview.locator('[data-year="2020"]')).toHaveCount(0);
   await expect(preview.locator('[data-year="2021"]')).toBeVisible();
-  await page.getByRole("button", { name: "关于页视图" }).click();
+  await button(page, "关于页视图").click();
   await expect(preview.locator('[data-year="2020"] [data-member="L016"]')).toBeVisible();
   await expect(preview.locator('[data-year="2018"]')).toBeVisible();
   await page.getByLabel("关于页起始年份").fill("2019");
   await expect(preview.locator('[data-year="2018"]')).toHaveCount(0);
-  await page.getByRole("button", { name: "保存时间轴" }).click();
+  await button(page, "保存时间轴").click();
   await expect(page.getByText("保存成功", { exact: true })).toBeVisible();
+  expect(timelineWrites[0].aboutStartYear).toBe(2019);
+  expect(timelineWrites[0].years.find(y => y.year === 2020)?.groups[0].cases[0].home).toBe(false);
 
-  await page.reload();
+  await page.goto(base + "timeline/");
   await connect(page);
   await search.fill("l016");
   await expect(home).not.toBeChecked();
   await expect(page.getByLabel("关于页起始年份")).toHaveValue("2019");
   await expect(preview.locator('[data-year="2020"]')).toHaveCount(0);
   await home.check();
-  await page.getByRole("button", { name: "保存时间轴" }).click();
+  await button(page, "保存时间轴").click();
   await expect(page.getByText(/内容已发生变化，未覆盖/)).toBeVisible();
-  expect(saveCount).toBe(2);
+  expect(timelineWrites).toHaveLength(2);
 });
 
-test("archives retain media previews, not publishing, timeline or PDF actions", async ({ page }) => {
-  await mockConnection(page);
-  await page.goto(`${base}/admin/`);
-  await connect(page);
-  const archived = page.locator('article[data-case-id="SL005"]');
-  await expect(archived.getByRole("button", { name: "已归档" })).toBeDisabled();
-  await expect.poll(() => archived.locator("img").evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator('article[data-case-id="L005"] .status')).toBeEnabled();
-  await archived.getByRole("link", { name: "编辑" }).click();
-  await expect(page.getByLabel(/已归档 · 旧址转至/)).toBeDisabled();
-  await expect(page.getByLabel("加入合集 PDF")).toBeDisabled();
-  await expect(page.getByRole("button", { name: "生成案例 PDF" })).toHaveCount(0);
-  await page.getByRole("link", { name: "时间轴" }).click();
-  await expect(page.locator('.timelineRow[data-case="SL004"]')).toBeAttached();
-  await expect(page.locator('.timelineRow[data-case="SL005"]')).toHaveCount(0);
-  await page.getByRole("link", { name: "PDF 生成" }).click();
-  await page.getByPlaceholder("搜索品牌名、项目名或案例编号").fill("SL005");
-  const row = page.locator(".pdfCaseManagement article");
-  await expect(row).toContainText("已归档");
-  await expect(row.getByRole("checkbox")).toBeDisabled();
-  await expect(row.getByRole("button")).toHaveCount(0);
+test("reloading another website edit preserves private work and flags overlapping cases", async ({ page }) => {
+  const state = await open(page);
+  const row = cases(page).first();
+  const first = await row.getAttribute("data-id");
+  await row.locator(".media").click();
+  await page.locator('[data-field="b"]').fill("草稿中的品牌名");
+  await save(page);
+  await button(page, "同步团队草稿").click();
+  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
+  const live = structuredClone(content);
+  live.cases.find(c => c.id !== first && c.published)!.brandName = "同事的独立修改";
+  state.site.files.set("data/content.json", json(live));
+  state.site.head = id();
+  await button(page, "读取最新版本").click();
+  await expect(page.getByText(/已合并网站新版本/)).toBeVisible();
+  await expect(row).toContainText("草稿中的品牌名");
+  await button(page, "同步团队草稿").click();
+  await expect(page.getByText(/已同步私有团队草稿/)).toBeVisible();
+  live.cases.find(c => c.id === first)!.brandName = "同事修改了同一案例";
+  state.site.files.set("data/content.json", json(live));
+  state.site.head = id();
+  await button(page, "读取最新版本").click();
+  await expect(page.getByText(/网站和团队草稿都改动了/)).toContainText(first!);
+  await expect(button(page, "发布网站")).toHaveCount(0);
+  await expect(button(page, "同步团队草稿")).toHaveCount(0);
+  page.once("dialog", d => d.dismiss());
+  await button(page,"核对网站变更").click();
+  await expect(button(page,"核对网站变更")).toBeVisible();
+  expect(state.site.updates).toBe(0);
+  expect(state.team.updates).toBe(2);
 });

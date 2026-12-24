@@ -1,4 +1,4 @@
-import { casePoster, selectedCases } from "./motion/revision";
+import type { MotionAsset } from "./motion/revision";
 import { CaseMotion } from "./motion/case-motion";
 import { assetPath } from "@/lib/site-path";
 import { formatCaseMetadata } from "@/lib/taxonomy";
@@ -7,7 +7,8 @@ import { workPath } from "./work/paths";
 import { WorkPicture, type WorkImage } from "./work/picture";
 
 export type ProjectSummary = Pick<PortfolioCase,
-  "id" | "brandName" | "projectName" | "intro" | "deliverables" | "business" | "categories" | "primaryIndustry"> & {
+  "id" | "brandName" | "projectName" | "intro" | "deliverables" | "business" | "categories" | "primaryIndustry" | "libraryRank"> & {
+  motion?: MotionAsset;
   year?: number;
   image?: WorkImage;
   thumbnail?: {
@@ -37,7 +38,7 @@ function ProjectCover({ project, portrait }: { project: ProjectSummary; portrait
 export function ProjectRow({ project, fromIndex = false }: { project: ProjectSummary; fromIndex?: boolean }) {
   const metadata = formatCaseMetadata(project);
   const sameName = project.brandName.trim() === project.projectName?.trim();
-  const portrait = !casePoster(project.id) && !!project.image && project.image.width < project.image.height;
+  const portrait = !project.motion?.poster && !!project.image && project.image.width < project.image.height;
   return <article className="ed-project" data-case-id={project.id}>
     <a href={assetPath(workPath(project.id)) + (fromIndex ? "?from=works" : "")} className="ed-project-link" data-brandlic-cursor={fromIndex ? "查看" : undefined} aria-labelledby={`project-${project.id}`}>
       <div className="ed-project-copy">
@@ -53,9 +54,9 @@ export function ProjectRow({ project, fromIndex = false }: { project: ProjectSum
         <span className="ed-link ed-project-action" aria-hidden="true">查看案例 <span>↗</span></span>
       </div>
       <div className="ed-project-image" data-portrait={portrait}>
-        {project.image && selectedCases.has(project.id) ? <>
-          <WorkPicture poster={casePoster(project.id)} image={{...project.image, animatedSrc: undefined}} alt="" role="related" sizes={sizes} />
-          <CaseMotion id={project.id} />
+        {project.image && project.motion ? <>
+          <WorkPicture poster={project.motion.poster} image={{...project.image, animatedSrc: undefined}} alt="" role="related" sizes={sizes} />
+          <CaseMotion id={project.id} source={project.motion.src} />
         </> : <ProjectCover project={project} portrait={portrait} />}
       </div>
     </a>

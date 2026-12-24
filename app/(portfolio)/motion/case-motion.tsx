@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { caseMovie, selectedCases, stillOnly } from "./revision";
 
 type Player = { score: number; update: (active: boolean) => void };
 const visible = new Set<Player>();
@@ -11,13 +10,9 @@ function schedule() {
  for(const player of visible) player.update(!document.hidden && playing.includes(player));
 }
 
-type MotionProps = { id: string; hero?: boolean };
+type MotionProps = { id: string; hero?: boolean; source: string };
 
-export function CaseMotion(props: MotionProps) {
-  return selectedCases.has(props.id) && !stillOnly.has(props.id) ? <ActiveCaseMotion {...props} /> : null;
-}
-
-function ActiveCaseMotion({id,hero=false}: MotionProps) {
+export function CaseMotion({id,hero=false,source}: MotionProps) {
  const ref=useRef<HTMLVideoElement>(null);
  const key=id+(hero?"-1":"-0");
  useEffect(()=>{
@@ -27,7 +22,6 @@ function ActiveCaseMotion({id,hero=false}: MotionProps) {
    const movie=video;
    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
    const connection=(navigator as Navigator & {connection?: EventTarget & {saveData?: boolean}}).connection;
-   const source=caseMovie(id, hero);
    let active=false, ratio=0, hover=false;
    let release: number | undefined;
    function reveal() {
@@ -96,6 +90,6 @@ function ActiveCaseMotion({id,hero=false}: MotionProps) {
      window.clearTimeout(release);
      movie.removeAttribute("src");movie.load();schedule();
    };
- },[key,id,hero]);
+ },[key,hero,source]);
  return <video data-motion={key} ref={ref} muted playsInline loop preload="none" aria-hidden="true" hidden />;
 }

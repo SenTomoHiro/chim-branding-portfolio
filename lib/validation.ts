@@ -2,7 +2,6 @@ import { retiredWorkPath } from "./retired-works";
 import type { AdminUploadProvenance, AssetProvenance, Business, CaseCategory, ContentData, PortfolioCase } from "./types";
 import { renumberChapters } from "./chapters";
 import { BUSINESSES, CASE_CATEGORIES } from "./taxonomy";
-import { resolvePortfolioPdfImages } from "./pdf-portfolio";
 import { getRoleImages } from "./case-media";
 
 const strings = (value: unknown) => Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").map((item) => item.trim()).filter(Boolean) : [];
@@ -55,6 +54,42 @@ const provenance = (value: unknown): AssetProvenance | undefined => {
   };
 };
 
+function checkedIds(value: unknown, allowed: Set<string>, label: string): string[] {
+  if (!Array.isArray(value) || value.some(id => typeof id !== "string" || !allowed.has(id)) ||
+      new Set(value).size !== value.length) throw new Error(label + "存在无效或重复的编号");
+  return [...value];
+}
+
+export function parseFeaturedIds(value: unknown, cases: PortfolioCase[]): string[] | undefined {
+  if (value === undefined) return;
+  return checkedIds(value, new Set(cases.filter(item => item.published).map(item => item.id)), "首页精选");
+}
+
+function parseDisplaySettings(input: Record<string, unknown>, item: PortfolioCase) {
+  if (new Set(item.media.map(asset => asset.id)).size !== item.media.length) throw new Error("案例内的素材编号不能重复");
+  const images = new Set(item.media.filter(asset => asset.type === "image").map(asset => asset.id));
+  for (const key of ["coverMediaId", "heroMediaId"] as const) {
+    const id = input[key];
+    if (id === undefined) continue;
+    if (typeof id !== "string" || !images.has(id)) throw new Error(key === "coverMediaId" ? "请重新选择封面图" : "请重新选择 Hero 图");
+    item[key] = id;
+  }
+  for (const key of ["coverAnimated", "heroAnimated", "keepCurrentCoverPoster", "keepCurrentHeroPoster"] as const) {
+    const enabled = input[key];
+    if (enabled === undefined) continue;
+    if (typeof enabled !== "boolean") throw new Error("动效和海报设置必须是布尔值");
+    item[key] = enabled;
+  }
+  if (input.bodyExcludedMediaIds !== undefined) {
+    item.bodyExcludedMediaIds = checkedIds(input.bodyExcludedMediaIds, images, "正文排除图片");
+  }
+  const rank = input.libraryRank;
+  if (rank !== undefined) {
+    if (typeof rank !== "number" || !Number.isSafeInteger(rank) || rank < 1) throw new Error("案例顺序必须是正整数");
+    item.libraryRank = rank;
+  }
+}
+
 export function parseCase(value: unknown, existing?: PortfolioCase): PortfolioCase {
   if (!value || typeof value !== "object") throw new Error("案例数据无效");
   const input = value as Record<string, unknown>;
@@ -85,7 +120,8 @@ export function parseCase(value: unknown, existing?: PortfolioCase): PortfolioCa
   if (result.published && retiredWorkPath(result.id)) throw new Error("该旧址已跳转，请编辑对应主案。");
   const roles = getRoleImages(result.media);
   if (result.published && (!roles.cover || !roles.hero)) throw new Error("已发布案例至少需要 2 张图片（封面与详情页首图）");
-  if (result.includeInPortfolioPdf && result.published && !resolvePortfolioPdfImages(result).length) throw new Error("加入总作品集 PDF 的已发布案例至少需要选择一张精选图片");
+  // Preserve any prior casebook metadata without requiring it for a website update.
+  parseDisplaySettings(input, result);
   return result;
 }
 

@@ -1,4 +1,4 @@
-import { casePoster } from "../../motion/revision";
+import { caseMotion, type MotionAsset } from "../../motion/revision";
 import { CaseMotion } from "../../motion/case-motion";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,10 +11,10 @@ import { pairedHalfIds } from "@/lib/media-layout";
 import { assetPath, canonicalUrl } from "@/lib/site-path";
 import { businessLabel, formatCaseMetadata } from "@/lib/taxonomy";
 import type { CaseMedia } from "@/lib/types";
-import { works } from "../../catalog";
+import { works, workRedirects } from "../../catalog";
 import { imageFor } from "../../project-data";
 import { ContactPrompt } from "../../studio";
-import { workCanonical, workPath, workRedirects, worksIndexPath } from "../paths";
+import { workCanonical, workPath, worksIndexPath } from "../paths";
 import { WorkPicture } from "../picture";
 import { WorkGallery, WorksBack } from "../work-motion";
 import "../work.css";
@@ -73,17 +73,18 @@ const packetAnchors: Readonly<Record<string, readonly string[]>> = {
   "SL002-CL-135": ["CL-135", "CL-136", "SL002-CL-136"],
 };
 
-function MediaFigure({ asset, paired = false, name, poster, motionId, hero = false, uncropped = false }: {
+function MediaFigure({ asset, paired = false, name, poster, motionId, motion, hero = false, uncropped = false }: {
   asset: CaseMedia & { poster?: string };
   paired?: boolean;
   name: string;
   poster?: string;
   motionId?: string;
+  motion?: MotionAsset;
   hero?: boolean;
   uncropped?: boolean;
 }) {
   const image = asset.type === "image" ? imageFor(asset.src) : undefined;
-  const posterSrc = hero ? casePoster(motionId, true) : undefined;
+  const posterSrc = hero ? motion?.poster : undefined;
   const label = asset.section?.title ? `${name} · ${asset.section.title}` : name;
   return <figure id={uncropped ? undefined : asset.id} className={`ed-work-figure${paired ? " ed-work-half" : ""}${hero ? " ed-work-hero" : ""}`}
     data-case-hero={hero || undefined} data-media-id={uncropped ? undefined : asset.id} data-layout={asset.layout} data-media-role={hero ? "hero" : undefined}>
@@ -94,7 +95,7 @@ function MediaFigure({ asset, paired = false, name, poster, motionId, hero = fal
       aria-label={`放大图片 · ${label}`} style={{ "--ed-image-width": `${image.width}px` } as CSSProperties}>
       <WorkPicture poster={posterSrc} image={hero ? { ...image, animatedSrc: undefined } : image} alt={label} role={hero ? "cover" : "body"} paired={paired}
         sizes={hero ? "100vw" : paired ? casePairSizes : caseMediaSizes} />
-      {hero && motionId && <CaseMotion id={motionId} hero />}
+      {hero && motionId && motion && <CaseMotion id={motionId} source={motion.src} hero />}
     </a> : <LoopVideo src={asset.src} poster={asset.poster || poster} label={label}
       aspect={asset.width && asset.height ? `${asset.width} / ${asset.height}` : undefined} />}
   </figure>;
@@ -118,8 +119,11 @@ export default async function WorkDetail({ params }: Route) {
 
   const cover = getCaseCover(item);
   const hero = getCaseHero(item) ?? cover;
-  const used = new Set(hero ? [hero.src] : []);
-  const groups = groupBodyAssets(getCaseBodyMedia(item)).map(group => ({
+  const bodyMedia = getCaseBodyMedia(item);
+  const heroInBody = bodyMedia.some(asset => asset.id === hero?.id);
+  const coverInBody = bodyMedia.some(asset => asset.id === cover?.id);
+  const used = new Set(hero && !heroInBody ? [hero.src] : []);
+  const groups = groupBodyAssets(bodyMedia).map(group => ({
     ...group,
     assets: group.assets.filter(asset => {
       if (used.has(asset.src)) return false;
@@ -146,7 +150,7 @@ export default async function WorkDetail({ params }: Route) {
 
   return <main id="main-content" className="ed-work" data-case-id={id}>
     <WorkGallery>
-      {hero && <MediaFigure asset={hero} name={name} poster={poster} hero motionId={id} />}
+      {hero && <MediaFigure asset={hero} name={name} poster={poster} hero motionId={id} motion={caseMotion(item, "hero")} uncropped={heroInBody} />}
       <div className="ed-case-paper" data-case-panel>
         <header className="ed-wrap ed-work-title">
           <div className="ed-case-lead">
@@ -167,7 +171,7 @@ export default async function WorkDetail({ params }: Route) {
           </dl>
         </header>
         <div className="ed-case-inset">
-          {hero && <MediaFigure asset={hero} name={name} poster={poster} uncropped />}
+          {hero && !heroInBody && <MediaFigure asset={hero} name={name} poster={poster} uncropped />}
           {(item.intro || id === "N043") && <section className="ed-work-intro" data-case-reveal>
             <h2 className="ed-case-reveal-line"><span>项目概述</span></h2>
             <div className="ed-work-summary">
@@ -176,8 +180,8 @@ export default async function WorkDetail({ params }: Route) {
             </div>
           </section>}
           <div className="ed-work-flow">
-            {cover?.section && cover.id !== hero?.id && <SectionHeading section={cover.section} />}
-            {hero?.section && <SectionHeading section={hero.section} />}
+            {!coverInBody && cover?.section && cover.id !== hero?.id && <SectionHeading section={cover.section} />}
+            {!heroInBody && hero?.section && <SectionHeading section={hero.section} />}
             {groups.map(group => <Fragment key={group.id}>
               {group.section && <SectionHeading section={group.section} />}
               {group.assets.map(asset => <Fragment key={asset.id}>
@@ -196,10 +200,11 @@ export default async function WorkDetail({ params }: Route) {
             </header>
             <div className="ed-related-grid">{related.map(work => {
               const cardCover = getCaseCover(work);
+              const motion = caseMotion(work, "cover");
               return <a key={work.id} href={assetPath(workPath(work.id))} data-related-id={work.id} data-brandlic-cursor="查看">
                 {cardCover && <div className="ed-related-art">
-                  <WorkPicture poster={casePoster(work.id)} image={{...imageFor(cardCover.src), animatedSrc: undefined}} alt="" role="related" />
-                  <CaseMotion id={work.id} />
+                  <WorkPicture poster={motion?.poster} image={{...imageFor(cardCover.src), animatedSrc: undefined}} alt="" role="related" />
+                  {motion && <CaseMotion id={work.id} source={motion.src} />}
                 </div>}
                 <h3>{work.brandName}</h3>
                 {work.projectName && work.projectName.trim() !== work.brandName.trim() && <p>{work.projectName}</p>}

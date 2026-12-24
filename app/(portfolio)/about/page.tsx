@@ -35,8 +35,10 @@ export default function AboutPage() {
       <h2>{craftTitle}</h2>
       <div>
         <p>{craftDescription}</p>
-        <p>{familyCraft.N023.description}</p>
-        <a className="ed-link" href={assetPath(workPath("N023"))}>查看春莱小院案例 <span aria-hidden="true">↗</span></a>
+        {project && <>
+          <p>{familyCraft.N023.description}</p>
+          <a className="ed-link" href={assetPath(workPath(project.id))}>查看{project.brandName}案例 <span aria-hidden="true">↗</span></a>
+        </>}
       </div>
     </section>
     <CollaborationFaq />
