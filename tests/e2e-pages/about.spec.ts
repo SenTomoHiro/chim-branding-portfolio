@@ -1,3 +1,4 @@
+import { publicLibrary } from "../../lib/sort-cases";
 import { test, expect } from "@playwright/test";
 import { readFileSync, existsSync } from "node:fs";
 import { featuredOrder } from "../../app/(portfolio)/works/filters";
@@ -6,7 +7,7 @@ import type { ContentData } from "../../lib/types";
 
 const base = "/chim-branding-portfolio";
 const data: ContentData = JSON.parse(readFileSync("data/content.json", "utf8"));
-const featured = featuredOrder(data.cases.filter(c => c.published), data.featuredIds);
+const featured = featuredOrder(publicLibrary(data), data.featuredIds);
 const first = featured[0];
 
 test("both project lists and the About film use the published homepage selection", async ({page}) => {

@@ -96,13 +96,14 @@ describe("website projection of private case edits", () => {
     expect(first.keepCurrentCoverPoster).toBe(false);
   });
 
-  it("only applies cross-business library order after an explicit move, not after a photography upload", () => {
+  it("keeps new photography cases at the same global position after reload", () => {
     const state = draft();
     state.orderEdited = false;
     addCase(state, true);
     state.changes.Ctest.t = "photography";
     state.changes.Ctest.c = [];
     const published = publishedContent(data, state, order).content;
+    expect(fixture("Ctest",published).libraryRank).toBe(1);
     expect(published.photographyCaseOrder[0]).toBe("Ctest");
     const nextOrder = [...published.defaultOrder, ...published.photographyCaseOrder];
     expect(publishedContent(published, state, nextOrder)).toEqual({ content: published, paths: {} });
@@ -139,7 +140,7 @@ describe("website projection of private case edits", () => {
     expect(next.content.cases.some(c => c.libraryRank)).toBe(false);
   });
 
-  it("applies an intentional order separately from featured order and updates business membership", () => {
+  it("projects an intentional order onto featured members and updates business membership", () => {
     const state = draft();
     const id = data.photographyCaseOrder.find(i => fixture(i).published)!;
     state.order.splice(state.order.indexOf(id), 1);

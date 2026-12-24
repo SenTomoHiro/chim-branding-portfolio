@@ -1,3 +1,4 @@
+import { inOrder, libraryOrder } from "../../../lib/sort-cases";
 import { motionLocked } from "./motion.js";
 import original from "../../../app/(portfolio)/selection.json";
 import screen from "./screenings.json";
@@ -52,7 +53,7 @@ export function validateDesk(d, cat) {
   const required = (i, obj) => {
     object(obj);
     for (const [k, pics] of Object.entries(obj)) {
-      if (!ids.includes(k)) fail();
+      if (!ids.includes(k) && k !== "shared") fail();
       list(pics, (m) => (d.changes[i]?.photos || cat[i]?.mid || []).includes(m));
     }
   };
@@ -144,11 +145,11 @@ function curation(content, draft, cat) {
     restore = {};
   for (const k of ids) {
     if (k === "featured") continue;
-    const target = draft.groups[k].filter((i) => live.has(i));
+    const target = inOrder(draft.order, draft.groups[k]).filter((i) => live.has(i));
     if (
       !same(
         target,
-        original[k].filter((i) => live.has(i)),
+        inOrder(draft.order, original[k]).filter((i) => live.has(i)),
       )
     )
       groups[k] = target;
@@ -158,7 +159,7 @@ function curation(content, draft, cat) {
     const images = item.media.filter((m) => m.type === "image").map((m) => m.id);
     const required = (byGroup) => {
       const selected = {};
-      for (const k of ids) {
+      for (const k of ["shared", "showreel"]) {
         const refs = byGroup?.[k]?.filter((m) => images.includes(m));
         if (refs?.length) selected[k] = refs;
       }
@@ -238,7 +239,7 @@ function publication(data, draft, order, cat) {
     online.length ? "上线　" + names(online) : "",
     offline.length ? "下线　" + names(offline) : "",
     changed.length ? "更新　" + names(changed) : "",
-    draft.orderEdited ? "作品列表顺序将更新。" : "",
+    draft.orderEdited ? "作品、精选、关于页及影片目标顺序将同步更新。已剪好的影片需按清单更新。" : "",
     !same(data.featuredIds, next.content.featuredIds) ? "首页精选和关于页项目将同步更新。" : "",
   ];
   return { ...next, localOnly, summary: summary.filter(Boolean).join("\n\n") };
@@ -246,20 +247,17 @@ function publication(data, draft, order, cat) {
 export async function connectDesk(auth, { asset, media, reload, edit, newCase }) {
   const { head, content } = await openPortfolio(auth);
   const cat = makeCatalog(content, asset, media);
-  const ranks = new Map(content.cases.map((c) => [c.id, c.libraryRank ?? Number.MAX_SAFE_INTEGER]));
-  const order = [...new Set([...content.defaultOrder, ...content.photographyCaseOrder, ...Object.keys(cat)])]
-    .filter((i) => !!cat[i])
-    .sort((a, b) => ranks.get(a) - ranks.get(b));
+  const order = libraryOrder(content);
   const sel = copy(original),
     seen = copy(screen.seen);
-  sel.featured = seen.featured = (content.featuredIds ?? original.featured).filter((i) => cat[i]?.pub);
+  sel.featured = seen.featured = inOrder(order, content.featuredIds ?? original.featured).filter((i) => cat[i]?.pub);
   const { groups = {}, picks = {}, restore = {} } = content.curation || {};
   object(groups);
   for (const k of ids) {
     if (k === "featured") continue;
     const target = groups[k] ?? original[k];
     list(target, safe);
-    sel[k] = target.filter((i) => cat[i]?.pub);
+    sel[k] = inOrder(order, target).filter((i) => cat[i]?.pub);
   }
   object(restore);
   validateDesk(
@@ -275,13 +273,20 @@ export async function connectDesk(auth, { asset, media, reload, edit, newCase })
     },
     cat,
   );
+  // Merge only explicit requests. Screened shots and historical stars are
+  // evidence/reference, not new instructions to use every frame everywhere.
+  function unifiedPicks(byZone) {
+    const shared = [...new Set(Object.entries(byZone).filter(([k]) => k !== "showreel").flatMap(([, refs]) => refs))];
+    return { ...(shared.length ? { shared } : {}), ...(byZone.showreel?.length ? { showreel: byZone.showreel } : {}) };
+  }
   const platform = {
     cat,
     order,
     sel,
     seen,
-    picks,
-    restore,
+    picks: Object.fromEntries(Object.entries(picks).map(([i, refs]) => [i, unifiedPicks(refs)])),
+    restore: Object.fromEntries(Object.entries(restore).map(([i, entry]) =>
+      [i, { ...entry, picks: unifiedPicks(entry.picks) }])),
     shots: screen.shots,
     base: head,
     edit,

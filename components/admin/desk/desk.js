@@ -1,3 +1,4 @@
+import { inOrder, moveWithin } from "../../../lib/sort-cases";
 import { createBatch } from "./batch.js";
 import { motionLocked, motionWanted } from "./motion.js";
 import { pack } from "./pack.js";
@@ -109,12 +110,13 @@ export function mountDesk(root, platform) {
     view = "cases",
     lastView = "cases",
     query = "",
-    filter = "active",
+    filter = "live",
+    category = "",
     page = 0,
-    focus = "N011",
-    zone = "drinks",
+    focus = "",
+    zone = "featured",
     zpage = 0,
-    slot = "drinks",
+    slot = "shared",
     gallery = false,
     photoPage = 0,
     imagePage = 0,
@@ -138,7 +140,13 @@ export function mountDesk(root, platform) {
     cat[i]?.ret ? "归档" : activeItem(i).pub ? (cat[i]?.pub ? "已发布" : "待发布") : cat[i]?.pub ? "待下线" : "草稿";
   const labelPhoto = (i, m, c = activeItem(i)) =>
     !m ? "未指定图片" : state.uploads[m]?.name || editor?.added[m]?.name || "#" + (c.photos.indexOf(m) + 1);
-  const savedPick = (i, k) => state.picks[i]?.[k] || [];
+  const pickKey = (k) => k === "showreel" ? "showreel" : "shared";
+  const savedPick = (i, k) => state.picks[i]?.[pickKey(k)] || [];
+  const liveOrder = () => state.order.filter(i => canEdit(i) && activeItem(i).pub);
+  const globalRank = (i) => liveOrder().indexOf(i) + 1;
+  function alignGroups() {
+    for (const k of zones) state.groups[k] = inOrder(state.order, group(k));
+  }
   const canEdit = (i) => exists(i) && !cat[i]?.ret;
   const allPhotos = (k, i) => shots[k]?.[i] || [];
   const filmMissing = (i, k) => !seen[k].includes(i) || (k === "showreel" && !seen.compact.includes(i));
@@ -264,6 +272,7 @@ export function mountDesk(root, platform) {
   function apply(fn, msg = "") {
     snapshot();
     fn();
+    alignGroups();
     notice = msg;
     save();
     render();
@@ -276,11 +285,10 @@ export function mountDesk(root, platform) {
   }
   function switchArea(i, k) {
     if (!canEdit(i) || (!group(k).includes(i) && !validZone(activeItem(i), k))) return;
-    let a = group(k);
-    if (a.includes(i)) {
-      a.splice(a.indexOf(i), 1);
-      picksFor(i, k, []);
-    } else a.push(i);
+    const members = group(k);
+    state.groups[k] = members.includes(i)
+      ? members.filter(id => id !== i)
+      : inOrder(state.order, [...members, i]);
   }
   function tasks() {
     const a = [];
@@ -349,7 +357,7 @@ export function mountDesk(root, platform) {
           where = tag(v),
           kind = k === "featured" ? "display" : "film";
         for (const i of target) {
-          const pics = savedPick(i, k),
+          const pics = k === "featured" ? [] : savedPick(i, k),
             missing = !have.includes(i),
             diff = pics.some((m) => !allPhotos(v, i).includes(m));
           const known = i === "N011" && k === "drinks" && missing;
@@ -381,7 +389,7 @@ export function mountDesk(root, platform) {
               (target.indexOf(i) + 1) +
               " 位，" +
               note +
-              (known ? "。参考旧版 41.60–44.90 秒，保留 Oi 开场和独立海报。" : ""),
+              (known ? "。旧版 41.60–44.90 秒可供参考，按新顺序剪辑，保留独立海报。" : ""),
             k,
             pics,
             v,
@@ -408,7 +416,7 @@ export function mountDesk(root, platform) {
             kind,
             next.find((i, j) => i !== first[j]),
             where + " · 调整次序",
-            k === "featured" ? "只调整精选列表，不剪片。" : "按目标名单调整镜头，保留原镜头内部先后。",
+            k === "featured" ? "只调整精选列表，不剪片。" : "成片 " + have.join(" → ") + "。目标 " + target.join(" → ") + "。按目标顺序剪辑。",
             k,
             [],
             v,
@@ -445,20 +453,21 @@ export function mountDesk(root, platform) {
     const data = {
       actualFilms: seen,
       actualShotMediaIds: shots,
-      version: "CHIM-draft-v4",
+      version: "CHIM-draft-v5",
       sourceCommit: base,
       createdAt: new Date().toISOString(),
       publish: false,
       scope: "仅供本地制作。未经明确确认，不删除线上记录，不发布或部署。",
       changes: details,
       removedFromLocalDraft: state.removed.filter((i) => cat[i]),
-      libraryOrder: state.order.filter(exists),
+      libraryOrder: liveOrder(),
       targets: state.groups,
       motionTargets: Object.fromEntries(state.order.filter(canEdit).map((i) => {
         const c = activeItem(i);
         return [i, { cover: desired(i, c, "cover"), hero: desired(i, c, "hero"), locked: motionLocked(areas(i)) }];
       })),
       requiredImages: state.picks,
+      imageScope: Object.fromEntries([...zones, "compact"].map(k => [k, k === "compact" ? "showreel" : pickKey(k)])),
       uploaded: Object.fromEntries(Object.keys(attached()).map((k) => [k, state.uploads[k]])),
       tasks: items.map((x) => ({ ...x, caseName: name(x.i) })),
     };
@@ -500,7 +509,12 @@ export function mountDesk(root, platform) {
     if (details.length) lines.push("按 manifest.json 核对最新文案、图序和展示角色。图库排序不改变封面或 Hero。");
     if (data.removedFromLocalDraft.length)
       lines.push("草稿移除  " + data.removedFromLocalDraft.join("、") + "。不授权删除网站文件或记录。");
-    if (!eq(data.libraryOrder, order)) lines.push("案例库次序及增删详见 manifest.json，保持首页与片单各自排序。");
+    lines.push("全站按案例总序筛选。首屏电脑与手机共用首屏选图，其余使用共用选图。镜头去重交给剪辑 Agent，不得遗漏入选案例。");
+    for (const i of state.order.filter(canEdit)) {
+      const { shared = [], showreel = [] } = state.picks[i] || {};
+      if (shared.length) lines.push(i + " 共用选图  " + shared.join("、"));
+      if (showreel.length) lines.push(i + " 首屏独立选图  " + showreel.join("、"));
+    }
     lines.push("仅制作明确勾选的动效。按片核对必选案例和必用图，交回成片、独立海报或沿用说明、截图与时间码。");
     if (Object.keys(data.uploaded).length)
       lines.push("请同时提供交接包。新增原图按 uploads.json 对应，未经提供不得猜图。");
@@ -533,8 +547,9 @@ export function mountDesk(root, platform) {
     for (const k of zones) {
       if (zs.includes(k) && !group(k).includes(i)) group(k).push(i);
       if (!zs.includes(k) && group(k).includes(i)) group(k).splice(group(k).indexOf(i), 1);
-      picksFor(i, k, zs.includes(k) ? req[k] || [] : []);
     }
+    alignGroups();
+    for (const key of ["shared", "showreel"]) picksFor(i, key, req[key] || []);
     changeItem(i, c);
     editor = null;
     modal = null;
@@ -542,13 +557,14 @@ export function mountDesk(root, platform) {
     if (!fresh && backPage === "batch") view = "batch";
     else if (fresh || backPage !== "home") {
       view = "cases";
-      filter = "active";
+      filter = c.pub ? "live" : "draft";
+      category = "";
       query = "";
       page = Math.floor(Math.max(0, filtered().indexOf(i)) / 12);
     } else {
       view = "home";
       focus = i;
-      slot = areas(i).includes(zone) && zone !== "featured" ? zone : areas(i).find((k) => k !== "featured") || "";
+      slot = pickKey(zone);
     }
     locationId = i;
     const count = tasks().filter((x) => x.i === i && x.kind === "motion").length;
@@ -574,6 +590,7 @@ export function mountDesk(root, platform) {
                   (filter === "live" && activeItem(i).pub) ||
                   (filter === "draft" && !activeItem(i).pub) ||
                   (filter === "motion" && roles.some((r) => desired(i, c, r)))))) &&
+        (!category || validZone(c, category)) &&
         (!q || [i, c.b, c.p, c.h].join(" ").toLowerCase().includes(q))
       );
     });
@@ -642,6 +659,7 @@ export function mountDesk(root, platform) {
       '</span><div class="cap ' +
       (missing ? "warn" : "") +
       '">' +
+      (can && !add && (!lib || category || filter !== "live" || query) && c.pub ? "总序 " + globalRank(i) + " · " : "") +
       esc(msg) +
       "</div></div>" +
       "</div>" +
@@ -669,8 +687,8 @@ export function mountDesk(root, platform) {
     const a = filtered(),
       all = state.order.filter(exists);
     const tabs = [
+      ["live", "作品总序", liveOrder().length],
       ["active", "案例库", all.filter(canEdit).length],
-      ["live", "展示", all.filter((i) => activeItem(i).pub).length],
       ["draft", "草稿", all.filter((i) => canEdit(i) && !activeItem(i).pub).length],
       ["motion", "动态", all.filter((i) => canEdit(i) && roles.some((r) => desired(i, activeItem(i), r))).length],
       ["archived", "归档", all.filter((i) => cat[i]?.ret).length],
@@ -679,14 +697,18 @@ export function mountDesk(root, platform) {
     page = Math.max(0, Math.min(page, Math.ceil(a.length / 12) - 1));
     const start = page * 12;
     return (
-      '<div class="pad"><div class="row between"><div><h1>案例管理</h1><div class="mini" style="margin-top:4px">点缩略图编辑，直接拖动排序，跨页可用「移位」</div></div>' +
+      '<div class="pad"><div class="row between"><div><h1>案例管理</h1><div class="mini" style="margin-top:4px">拖动缩略图或点「移位」，同步作品页、首页精选和影片顺序。筛选后只调组内位置。</div></div>' +
       btn("new", "＋ 新建案例", "main") +
       "</div>" +
       '<div class="row between mt"><div class="segment library-filters">' +
       tabs.map(([k, t, n]) => btn("filter:" + k, t + " " + n, "flat", press(k === filter))).join("") +
-      '</div><input type="search" class="search" placeholder="搜索品牌、项目或编号" id="cm-find" aria-label="搜索案例" value="' +
+      '</div><div class="row"><select id="cm-category" aria-label="作品分类">' +
+      ["all", ...types, "photography"].map(k =>
+        '<option value="' + k + '"' + selected(k === (category || "all")) + '>' +
+        (k === "all" ? "全部分类" : labels[k]) + '</option>').join("") +
+      '</select><input type="search" class="search" placeholder="搜索品牌、项目或编号" id="cm-find" aria-label="搜索案例" value="' +
       esc(query) +
-      '"></div>' +
+      '"></div></div>' +
       (query.trim() ? '<p class="mini mt">找到 ' + a.length + " 个案例，清空搜索后可排序。</p>" : "") +
       '<div class="grid space library-cards">' +
       a
@@ -798,13 +820,15 @@ export function mountDesk(root, platform) {
                 (num + 1) +
                 (star ? " ★" : "") +
                 "</span>" +
-                (marked ? '<span class="checked">✓</span>' : ""),
+                (marked ? '<span class="checked">' + (edit ? "✓" : picked.indexOf(m) + 1) + "</span>" : ""),
               "media",
               'aria-label="' + (edit ? "选择图片 " : "指定必用图 ") + (num + 1) + '" ' + press(marked),
             ) +
             (edit
               ? '<div class="cap">' +
                 (key ? '<span class="mark">' + key + "</span> " : "") +
+                (editor.req.shared?.includes(m) ? '<span class="mark">共用 ' + (editor.req.shared.indexOf(m) + 1) + '</span> ' : "") +
+                (editor.req.showreel?.includes(m) ? '<span class="mark">首屏</span> ' : "") +
                 esc(state.uploads[m]?.name || editor?.added[m]?.name || (!key ? "图 " + (num + 1) : "")) +
                 "</div>"
               : "") +
@@ -860,12 +884,16 @@ export function mountDesk(root, platform) {
           (j + 1) +
           " 张</span>" +
           a +
+          btn("use:shared", "共用图", "tag", press(editor.req.shared?.includes(m))) +
+          btn("use:showreel", "首屏图", "tag", press(editor.req.showreel?.includes(m))) +
           btn("shift:-1", "←", "line", 'aria-label="图片前移"' + off(j === 0)) +
           btn("shift:1", "→", "line", 'aria-label="图片后移"' + off(j === c.photos.length - 1)) +
           btn("pos:media:" + m, "移位", "line") +
           btn("remove-photo", "移除图片", "flat danger")
         : "") +
       "</div></div>" +
+      '<div class="mini mt">共用图 ' + (editor.req.shared?.length || 0) + ' 张 · 首屏图 ' + (editor.req.showreel?.length || 0) +
+      ' 张。首张共用图作首页和作品封面，全部共用图用于分类片。首屏单独选，Hero 可在图库指定。★ 为历史参考。</div>' +
       (pick
         ? '<div class="tip mt" style="background:var(--mint)">点下方图片设为' +
           lab(pick) +
@@ -963,7 +991,7 @@ export function mountDesk(root, platform) {
     zone = k;
     focus = i || "";
     zpage = Math.floor(Math.max(0, group(k).indexOf(i)) / 12);
-    slot = k !== "featured" && i && group(k).includes(i) ? k : areas(i).find((v) => v !== "featured") || "";
+    slot = pickKey(k);
     photoPage = 0;
     showPicker = false;
     view = "home";
@@ -976,38 +1004,22 @@ export function mountDesk(root, platform) {
       ks = areas(i),
       at = group(zone).indexOf(i),
       hole = i === "N011" && zone === "drinks" && at >= 0 && filmMissing(i, zone);
-    const options = ks.filter((k) => k !== "featured");
-    if (!options.includes(slot)) slot = options[0] || "";
     const pics = savedPick(i, slot);
-    const required = slot
-      ? '<section><div class="row between"><h2>影片必用图</h2>' +
-        btn("picker", showPicker ? "收起" : "选图 · " + c.photos.length, "line") +
-        '</div><select id="cm-slot" class="stretch mt" aria-label="指定影片">' +
-        options
-          .map(
-            (k) =>
-              '<option value="' +
-              k +
-              '"' +
-              selected(k === slot) +
-              ">" +
-              (k === "showreel" ? "首屏双版" : tag(k)) +
-              "</option>",
-          )
-          .join("") +
-        "</select>" +
-        '<div class="mini mt">' +
-        (pics.length
-          ? "必用 " + esc(pics.map((m) => labelPhoto(i, m)).join("、"))
-          : hole && slot === "drinks"
-            ? "旧版 3、12、4 图仅作参考"
-            : filmMissing(i, slot)
-              ? "未指定时由 Agent 提议选图"
-              : "沿用现有镜头") +
-        "</div>" +
-        (showPicker ? photoGrid(i, c, photoPage, "picker", slot, pics) : "") +
-        "</section>"
-      : "";
+    const required =
+      '<section><div class="row between"><h2>案例选图</h2>' +
+      btn("picker", showPicker ? "收起" : "选图 · " + c.photos.length, "line") +
+      '</div><div class="row mt">' +
+      btn("scope:shared", "共用图 " + savedPick(i, "shared").length, "tag", press(slot === "shared")) +
+      btn("scope:showreel", "首屏图 " + savedPick(i, "showreel").length, "tag", press(slot === "showreel")) +
+      '</div><div class="mini mt">' +
+      (slot === "shared" ? "第 1 张作精选和作品封面，所有分类片共用。更换封面会更新动效清单。" :
+        "仅用于首屏电脑和手机版。" + (ks.includes("showreel") ? "" : "本案未入选首屏，可提前选图。")) +
+      '</div><div class="mini mt">' +
+      (pics.length ? "已选 " + esc(pics.map(m => labelPhoto(i, m)).join("、")) :
+        "未指定时保留现有素材，缺镜由 Agent 选图。") +
+      "</div>" +
+      (showPicker ? photoGrid(i, c, photoPage, "picker", slot, pics) : "") +
+      "</section>";
     return (
       '<aside id="cm-aside"><div class="row between"><h2>' +
       esc(name(i)) +
@@ -1105,7 +1117,7 @@ export function mountDesk(root, platform) {
       (delta.length ? ' · <span class="warning">' + delta.length + " 项差异</span>" : "") +
       "</div></div>" +
       btn("gallery", "＋ 添加案例") +
-      '</div><div class="grid space">' +
+      '</div><p class="mini mt">按作品总序排列。拖动会同步全站，组外案例位置不变。</p><div class="grid space">' +
       list
         .slice(start, start + 12)
         .map((i, j) => card(i, j + start, "home"))
@@ -1184,7 +1196,9 @@ export function mountDesk(root, platform) {
         (modal.from + 1) +
         " 位，共 " +
         modal.size +
-        ' 位</div><div class="row mt"><label>移至第 <input type="number" id="cm-rank" min="1" max="' +
+        ' 位</div>' +
+        (modal.mode === "media" ? "" : '<p class="mini mt">按当前列表移位，同步全站排序。列表外的案例保留原位。</p>') +
+        '<div class="row mt"><label>移至第 <input type="number" id="cm-rank" min="1" max="' +
         modal.size +
         '" required step="1" value="' +
         (modal.from + 1) +
@@ -1243,7 +1257,7 @@ export function mountDesk(root, platform) {
     );
   }
   const batch = createBatch({
-    root, rows: () => state.order.filter(i => canEdit(i) && activeItem(i).pub),
+    root, rows: liveOrder,
     item: activeItem, areas, group, validZone, pending: pendingRole, toggle: switchArea,
     changeItem, apply, render, labels, zones, roles, lab, title, btn, esc, off, press,
     thumb: (i, c) => image(i, c.cover, "", poster(i, c, "cover") ? "cover" : "").replace("<img ", '<img loading="lazy" '),
@@ -1309,16 +1323,27 @@ export function mountDesk(root, platform) {
     root.inert = submitting;
     storageText();
   }
-  function assignSource(r, m) {
-    const c = editor.c;
+  function setSource(i, c, r, m) {
     if (!m || !c.photos.includes(m)) return;
-    if (cat[editor.id]?.posters[r] && m === record(editor.id)[r]) {
+    if (cat[i]?.posters[r] && m === record(i)[r]) {
       c.explicit ??= {};
       c.explicit[r] = true;
     } else if (c.explicit) delete c.explicit[r];
     c[r] = m;
+  }
+  function assignSource(r, m) {
+    const c = editor.c;
+    if (!m || !c.photos.includes(m)) return;
+    setSource(editor.id, c, r, m);
+    if (r === "cover" && editor.req.shared?.length)
+      editor.req.shared = [m, ...editor.req.shared.filter(x => x !== m)];
     editor.selected = m;
     editor.pick = "";
+  }
+  function toggleImage(i, c, key, current, m) {
+    const next = current.includes(m) ? current.filter(x => x !== m) : [...current, m];
+    if (key === "shared" && next.length && next[0] !== c.cover) setSource(i, c, "cover", next[0]);
+    return next;
   }
   function checkImages() {
     const c = editor.c;
@@ -1402,7 +1427,8 @@ export function mountDesk(root, platform) {
       if (Object.keys(snapshot.picks).length) state.picks[i] = snapshot.picks;
       delete state.restore[i];
     }
-    filter = "active";
+    filter = activeItem(i).pub ? "live" : "draft";
+    category = "";
     query = "";
     page = Math.floor(Math.max(0, filtered().indexOf(i)) / 12);
     locationId = i;
@@ -1418,26 +1444,21 @@ export function mountDesk(root, platform) {
       swap(c.photos, from, to);
       imagePage = Math.floor(to / 12);
       render();
-    } else if (mode === "home") {
-      const id = group(zone)[from];
-      apply(
-        () => {
-          swap(group(zone), from, to);
-          selectCase(id);
-        },
-        "已调整" + labels[zone] + "顺序",
-      );
-    } else if (mode === "cases") {
-      const current = filtered(),
-        id = current[from],
-        target = current[to];
-      if (!canEdit(id) || !canEdit(target)) return;
+    } else {
+      const current = mode === "home" ? group(zone) : filtered();
+      const id = current[from];
+      if (!canEdit(id) || !canEdit(current[to])) return;
+      const before = globalRank(id), after = globalRank(current[to]);
       apply(() => {
         state.orderEdited = true;
-        swap(state.order, state.order.indexOf(id), state.order.indexOf(target));
-        locationId = id;
-        page = Math.floor(to / 12);
-      }, "已调整案例库顺序，首页编排保持不变");
+        state.order = moveWithin(state.order, current, from, to);
+        alignGroups();
+        if (mode === "home") selectCase(id);
+        else {
+          locationId = id;
+          page = Math.floor(to / 12);
+        }
+      }, (before && after ? "作品总序 " + before + " → " + after + " · " : "") + "已同步精选和影片目标顺序，可撤销");
     }
   }
   function goto(cmd) {
@@ -1498,11 +1519,10 @@ export function mountDesk(root, platform) {
       void readImages(el.files);
       return;
     }
-    if (el.id === "cm-slot") {
-      slot = el.value;
-      showPicker = true;
-      photoPage = 0;
-      render();
+    if (el.id === "cm-category") {
+      category = el.value === "all" ? "" : el.value;
+      page = 0;
+      return render();
     }
     if (el.dataset.quick) {
       if (motionLocked(areas(focus))) return render();
@@ -1558,7 +1578,8 @@ export function mountDesk(root, platform) {
             setRemoved(m.i);
             editor = null;
             view = "cases";
-            filter = "active";
+            filter = "live";
+            category = "";
             query = "";
             locationId = "";
           },
@@ -1568,9 +1589,12 @@ export function mountDesk(root, platform) {
       if (m.type === "photo") {
         const c = editor.c,
           x = editor.selected;
+        const wasCover = x === c.cover;
         c.photos = c.photos.filter((t) => x !== t);
         for (const k of Object.keys(editor.req)) editor.req[k] = editor.req[k].filter((t) => t !== x);
         checkImages();
+        if (editor.req.shared?.length && wasCover)
+          setSource(editor.id, c, "cover", editor.req.shared[0]);
         imagePage = Math.max(0, Math.min(imagePage, Math.ceil(c.photos.length / 12) - 1));
         editor.selected = c.photos[imagePage * 12] || "";
         editor.pick = "";
@@ -1662,6 +1686,7 @@ export function mountDesk(root, platform) {
     }
     if (cmd === "filter") {
       filter = v;
+      category = "";
       page = 0;
       query = "";
       locationId = "";
@@ -1698,6 +1723,8 @@ export function mountDesk(root, platform) {
     if (cmd === "poster") {
       const c = editor.c;
       c[v] = record(editor.id)[v];
+      if (v === "cover" && editor.req.shared?.length)
+        editor.req.shared = [c[v], ...editor.req.shared.filter(x => x !== c[v])];
       editor.selected = c[v];
       editor.pick = "";
       if (c.explicit) delete c.explicit[v];
@@ -1753,7 +1780,7 @@ export function mountDesk(root, platform) {
     if (cmd === "toggle")
       return apply(() => {
         switchArea(focus, v);
-        if (v !== "featured" && group(v).includes(focus)) slot = v;
+        if (v === "showreel" && !group(v).includes(focus)) slot = "shared";
         photoPage = 0;
         if (v === zone && group(v).includes(focus)) zpage = Math.floor(group(v).indexOf(focus) / 12);
       });
@@ -1761,6 +1788,16 @@ export function mountDesk(root, platform) {
     if (cmd === "move") {
       const p = group(zone).indexOf(focus);
       return move("home", p, p + Number(v));
+    }
+    if (cmd === "scope") {
+      slot = v;
+      showPicker = true;
+      photoPage = 0;
+    }
+    if (cmd === "use") {
+      const pics = toggleImage(editor.id, editor.c, v, editor.req[v] || [], editor.selected);
+      if (pics.length) editor.req[v] = pics;
+      else delete editor.req[v];
     }
     if (cmd === "picker") {
       showPicker = !showPicker;
@@ -1771,7 +1808,9 @@ export function mountDesk(root, platform) {
       return apply(() => {
         const a = savedPick(focus, slot),
           m = activeItem(focus).photos[Number(v)];
-        picksFor(focus, slot, a.includes(m) ? a.filter((x) => x !== m) : a.concat(m));
+        const c = cp(activeItem(focus));
+        picksFor(focus, slot, toggleImage(focus, c, slot, a, m));
+        changeItem(focus, c);
       });
     render();
   });
@@ -1870,7 +1909,9 @@ export function mountDesk(root, platform) {
       (e.clientY - b.top - root.clientTop - d.dy) +
       "px,0)";
     root.querySelectorAll(".drop-target").forEach((u) => u.classList.remove("drop-target", "forward"));
-    d.badge.textContent = t ? "第 " + (+t.dataset.rank + 1) + " 位" : "松开取消";
+    const rank = t && d.kind !== "media" && globalRank(d.el.dataset.id) && globalRank(t.dataset.id);
+    d.badge.textContent = rank ? "总序 " + globalRank(d.el.dataset.id) + " → " + rank
+      : t ? "第 " + (+t.dataset.rank + 1) + " 位" : "松开取消";
     if (t && t !== d.el) {
       t.classList.add("drop-target");
       t.classList.toggle("forward", +t.dataset.rank > d.from);

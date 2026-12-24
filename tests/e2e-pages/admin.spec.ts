@@ -221,8 +221,14 @@ test("thumbnail movement follows the pointer, preserves unrelated order and supp
   await dragFirstOverSecond(page, "home");
   expect(await order()).toEqual([featured[1], featured[0], ...featured.slice(2)]);
   await button(page, "案例管理").click();
-  expect(await order()).toEqual(before);
+  const swapped = before.map(id => id === featured[0] ? featured[1] : id === featured[1] ? featured[0] : id);
+  expect(await order()).toEqual(swapped);
   await publish(page);
+  await command(page, "reload").click();
+  await expect(cases(page).first()).toBeVisible();
+  expect(await order()).toEqual(swapped);
+  await button(page, "发布网站").click();
+  await expect(page.getByText(/没有需要发布的变更/)).toBeVisible();
   expect(decode(state.site.files.get("data/content.json")!).featuredIds.slice(0, featured.length)).toEqual([featured[1], featured[0], ...featured.slice(2)]);
   expect(state.site.updates).toBe(1);
 });
@@ -441,9 +447,9 @@ test("batch positions lock both roles, skip mismatches, preserve order and undo 
   await expect(command(page,"apply-batch")).toHaveText("应用到 2 案");
   await expect(page.locator(".batch-actions")).toContainText("跳过 1");
   await click("apply-batch");
-  await expect(command(page,"cell:N013:featured")).toHaveText(/27$/);
-  await expect(command(page,"cell:N005:featured")).toHaveText(/28$/);
-  await expect(command(page,"cell:N005:drinks")).toHaveText(/12$/);
+  await expect(command(page,"cell:N013:featured")).toHaveText(/1$/);
+  await expect(command(page,"cell:N005:featured")).toHaveText(/4$/);
+  await expect(command(page,"cell:N005:drinks")).toHaveText(/2$/);
   for (const id of ["N013","N005"]) for (const role of ["cover","hero"]) {
     await expect(command(page,"cell:"+id+":"+role)).toBeDisabled();
     await expect(command(page,"cell:"+id+":"+role)).toHaveAttribute("aria-pressed","true");
@@ -468,7 +474,7 @@ test("manual role preferences survive adding and removing the last category acro
   await expect(command(page,"cell:N013:cover")).toBeDisabled();
   await publish(page);
   expect(Object.keys(live().curation.motion.N013).sort()).toEqual(["cover","hero"]);
-  expect(live().curation.groups.food.at(-1)).toBe("N013");
+  expect(live().curation.groups.food.at(0)).toBe("N013");
   expect(live().featuredIds).toBeUndefined();
   await click("reload");
   await click("home");
@@ -552,4 +558,87 @@ test("a disabled film can resume across sessions but replacing its picture queue
   expect(tone().coverAnimated).toBe(false);
   expect(live().curation.motion.N011.cover).toBe(tone().coverMediaId);
   expect(live().curation.paused?.N011).toBeUndefined();
+});
+
+test("the public order, filters, featured membership and film targets share one sequence", async ({page}) => {
+  const state = await open(page);
+  const click = (key: string) => command(page,key).first().click();
+  const rows = () => cases(page).evaluateAll(nodes => nodes.map(n => n.getAttribute("data-id")));
+  const original = await rows();
+  expect(original.slice(0,3)).toEqual(["N013","N014","N016"]);
+  await page.locator("#cm-category").selectOption("drinks");
+  expect((await rows()).slice(0,3)).toEqual(["N014","N005","N011"]);
+  await dragFirstOverSecond(page,"cases");
+  await page.locator("#cm-category").selectOption("all");
+  expect(await rows()).toEqual(original.map(id => id === "N014" ? "N005" : id === "N005" ? "N014" : id));
+  await click("home");
+  await click("zone:featured");
+  expect((await rows())[0]).toBe("N016");
+  await click("zone:drinks");
+  expect((await rows())[0]).toBe("N014");
+  await click("undo");
+  await click("zone:featured");
+  expect((await rows())[0]).toBe("N014");
+  await click("sheet");
+  await expect(page.locator(".task").filter({hasText:"调整次序"})).toHaveCount(8);
+  await expect(page.locator("#cm-text")).toHaveValue(/首屏影片目标名单 +N016 → N009/);
+  expect(state.writes).toEqual([]);
+});
+
+test("shared picks sync across the editor and all categories, preserving a separate opening cut", async ({page}) => {
+  const state = await open(page);
+  const click = (key: string) => command(page,key).first().click();
+  const wanted = content.cases.find(c => c.id === "N012")!.media.filter(m => m.type === "image");
+  await click("open:N012");
+  await click("photo:2");
+  await click("use:shared");
+  await click("photo:3");
+  await click("use:showreel");
+  await save(page);
+  await click("home");
+  for (const k of ["featured","drinks","all","showreel"]) {
+    await click("zone:"+k);
+    await click("pick:N012");
+    await click("picker");
+    await expect(command(page,"must:2")).toHaveAttribute("aria-pressed",String(k !== "showreel"));
+    await expect(command(page,"must:3")).toHaveAttribute("aria-pressed",String(k === "showreel"));
+  }
+  await click("scope:shared");
+  await click("must:4");
+  await click("toggle:all");
+  await click("toggle:all");
+  await click("sheet");
+  const tasks = page.locator(".task").filter({hasText:"补指定图"}).filter({hasText:"N012"});
+  await expect(tasks.filter({hasText:"必用 #3、#5"})).toHaveCount(2);
+  await expect(tasks.filter({hasText:"必用 #4"})).toHaveCount(2);
+  await expect(page.locator(".task").filter({hasText:"首页精选 · 补指定图"})).toHaveCount(0);
+  await publish(page);
+  const updated = decode(state.site.files.get("data/content.json")!);
+  expect(updated.curation.picks.N012).toEqual({shared:[wanted[2].id,wanted[4].id],showreel:[wanted[3].id]});
+  const item = updated.cases.find((c: {id:string}) => c.id === "N012");
+  expect(item.coverMediaId).toBe(wanted[2].id);
+  expect(item.media).toEqual(content.cases.find(c => c.id === "N012")!.media);
+  expect(updated.curation.motion.N012.cover).toBe(wanted[2].id);
+  await click("reload");
+  await click("open:N012");
+  await expect(command(page,"use:shared")).toHaveAttribute("aria-pressed","true");
+  await click("photo:3");
+  await expect(command(page,"use:showreel")).toHaveAttribute("aria-pressed","true");
+});
+
+test("legacy per-film requests merge without turning historical shots into mandatory picks", async ({page}) => {
+  const {state} = await mockGitHub(page);
+  const [one,two,three] = content.cases.find(c => c.id === "N012")!.media.map(m=>m.id);
+  const picks = {N012:{drinks:[one,two],all:[two,three],showreel:[two]}};
+  state.site.files.set("data/content.json", json({...content, curation:{picks}}));
+  await page.goto(base);
+  await connect(page);
+  await command(page,"home").click();
+  await command(page,"pick:N012").click();
+  await expect(command(page,"scope:shared")).toHaveText("共用图 3");
+  await expect(command(page,"scope:showreel")).toHaveText("首屏图 1");
+  await publish(page);
+  expect(decode(state.site.files.get("data/content.json")!).curation.picks).toEqual({
+    N012:{shared:[one,two,three],showreel:[two]},
+  });
 });

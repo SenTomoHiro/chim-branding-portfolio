@@ -1,14 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { projectsForFilter } from "../../app/(portfolio)/works/filters";
-import { getPublishedCases } from "../../lib/sort-cases";
+import { publicLibrary } from "../../lib/sort-cases";
 import type { ContentData } from "../../lib/types";
 
 const base = "/chim-branding-portfolio";
 
 test("works filters, pagination and return from a detail keep the same project in view", async ({ page, request }) => {
   const feed: ContentData = await (await request.get(`${base}/data/content.json`)).json();
-  const projects = (["branding", "photography"] as const).flatMap(business =>
-    getPublishedCases(feed.cases, feed, { business }));
+  const projects = publicLibrary(feed);
   await page.goto(`${base}/works/`);
   const cards = page.locator(".ed-project");
   await expect(cards).toHaveCount(24);

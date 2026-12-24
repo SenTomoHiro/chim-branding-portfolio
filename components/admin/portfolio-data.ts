@@ -1,3 +1,4 @@
+import { inOrder, libraryOrder } from "../../lib/sort-cases";
 import selection from "../../app/(portfolio)/selection.json";
 import { getCaseCover, getCaseHero } from "../../lib/case-media";
 import { renumberChapters } from "../../lib/chapters";
@@ -111,27 +112,36 @@ export function publishedContent(data: ContentData, state: DeskState, originalOr
   }
   const visible = (id: string) => cases.get(id)?.published === true;
   const live = state.order.filter(visible);
-  const before = originalOrder.filter(visible);
-  const added = live.filter(id => !originalOrder.includes(id));
-  // The desk interleaves businesses, while the two legacy indexes are separate.
-  // Reloading a newly published photography case must not silently override the
-  // curated category orders on the next save. Infer only for older drafts.
-  const edited = state.orderEdited ?? !equal(live, [...added, ...before]);
-  const ranked = data.cases.some(c => c.libraryRank !== undefined);
-  const reordered = (edited && !equal(live, before)) || (ranked && added.length > 0);
-  if (reordered) live.forEach((id, rank) => cases.set(id, { ...cases.get(id)!, libraryRank: rank + 1 }));
-  const content = { ...data, cases: [...cases.values()] };
+  // Business indexes are compatibility projections. Persist a rank whenever
+  // the old layout cannot reproduce the requested sequence (including new photos).
+  const businessOrder = (business: Business, previous: string[]) => {
+    const ids = state.order.filter(id => cases.get(id)?.business === business);
+    // Ranks may interleave businesses and move unranked drafts behind live
+    // work on reload. Keep hidden slots stable when the public order is unchanged.
+    return equal(ids.filter(visible), previous.filter(visible)) &&
+      previous.length === ids.length && previous.every(id => ids.includes(id)) ? previous : ids;
+  };
+  const indexes = {
+    defaultOrder: businessOrder("branding", data.defaultOrder),
+    photographyCaseOrder: businessOrder("photography", data.photographyCaseOrder),
+  };
+  const projected = libraryOrder({ ...indexes, cases: [...cases.values()] }).filter(visible);
+  const reordered = !equal(live, projected) ||
+    !equal(inOrder(live, originalOrder), originalOrder.filter(visible));
+  if (reordered) {
+    let rank = 0;
+    for (const id of state.order) {
+      const item = cases.get(id);
+      // Reserve the old slot of a case in the recycle bin for restoration.
+      if (item && (item.published || item.libraryRank !== undefined))
+        cases.set(id, { ...item, libraryRank: ++rank });
+    }
+  }
+  const content = { ...data, ...indexes, cases: [...cases.values()] };
   for (const item of content.cases) {
     if (item.published && state.changes[item.id]) assertUniqueTitle(content, item);
   }
-  const businessOrder = (business: Business, previous: string[]) => {
-    const belongs = (id: string) => cases.get(id)?.business === business;
-    const ids = state.order.filter(belongs);
-    return reordered ? ids : [...ids.filter(id => !previous.includes(id)), ...previous.filter(belongs)];
-  };
-  content.defaultOrder = businessOrder("branding", data.defaultOrder);
-  content.photographyCaseOrder = businessOrder("photography", data.photographyCaseOrder);
-  const featured = state.groups.featured.filter(visible);
+  const featured = inOrder(live, state.groups.featured);
   const original = data.featuredIds ?? selection.featured.filter(id => data.cases.some(c => c.id === id && c.published));
   if (!equal(original, featured)) content.featuredIds = parseFeaturedIds(featured, content.cases);
   return { content, paths };

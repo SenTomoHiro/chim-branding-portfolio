@@ -68,10 +68,10 @@ export function createBatch({
           (isMotion(k) ? "（已锁定）" : "（分类或图片不符）")).join("<br>") + "</div></details>" : "") +
       btn("apply-batch", "应用到 " + n + " 案", "deep right", off(!n)) + btn("clear-batch", "取消", "flat") + '</section>';
   }
-  function row(i, issues) {
+  function row(i, issues, rank) {
     const c = item(i), selected = chosen.has(i), zs = areas(i), locked = motionLocked(zs);
     const name = esc(title(c)), missing = roles.filter(r => pending(i, c, r));
-    const meta = [i, ...(c.t === "photography" ? ["摄影"] : c.c.map(k => labels[k]))].join(" · ");
+    const meta = ["总序 " + rank, i, ...(c.t === "photography" ? ["摄影"] : c.c.map(k => labels[k]))].join(" · ");
     const note = [missing.length ? missing.map(lab).join("、") + "待制" : "", issues.size ? "影片差异" : ""]
       .filter(Boolean).join(" · ") || (locked ? "已锁定" : "自主设置");
     const cell = (k) => {
@@ -120,18 +120,18 @@ export function createBatch({
     for (const k of zones) options[k] = captions[k] + " · " + group(k).length;
     const header = (k) => '<span>' + caption(k) + (isMotion(k) ? "" : '<small>' + group(k).length + '</small>') + '</span>';
     return '<div class="batch"><div class="batch-intro row between"><div><h1>批量编排</h1>' +
-      '<p class="mini">点格子单独调整，勾选多案一起改。入选首页任一位置，动态封面和 Hero 自动锁定。</p></div>' +
-      btn("home", "拖拽排序与选图 ↗", "line") + '</div>' +
+      '<p class="mini">点格子或批量勾选，自动按作品总序入选。点品牌可选图。首页锁定封面和 Hero 动效。</p></div>' +
+      btn("cases", "调整作品总序 ↗", "line") + '</div>' +
       '<div class="row batch-tools"><input id="batch-search" type="search" aria-label="搜索编排案例" placeholder="搜索品牌、项目或编号" value="' + esc(query) + '">' +
       select("category", "作品分类", { "": "全部分类", drinks: "茶饮", food: "餐饮", ip: "IP", photography: "摄影", other: "其他" }, category) +
       select("filter", "入选状态", options, filter) + btn("choose-all", all ? "取消全选" : "全选 " + visible.length + " 案", "", off(!visible.length)) +
       '<span class="mini batch-feedback" role="status">' + esc(feedback) + '</span>' +
-      '<span class="batch-legend mini right">数字为顺序　' + lock + ' 首页锁定　<i></i> 待处理</span></div>' +
+      '<span class="batch-legend mini right">数字为组内顺序　' + lock + ' 首页锁定　<i></i> 待处理</span></div>' +
       toolbar() +
       '<div class="batch-scroll"><div class="batch-row batch-head"><span></span><b>案例 · ' + visible.length + '</b>' +
       '<div class="batch-zones">' + zones.map(header).join("") + '</div><div class="batch-roles">' +
       roles.map(header).join("") + '</div><span>状态</span></div>' +
-      (visible.map(i => row(i, issues.get(i))).join("") || '<p class="empty">没有符合条件的案例</p>') +
+      (visible.map(i => row(i, issues.get(i), list.indexOf(i) + 1)).join("") || '<p class="empty">没有符合条件的案例</p>') +
       '</div></div>';
   }
   function command(cmd, v, w, shift) {

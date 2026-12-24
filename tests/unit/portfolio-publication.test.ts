@@ -3,7 +3,7 @@ import { caseMotion } from "../../app/(portfolio)/motion/revision";
 import selection from "../../app/(portfolio)/selection.json";
 import { featuredOrder, filters, matchesFilter, projectsForFilter } from "../../app/(portfolio)/works/filters";
 import { getCaseBodyMedia, getCaseCover, getCaseHero, replaceCaseBodyMedia } from "../../lib/case-media";
-import { getPublishedCases } from "../../lib/sort-cases";
+import { getPublishedCases, libraryOrder, moveWithin, publicLibrary } from "../../lib/sort-cases";
 import type { PortfolioCase } from "../../lib/types";
 import { parseCase, parseFeaturedIds } from "../../lib/validation";
 
@@ -53,7 +53,7 @@ describe("publishing case edits", () => {
     expect(live).toEqual([a, b]);
     expect(featuredOrder(live)).toEqual([a]);
     expect(featuredOrder(live, [])).toEqual([]);
-    expect(featuredOrder(live, [b.id, hidden.id, a.id, b.id])).toEqual([b, a]);
+    expect(featuredOrder(live, [b.id, hidden.id, a.id, b.id])).toEqual([a, b]);
     expect(parseFeaturedIds(undefined, list)).toBeUndefined();
     expect(parseFeaturedIds([b.id, a.id], list)).toEqual([b.id, a.id]);
     expect(parseFeaturedIds([], list)).toEqual([]);
@@ -62,21 +62,29 @@ describe("publishing case edits", () => {
     }
   });
 
-  it("retains each old category order until an explicit library reorder, separately from featured order", () => {
+  it("uses the library sequence for every category and featured subset", () => {
     const projects = [...new Set(Object.values(selection).flat())].reverse().map(makeCase);
     for (const project of projects) {
       project.categories = ["food", "ip", "drinks", "other"];
       if (selection.photography.includes(project.id)) { project.business = "photography"; project.categories = []; }
     }
     for (const [filter] of filters) {
-      const priority = new Set([...selection[filter], ...selection.featured, ...projects.map(item => item.id)]);
       const eligible = projects.filter(item => matchesFilter(item, filter));
-      const ids = [...priority].filter(id => eligible.some(item => item.id === id));
-      expect(projectsForFilter(projects, filter).map(item => item.id)).toEqual(ids);
-      const ranked = projects.map((p, index) => ({ ...p, libraryRank: index + 1 }));
-      expect(projectsForFilter(ranked, filter).map(item => item.id)).toEqual(eligible.map(item => item.id));
-      expect(featuredOrder(ranked).map(item => item.id)).toEqual(selection.featured);
+      expect(projectsForFilter(projects, filter)).toEqual(eligible);
+      expect(featuredOrder(eligible)).toEqual(eligible.filter(item => selection.featured.includes(item.id)));
     }
+  });
+
+  it("keeps nonmembers in place on a filtered move and interleaves both businesses", () => {
+    const data = { defaultOrder: ["a", "hidden", "b"], photographyCaseOrder: ["p"],
+      cases: [makeCase("b"), { ...makeCase("hidden"), published: false }, { ...makeCase("p"), business: "photography" as const, libraryRank: 1 }, makeCase("a")] };
+    expect(libraryOrder(data)).toEqual(["p", "a", "hidden", "b"]);
+    expect(publicLibrary(data).map(c => c.id)).toEqual(["p", "a", "b"]);
+    const all = ["a", "b", "c", "d", "e", "f"];
+    const subset = ["a", "d", "f"];
+    expect(moveWithin(all, subset, 0, 2)).toEqual(["d", "b", "c", "f", "e", "a"]);
+    expect(moveWithin(all, subset, 2, 0)).toEqual(["f", "b", "c", "a", "e", "d"]);
+    expect(moveWithin(all, [], 0, 1)).toEqual(all);
   });
 
   it("validates display references without requiring PDF picks", () => {

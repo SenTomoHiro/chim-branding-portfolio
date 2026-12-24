@@ -13,14 +13,10 @@ export function matchesFilter(project: ProjectSummary, filter: Filter) {
 }
 
 export function projectsForFilter(projects: ProjectSummary[], filter: Filter) {
-  // The existing six editorial orders stay unchanged until the library is explicitly reordered.
-  const fallback = new Map([...new Set([...selection[filter], ...selection.featured])].map((id, i) => [id, i]));
-  return projects.filter(project => matchesFilter(project, filter))
-    .sort((a, b) => (a.libraryRank ?? Number.MAX_SAFE_INTEGER) - (b.libraryRank ?? Number.MAX_SAFE_INTEGER)
-      || (fallback.get(a.id) ?? fallback.size) - (fallback.get(b.id) ?? fallback.size));
+  return projects.filter(project => matchesFilter(project, filter));
 }
 
 export function featuredOrder<T extends { id: string }>(projects: T[], ids = selection.featured) {
-  const byId = new Map(projects.map(project => [project.id, project]));
-  return [...new Set(ids)].flatMap(id => byId.get(id) ?? []);
+  const selected = new Set(ids);
+  return projects.filter(project => selected.has(project.id));
 }

@@ -1,3 +1,4 @@
+import { publicLibrary } from "../../lib/sort-cases";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import sharp from "sharp";
@@ -20,8 +21,8 @@ describe("portfolio selection and case data", () => {
     }
     const data = content as ContentData;
     const featured = parseFeaturedIds(data.featuredIds, data.cases);
-    const expected = (featured ?? selection.featured).filter(id => live.some(item => item.id === id));
-    expect(featuredOrder(live, featured).map(item => item.id)).toEqual(expected);
+    const expected = publicLibrary(data).map(c => c.id).filter(id => (featured ?? selection.featured).includes(id));
+    expect(featuredOrder(publicLibrary(data), featured).map(item => item.id)).toEqual(expected);
     expect(Object.entries(selection).filter(([, ids]) => ids.includes("N011")).map(([name]) => name)).toEqual(["drinks"]);
     expect(selected.has("N011")).toBe(true);
   });
