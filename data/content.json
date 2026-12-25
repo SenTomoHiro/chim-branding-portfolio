@@ -23361,9 +23361,411 @@
       "heroMediaId": "Umy2os550vkps1",
       "keepCurrentHeroPoster": false,
       "heroAnimated": false
+    },
+    {
+      "id": "Cmy2ozwvom30dv",
+      "brandName": "曾满满",
+      "projectName": "",
+      "intro": "曾满满，扎根社区的新式潮味板前餐酒品牌。内核聚焦「守旧艺、保本味、换新境、暖邻里」。\n\n承袭三代潮汕手打肉丸祖传手艺，恪守纯手工、零添加的传统匠心，完整保留汕头老街粿条面、筒骨浓汤的正宗风味，守住潮汕美食的烟火根基。\n\n打破传统潮汕面馆环境老旧、体验单一的痛点，在不变的古法味道之上，升级现代时尚的用餐仪式感、舒适的社区服务体验。创新「日餐夜酒」双场景模式，白天是邻里放心的家常粉面食堂，夜晚是社区松弛的轻社交小酒馆，让百年潮味，适配当代人的生活节奏。",
+      "primaryIndustry": "社区板前餐室/酒馆",
+      "business": "branding",
+      "categories": [
+        "food"
+      ],
+      "media": [
+        {
+          "id": "Umy2p3phkrxaya",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3phkrxaya.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.291Z",
+            "sha256": "666f3f358d7bf3078b1295d95f8ce561e4542f1e577894bd72e2d401b8cae79e",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pj442xyx",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pj442xyx.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.346Z",
+            "sha256": "b4d16b7eb1bde062dd776a870d3b458ff12b2cf3b562ec8ac1687de53458cf44",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pkprrztb",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pkprrztb.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.403Z",
+            "sha256": "871e11ad70670f37e39710c32aa2bacebf4167e7d4d5b11ec9a2fd468537e46b",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pm2x2dor",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pm2x2dor.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.452Z",
+            "sha256": "f8bc1248297a6fbbee2ba3f1243103aaf2fba71aaf8eb9afa5394206ff1535ad",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3po886zzx",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3po886zzx.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.532Z",
+            "sha256": "ec5bf85fe649aea654cf825c5a0468fef38e7bd507b8a4de5ccbd97b19cadf6c",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pq5zikgx",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pq5zikgx.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.598Z",
+            "sha256": "c99c7445de7d4a5dcbee91fdb4dc6109361a8ef58e59ca814e0a11b53985b617",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pribyrj2",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pribyrj2.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.650Z",
+            "sha256": "da10d975912fc38b912c65c1a9ac949b48db539b02e857e54f9c126043991f26",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3psowxjqu",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3psowxjqu.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.690Z",
+            "sha256": "97545ff721bf5c9ccda11d7a1ba0e269be272e8478622ebd8ee01bd461f8e21d",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3ptr2m0ya",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3ptr2m0ya.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.729Z",
+            "sha256": "9a17fd88a17b188968251388f18cb98eeb3497899fae93ff2ac1884317e2e55a",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pv18xzj1",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pv18xzj1.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.777Z",
+            "sha256": "51388d2bb11f12966f42a2189f42ce23c04a24f8d89a24fedeeaaa257ca30d09",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pw33nidj",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pw33nidj.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.813Z",
+            "sha256": "73b24e8adc57db9ccf2d290f039a24065bc1fb9bfc2227b2e1c84d0224dbeae4",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pxf2al8c",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pxf2al8c.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.861Z",
+            "sha256": "48aa4a4fa9741d4b209a5eed6bccb583fabf0df9183206abfdf3ddc806c6aedc",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3pyzgka61",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3pyzgka61.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.919Z",
+            "sha256": "7811ea91c2822c2077c1052e6564cc8e4adcb8f9901ddd16dce1c7475b090f86",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q0o9mdgg",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q0o9mdgg.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:05.979Z",
+            "sha256": "1266e883af74d87c25ccf9987c061fd0b8442e77f9b07f375962e9cc3affc9e4",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q1v3k2v7",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q1v3k2v7.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.023Z",
+            "sha256": "deb829e659568bf158fba3b663e17962b838ec4557c7ab0132a865ce736c536b",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q42tkycg",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q42tkycg.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.101Z",
+            "sha256": "30ef619cd650364f71c8c4b326ee761a277f68bf2b62f1cd45bedce7d89fc6f9",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q5qo0e7a",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q5qo0e7a.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.163Z",
+            "sha256": "f5e911d980aa881dbac3399b5ba1b6bf3141bbebf8e638c8dc9515ac3d1429f2",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q75prpvx",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q75prpvx.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.211Z",
+            "sha256": "4f37ac2e4285bdea3748e2d7a6a083acf2346ad25f18551a070d785f10e35088",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3q8iavhu9",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3q8iavhu9.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.259Z",
+            "sha256": "4cb6fb329c44eab366b3178f8ea31109d9e3072ba19be67a480e327a608b3917",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3qaj7dpyn",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3qaj7dpyn.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.334Z",
+            "sha256": "572b0c784a76410a92f936edca637c11e5555d7601166e00f95da42e9387bc13",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3qc1gg9m9",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3qc1gg9m9.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.387Z",
+            "sha256": "5fe1069c4d7788a9e3a587cdf65926b46818a0c1576bd7507eab45df91059e7e",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3qdxegedg",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3qdxegedg.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:06.456Z",
+            "sha256": "7bd0f501b0aa78404de98e48bdd2ad79ee2e921799371126d83de560375e6a34",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        },
+        {
+          "id": "Umy2p3vesqm607",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3vesqm607.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:12.968Z",
+            "sha256": "b51a189d343b117269c8d8d3a25ad54c4dfb79dce392f1f8c1a4d2f05af375eb",
+            "width": 2657,
+            "height": 1993
+          },
+          "width": 2657,
+          "height": 1993
+        },
+        {
+          "id": "Umy2p3vgg4om66",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3vgg4om66.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:13.026Z",
+            "sha256": "c5e50a833a72eda9d915c8a44891f69f32e8a8b8ecc34b595ee4d17367850efd",
+            "width": 2657,
+            "height": 2059
+          },
+          "width": 2657,
+          "height": 2059
+        },
+        {
+          "id": "Umy2p3ys3z6o14",
+          "type": "image",
+          "src": "/media/cases/Cmy2ozwvom30dv/Umy2p3ys3z6o14.jpg",
+          "layout": "full",
+          "provenance": {
+            "sourceType": "admin-upload",
+            "uploadedAt": "2026-12-25T07:55:17.332Z",
+            "sha256": "747f4338b8ca1b5173a31439cb38ce2d8316e1724780a5f6c92fd3bacf7abcbb",
+            "width": 2657,
+            "height": 1624
+          },
+          "width": 2657,
+          "height": 1624
+        }
+      ],
+      "published": true,
+      "includeInPortfolioPdf": false,
+      "year": 2026,
+      "bodyExcludedMediaIds": [
+        "Umy2p3phkrxaya",
+        "Umy2p3pj442xyx"
+      ],
+      "coverMediaId": "Umy2p3phkrxaya",
+      "keepCurrentCoverPoster": false,
+      "coverAnimated": false,
+      "heroMediaId": "Umy2p3pj442xyx",
+      "keepCurrentHeroPoster": false,
+      "heroAnimated": false
     }
   ],
   "defaultOrder": [
+    "Cmy2ozwvom30dv",
     "Cmy2or59aydawd",
     "Cmy2oi5mwch8gm",
     "Cmy2o94ihem9up",
